@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
     });
     while (messages.length && messages[0].role !== "user") messages.shift();
     if (!messages.length) return res.status(400).json({ error: "Please send a question." });
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
     const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
