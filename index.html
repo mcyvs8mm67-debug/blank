@@ -171,17 +171,19 @@ try{
    const q=input.value.trim();if(!q){status.textContent="Type something to search for.";return;}
    frame.style.display="none";frame.src="about:blank";results.style.display="grid";back.style.display="none";
    results.innerHTML="";status.style.display="block";status.textContent="Searching videos…";
-   let videos=null,lastError=null;
-   for(const host of instances){
-     try{
-       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
-       const response=await fetch(host+"/api/v1/search?q="+encodeURIComponent(q)+"&type=video",{signal:controller.signal,headers:{Accept:"application/json"}});
-       clearTimeout(timer);if(!response.ok)throw Error("Search service unavailable");
-       const data=await response.json();if(!Array.isArray(data))throw Error("Unexpected search response");
-       videos=data.filter(v=>v.type==="video"&&v.videoId).slice(0,30);if(videos.length)break;
-     }catch(err){lastError=err;}
+   let videos=null;
+   try{
+     const response=await fetch("/api/video-search?q="+encodeURIComponent(q),{
+       headers:{Accept:"application/json"},
+       cache:"no-store"
+     });
+     const payload=await response.json().catch(()=>({}));
+     if(!response.ok)throw Error(payload.error||"Video search is temporarily unavailable.");
+     videos=Array.isArray(payload.videos)?payload.videos:[];
+   }catch(err){
+     status.textContent=err.message||"Video search is temporarily unavailable. Try again.";
+     return;
    }
-   if(!videos){status.textContent="Video search is temporarily unavailable. Try again in a moment.";return;}
    if(!videos.length){status.textContent="No videos found. Try another search.";return;}
    status.style.display="none";
    for(const v of videos){
@@ -195,6 +197,19 @@ try{
    }
  }
  function showResults(){frame.src="about:blank";frame.style.display="none";results.style.display="grid";back.style.display="none";status.style.display="none";}
+ const playerWindow=ytShade.querySelector("#cp-window");
+ const fullButton=ytShade.querySelector("#cp-fullscreen");
+ fullButton.onclick=async()=>{
+   try{
+     if(document.fullscreenElement){await document.exitFullscreen();}
+     else if(playerWindow.requestFullscreen){await playerWindow.requestFullscreen();}
+     else if(playerWindow.webkitRequestFullscreen){playerWindow.webkitRequestFullscreen();}
+   }catch(err){status.style.display="block";status.textContent="Full screen is not available in this browser.";}
+ };
+ document.addEventListener("fullscreenchange",()=>{
+   fullButton.textContent=document.fullscreenElement?"⤢":"⛶";
+   fullButton.title=document.fullscreenElement?"Exit full screen":"Full screen";
+ });
  youtubeButton.onclick=()=>{ytShade.classList.add("open");input.focus();};
  ytShade.querySelector("#cp-close").onclick=closeYT;
  ytShade.querySelector("#cp-search").onclick=searchVideos;
