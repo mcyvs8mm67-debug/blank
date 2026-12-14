@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171922"><title>Calcpad — Games</title>
+<style>
+:root{color-scheme:dark;--bg:#171922;--panel:#20232e;--line:#343846;--muted:#9ca3b4;--mint:#53e2c0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 55% -25%,#343849 0,transparent 52%),#171922;color:#f7f8fb;font:14px Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+.shell{min-height:100vh;display:grid;grid-template-columns:66px 1fr}
+.sidebar{position:sticky;top:0;height:100vh;background:#141720;border-right:1px solid #ffffff0e;display:flex;align-items:center;flex-direction:column;gap:12px;padding:18px 9px}
+.mark{width:39px;height:39px;border-radius:10px;background:linear-gradient(145deg,#f8fbff,#bfc9d9);color:#1c2230;display:grid;place-items:center;font-weight:950;font-size:17px;margin-bottom:17px;box-shadow:0 5px 18px #0005}
+.sidebtn{width:39px;height:39px;border:1px solid transparent;background:transparent;border-radius:10px;color:#9ca6b8;font-size:17px;display:grid;place-items:center}
+.sidebtn.active,.sidebtn:hover{background:#29313c;border-color:#536273;color:#fff}
+main{min-width:0;padding:0 28px 40px}
+.topbar{height:74px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #ffffff13;position:sticky;top:0;z-index:5;background:#171922e8;backdrop-filter:blur(22px)}
+.search{height:38px;width:min(350px,38vw);border:1px solid #343a49;border-radius:7px;background:#292d39;padding:0 13px;color:white;outline:none}
+.search:focus{border-color:#8492a8;box-shadow:0 0 0 3px #8ea3c31c}
+.tabs{display:flex;align-items:center;gap:25px;height:100%}.tab{height:100%;border:0;border-bottom:2px solid transparent;background:none;color:#b5bdca;font-weight:650;padding:0 2px}.tab.active{color:#fff;border-bottom-color:var(--mint)}
+.account{margin-left:auto;display:flex;align-items:center;gap:9px;color:#dce1eb;font-size:12px}.avatar{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#9daec4,#58687d);display:grid;place-items:center;font-weight:800}
+.hero{padding:26px 0 19px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#8e9aaf;font-weight:800}.hero h1{font-size:clamp(26px,3vw,37px);margin:7px 0 4px;letter-spacing:-1.3px}.sub{color:#929bad;font-size:12px}.manage{border:1px solid #3b4351;background:#252a36;border-radius:7px;padding:9px 13px;font-size:11px;color:#dce2ed}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0 17px}.filter{border:1px solid #343a48;background:#222632;color:#aeb6c6;border-radius:6px;padding:7px 12px;font-size:11px}.filter.active{background:#2c3941;border-color:#526b6a;color:#cafff2}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.game{min-width:0;overflow:hidden;border:1px solid #ffffff10;border-radius:8px;background:#20242e;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative}
+.game:hover{transform:translateY(-3px);border-color:#ffffff45;box-shadow:0 14px 34px #0006}
+.cover{height:clamp(115px,14vw,175px);position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.cover:before,.cover:after{content:"";position:absolute;inset:0;pointer-events:none}.cover:before{background:radial-gradient(circle at 70% 25%,#ffffff3d,transparent 34%),linear-gradient(0deg,#090d19b8,transparent 72%)}.cover:after{border:1px solid #ffffff18;inset:8px}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.8}.cover .word{position:relative;z-index:1;font-size:clamp(14px,1.6vw,22px);font-weight:950;letter-spacing:.06em;text-shadow:0 3px 12px #000c;line-height:1.05;text-transform:uppercase}
+.gamebody{padding:10px 11px 11px}.gamefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.gamename{font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{font-size:10px;color:#a5b4c5}.play{margin-top:10px;width:100%;height:32px;border:0;border-radius:5px;background:linear-gradient(100deg,#36cba9,#59e2bd);color:#09221e;font-size:11px;font-weight:850;box-shadow:0 5px 18px #30d7ad20}.play:hover{filter:brightness(1.08)}.play.secondary{background:#343a47;color:#e6eaf1;box-shadow:none}
+.empty{display:none;padding:55px 20px;text-align:center;color:#9ba4b4;border:1px dashed #3b4150;border-radius:10px}
+#yt{position:fixed;right:22px;bottom:20px;z-index:20;border:1px solid #ffffff45;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#e94e60,#b82944);box-shadow:0 12px 35px #0008;color:#fff;font-weight:800}
+#shade{display:none;position:fixed;inset:0;z-index:30;background:#080a10d9;backdrop-filter:blur(18px);padding:20px;place-items:center}#shade.open{display:grid}
+.modal{width:min(1000px,100%);height:min(700px,92vh);border:1px solid #ffffff35;border-radius:18px;overflow:hidden;background:#141925;box-shadow:0 30px 100px #000b;display:flex;flex-direction:column}
+.modalhead{height:54px;display:flex;align-items:center;padding:0 15px;border-bottom:1px solid #ffffff1a;font-size:12px;font-weight:850;letter-spacing:.13em}.close{margin-left:auto;border:1px solid #ffffff25;border-radius:9px;background:#ffffff12;width:34px;height:34px;font-size:21px}
+.yttools{display:flex;gap:8px;padding:12px}.yttools input{flex:1;min-width:0;border:1px solid #ffffff25;background:#0e121b;color:white;border-radius:9px;padding:11px 12px;outline:none}.yttools button{border:0;border-radius:9px;padding:0 15px;background:#e94355;color:white;font-weight:800}.yttools .searchyt{background:#303746;color:#fff}
+#player{width:100%;flex:1;min-height:0;border:0;background:#080b11}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shell{grid-template-columns:52px 1fr}.sidebar{padding:13px 6px}.sidebtn,.mark{width:36px;height:36px}main{padding:0 13px 30px}.topbar{height:64px;gap:12px}.search{width:36vw}.tabs{gap:12px}.tab{font-size:11px}.account .username{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:clamp(105px,28vw,150px)}.hero{padding-top:20px}.manage{font-size:10px;padding:8px}.filters{gap:6px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.cover{height:155px}.tabs{gap:8px}.tab{font-size:10px}.search{width:31vw}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar"><div class="mark">CP</div><button class="sidebtn active" title="All games">▦</button><button class="sidebtn" title="Favorites">★</button><button class="sidebtn" title="Recently played">◷</button><button class="sidebtn" title="Downloads">↓</button></aside>
+<main>
+<header class="topbar"><input class="search" id="search" placeholder="Search games" aria-label="Search games"><nav class="tabs"><button class="tab active" data-tab="my">My Games</button><button class="tab" data-tab="store">Store</button><button class="tab" data-tab="settings">Settings</button></nav><div class="account"><div class="avatar">C</div><span class="username">Calcpad</span><span>⌄</span></div></header>
+<section class="hero"><div><div class="eyebrow">YOUR LIBRARY</div><h1 id="heading">My Games</h1><div class="sub" id="sub">Your games, all in one place.</div></div><button class="manage" id="sort">Recently added　⌄</button></section>
+<div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="action">Action</button><button class="filter" data-filter="adventure">Adventure</button><button class="filter" data-filter="sports">Sports</button><button class="filter" data-filter="favorites">★ Favorites</button></div>
+<section class="grid" id="grid"></section><div class="empty" id="empty">No games match your search.</div>
+</main></div>
+<button id="yt">▶ YouTube</button>
+<div id="shade"><section class="modal" role="dialog" aria-modal="true" aria-label="YouTube player"><header class="modalhead">▶ &nbsp; YOUTUBE <button class="close" id="close">×</button></header><div class="yttools"><input id="video" placeholder="Paste a YouTube link or video ID…"><button id="watch">Watch</button><button class="searchyt" id="ytsearch">Search</button></div><iframe id="player" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section></div>
+<script>
+const games=[
+ {name:"Alien: Isolation",genre:"adventure",app:"214490",url:"https://store.steampowered.com/app/214490/",colors:["#354b50","#101a22"],tag:"SURVIVAL HORROR"},
+ {name:"Astroneer",genre:"adventure",app:"361420",url:"https://store.steampowered.com/app/361420/",colors:["#7b9d9d","#253e49"],tag:"ASTRONEER"},
+ {name:"Battlerite",genre:"action",app:"504370",url:"https://store.steampowered.com/app/504370/",colors:["#6b3547","#171c29"],tag:"BATTLERITE"},
+ {name:"Counter-Strike 2",genre:"action",app:"730",url:"https://store.steampowered.com/app/730/",colors:["#53616a","#18212a"],tag:"COUNTER STRIKE"},
+ {name:"Dead by Daylight",genre:"action",app:"381210",url:"https://store.steampowered.com/app/381210/",colors:["#3c3038","#15151c"],tag:"DEAD BY DAYLIGHT"},
+ {name:"Fortnite",genre:"action",url:"https://www.fortnite.com/",colors:["#64548b","#1d2d50"],tag:"FORTNITE"},
+ {name:"Overwatch 2",genre:"action",app:"2357570",url:"https://store.steampowered.com/app/2357570/",colors:["#b47a48","#34465c"],tag:"OVERWATCH"},
+ {name:"Path of Exile",genre:"adventure",app:"238960",url:"https://www.pathofexile.com/",colors:["#5a5149","#171b22"],tag:"PATH OF EXILE"},
+ {name:"Project CARS 2",genre:"sports",app:"378860",url:"https://store.steampowered.com/app/378860/",colors:["#4d5863","#151c25"],tag:"PROJECT CARS 2"},
+ {name:"Roblox",genre:"adventure",url:"https://www.roblox.com/",colors:["#9d4d4d","#24242c"],tag:"ROBLOX"},
+ {name:"Rocket League",genre:"sports",app:"252950",url:"https://www.rocketleague.com/",colors:["#28658c","#101b39"],tag:"ROCKET LEAGUE"},
+ {name:"The Witcher 3",genre:"adventure",app:"292030",url:"https://store.steampowered.com/app/292030/",colors:["#68614d","#17191e"],tag:"THE WITCHER"}
+];
+let activeTab="my",filter="all",favorites=new Set();
+const grid=document.querySelector("#grid"),empty=document.querySelector("#empty"),search=document.querySelector("#search");
+function render(){let q=search.value.toLowerCase().trim();let items=games.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(filter==="all"||filter==="favorites"&&favorites.has(g.name)||g.genre===filter));grid.innerHTML="";items.forEach(g=>{let card=document.createElement("article");card.className="game";let cover=document.createElement("div");cover.className="cover";cover.style.setProperty("--c1",g.colors[0]);cover.style.setProperty("--c2",g.colors[1]);if(g.app){let img=document.createElement("img");img.loading="lazy";img.alt="";img.src="https://cdn.akamai.steamstatic.com/steam/apps/"+g.app+"/library_600x900_2x.jpg";img.onerror=()=>img.remove();cover.append(img)}let word=document.createElement("div");word.className="word";word.textContent=g.tag;cover.append(word);let body=document.createElement("div");body.className="gamebody";let foot=document.createElement("div");foot.className="gamefoot";let name=document.createElement("div");name.className="gamename";name.textContent=g.name;let fav=document.createElement("button");fav.className="sidebtn";fav.style.width="28px";fav.style.height="25px";fav.textContent=favorites.has(g.name)?"★":"☆";fav.title="Toggle favorite";fav.onclick=()=>{favorites.has(g.name)?favorites.delete(g.name):favorites.add(g.name);render()};foot.append(name,fav);let status=document.createElement("div");status.className="status";status.textContent="Ready to launch";let play=document.createElement("button");play.className="play";play.textContent="Play　↗";play.onclick=()=>window.open(g.url,"_blank","noopener");body.append(foot,status,play);card.append(cover,body);grid.append(card)});empty.style.display=items.length?"none":"block"}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));filter=b.dataset.filter;render()});search.oninput=render;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));activeTab=b.dataset.tab;let h=document.querySelector("#heading"),s=document.querySelector("#sub");if(activeTab==="my"){h.textContent="My Games";s.textContent="Your games, all in one place.";document.querySelector("#filters").style.display="flex";grid.style.display="grid";render()}else if(activeTab==="store"){h.textContent="Game Store";s.textContent="Discover more games.";document.querySelector("#filters").style.display="none";grid.style.display="grid";render()}else{h.textContent="Settings";s.textContent="Library preferences";document.querySelector("#filters").style.display="none";grid.style.display="none";empty.style.display="block";empty.textContent="Calcpad Games · External game links open in a new tab. YouTube is available from the floating button."}});
+document.querySelector("#sort").onclick=()=>{games.reverse();render()};
+const shade=document.querySelector("#shade"),player=document.querySelector("#player"),video=document.querySelector("#video");document.querySelector("#yt").onclick=()=>shade.classList.add("open");function close(){shade.classList.remove("open");player.src="about:blank"}document.querySelector("#close").onclick=close;shade.onclick=e=>{if(e.target===shade)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});function videoId(v){v=v.trim();if(/^[\w-]{11}$/.test(v))return v;try{let u=new URL(v);if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||""}catch{}return""}function watch(){let id=videoId(video.value);if(id)player.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";else window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(video.value)," _blank".trim(),"noopener")}document.querySelector("#watch").onclick=watch;video.onkeydown=e=>{if(e.key==="Enter")watch()};document.querySelector("#ytsearch").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(video.value),"_blank","noopener");render();
+</script></body></html>
