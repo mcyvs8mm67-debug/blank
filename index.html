@@ -1,30 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202126"><title>Calcpad</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:white;background:#202126}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202126">
+<title>Calcpad</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:white;background:#202126}
 .loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 18% 10%,#777b8740,transparent 38%),radial-gradient(ellipse at 84% 88%,#a7b2c52b,transparent 40%),linear-gradient(145deg,#292a30,#17181d)}
 .glass{width:min(390px,calc(100% - 32px));padding:34px 30px;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff09);backdrop-filter:blur(38px);text-align:center;box-shadow:0 30px 90px #0008}
 .logo{font-size:27px;margin-bottom:12px}.name{font-weight:700}.hint{font-size:12px;color:#ffffff9c;margin-top:8px}.bar{height:3px;background:#ffffff25;border-radius:9px;margin-top:24px;overflow:hidden}.bar i{display:block;height:100%;background:white;animation:load 1.1s forwards}@keyframes load{to{width:100%}}
-#cp-yt{position:fixed;right:18px;bottom:18px;z-index:2147483000;border:1px solid #ffffff55;border-radius:999px;padding:13px 18px;background:linear-gradient(145deg,#ffffff38,#ffffff12);color:white;font-weight:700;box-shadow:0 12px 38px #0007;backdrop-filter:blur(24px);cursor:pointer}
-#cp-shade{position:fixed;inset:0;z-index:2147483001;display:none;place-items:center;padding:16px;background:#070a10d9;backdrop-filter:blur(24px)}#cp-shade.open{display:grid}
+#cp-tools{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:9px}
+.cp-float{border:1px solid #ffffff55;border-radius:999px;padding:13px 18px;background:linear-gradient(145deg,#ffffff38,#ffffff12);color:white;font-weight:700;box-shadow:0 12px 38px #0007;backdrop-filter:blur(24px);cursor:pointer}
+.cp-float:hover{background:linear-gradient(145deg,#ffffff50,#ffffff1c);transform:translateY(-1px)}
+#cp-shade{position:fixed;inset:0;z-index:2147483001;display:none;place-items:center;padding:16px;background:#070a10d9;backdrop-filter:blur(24px)}
+#cp-shade.open{display:grid}
 #cp-window{width:min(1120px,100%);height:min(760px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff38;border-radius:24px;background:#111722;box-shadow:0 32px 110px #000b}
-#cp-head{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #ffffff20;font-size:12px;font-weight:800;letter-spacing:.12em}#cp-close{margin-left:auto;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:10px;width:36px;height:36px;font-size:21px}
-#cp-tools{display:flex;gap:8px;padding:12px}#cp-query{min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff25;border-radius:12px;background:#080c14;color:white;outline:none}#cp-watch,#cp-search{border:1px solid #ffffff28;border-radius:12px;padding:0 15px;background:#e33e50;color:white;font-weight:750}#cp-search{background:#ffffff13;color:white}#cp-frame{width:100%;flex:1;min-height:0;border:0;background:#080b11}
-@media(max-width:620px){#cp-shade{padding:0}#cp-window{height:100dvh;border-radius:0}#cp-tools{gap:6px;padding:9px}#cp-tools button{padding:0 10px;font-size:11px}#cp-yt{right:12px;bottom:12px}}
-</style></head><body><main class="loading"><section class="glass"><div class="logo">＋</div><div class="name">Calcpad</div><div class="hint">Restoring your workspace…</div><div class="bar"><i></i></div></section></main>
+#cp-head{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #ffffff20;font-size:12px;font-weight:800;letter-spacing:.12em}
+#cp-close{margin-left:auto;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:10px;width:36px;height:36px;font-size:21px;cursor:pointer}
+#cp-tools-row{display:flex;gap:8px;padding:12px}
+#cp-query{min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff25;border-radius:12px;background:#080c14;color:white;outline:none}
+#cp-watch,#cp-search{border:1px solid #ffffff28;border-radius:12px;padding:0 15px;background:#e33e50;color:white;font-weight:750}
+#cp-search{background:#ffffff13;color:white}
+#cp-frame{width:100%;flex:1;min-height:0;border:0;background:#080b11}
+#cp-graph-shade{position:fixed;inset:0;z-index:2147483002;display:none;place-items:center;padding:14px;background:#070a10d9;backdrop-filter:blur(25px)}
+#cp-graph-shade.open{display:grid}
+#cp-graph-window{width:min(980px,100%);height:min(760px,calc(100dvh - 28px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff3d;border-radius:26px;background:linear-gradient(145deg,#222a38f2,#111722f5);box-shadow:0 32px 110px #000b}
+#cp-graph-head{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid #ffffff20;font-weight:800;letter-spacing:.12em;font-size:12px}
+#cp-graph-close{margin-left:auto;width:36px;height:36px;border-radius:11px;border:1px solid #ffffff2c;background:#ffffff12;color:#fff;font-size:22px;cursor:pointer}
+#cp-graph-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:13px}
+#cp-equation{flex:1;min-width:180px;padding:13px 14px;border:1px solid #ffffff2c;border-radius:13px;background:#080d17;color:white;font-size:15px;outline:none}
+#cp-plot,#cp-reset{padding:12px 17px;border:1px solid #ffffff35;border-radius:13px;background:#d5fff2;color:#13241f;font-weight:800;cursor:pointer}
+#cp-reset{background:#ffffff12;color:#fff}
+#cp-graph-note{padding:0 15px 10px;color:#aab5c6;font-size:12px}
+#cp-graph-canvas-wrap{flex:1;min-height:0;padding:0 13px 13px}
+#cp-graph-canvas{display:block;width:100%;height:100%;min-height:260px;border:1px solid #ffffff1e;border-radius:16px;background:#0a101b}
+#cp-zero-count{position:fixed;left:14px;bottom:14px;z-index:2147482999;padding:7px 10px;border:1px solid #ffffff25;border-radius:999px;background:#151923bd;color:#ffffff9e;font-size:10px;letter-spacing:.08em;backdrop-filter:blur(16px);pointer-events:none;opacity:.72}
+@media(max-width:620px){
+#cp-tools{right:12px;bottom:12px;gap:6px}.cp-float{padding:11px 13px;font-size:12px}
+#cp-shade{padding:0}#cp-window{height:100dvh;border-radius:0}
+#cp-graph-shade{padding:0}#cp-graph-window{height:100dvh;border-radius:0}
+#cp-graph-controls{gap:6px;padding:10px}#cp-equation{flex-basis:100%}#cp-plot,#cp-reset{flex:1}
+#cp-zero-count{left:9px;bottom:9px}
+}
+</style>
+</head>
+<body>
+<main class="loading"><section class="glass"><div class="logo">＋</div><div class="name">Calcpad</div><div class="hint">Restoring your workspace…</div><div class="bar"><i></i></div></section></main>
 <script>
-(async()=>{try{
- await new Promise(r=>setTimeout(r,500));
+(async()=>{
+try{
+ await new Promise(r=>setTimeout(r,350));
  const r=await fetch("https://calc-cwgcwh9pw-mohammadbuisnessacount-3159.vercel.app/calculator.dat");
  if(!r.ok)throw Error("Calculator asset unavailable");
  const original=await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
  document.open();document.write(original);document.close();
- const launch=document.createElement("button");launch.id="cp-yt";launch.textContent="▶ YouTube";
- const shade=document.createElement("div");shade.id="cp-shade";
- shade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools"><input id="cp-query" type="search" placeholder="Paste a YouTube link or video ID…" autocomplete="off"><button id="cp-watch">Watch</button><button id="cp-search">Search</button></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
- document.body.append(launch,shade);
- const input=shade.querySelector("#cp-query"),frame=shade.querySelector("#cp-frame");
- function getId(s){s=s.trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||""}catch{}return ""}
- function watch(){const id=getId(input.value);if(id)frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";else window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener")}
- function open(){shade.classList.add("open");input.focus()}function close(){shade.classList.remove("open");frame.src="about:blank"}
- launch.onclick=open;shade.querySelector("#cp-close").onclick=close;shade.querySelector("#cp-watch").onclick=watch;shade.querySelector("#cp-search").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener");input.onkeydown=e=>{if(e.key==="Enter")watch()};shade.onclick=e=>{if(e.target===shade)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-}catch(e){document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>Refresh to try again.</p></div></main>'}})();
-</script></body></html>
+
+ // Secret arcade passcode: five zeroes, then Enter (or the calculator equals key).
+ let zeroCount=0;
+ const zeroBadge=document.createElement("div");
+ zeroBadge.id="cp-zero-count";zeroBadge.textContent="PASSCODE 0 / 5";
+ document.body.appendChild(zeroBadge);
+ function updateCount(){zeroBadge.textContent="PASSCODE "+zeroCount+" / 5";}
+ function launchGames(){location.href="/games/";}
+ document.addEventListener("keydown",e=>{
+   const target=e.target;
+   const typing=target&&(target.tagName==="INPUT"||target.tagName==="TEXTAREA"||target.isContentEditable);
+   if(e.key==="0"&&!typing){zeroCount=Math.min(5,zeroCount+1);updateCount();return;}
+   if((e.key==="Enter"||e.key==="=")&&zeroCount>=5){e.preventDefault();e.stopImmediatePropagation();launchGames();return;}
+   if(e.key==="Backspace"||e.key==="Escape"||/^[1-9]$/.test(e.key)||e.key==="."||e.key==="+"||e.key==="-"||e.key==="*"||e.key==="/"){zeroCount=0;updateCount();}
+ },true);
+ // Also support tapping the on-screen calculator keys.
+ document.addEventListener("click",e=>{
+   const el=e.target.closest("button,[role=button],input[type=button],.key,.btn");
+   if(!el)return;
+   const label=(el.innerText||el.value||el.getAttribute("aria-label")||"").trim();
+   if(label==="0"||label==="00"){zeroCount=Math.min(5,zeroCount+(label==="00"?2:1));updateCount();return;}
+   if((label==="="||/^enter$/i.test(label))&&zeroCount>=5){e.preventDefault();e.stopImmediatePropagation();launchGames();return;}
+   if(/^[1-9]$/.test(label)||label==="C"||label==="AC"||label==="⌫"||label==="."||label==="+"||label==="−"||label==="×"||label==="÷"){zeroCount=0;updateCount();}
+ },true);
+
+ // Graphing tool: standalone canvas plotter with expression parsing and live redraw.
+ const graphButton=document.createElement("button");
+ graphButton.className="cp-float";graphButton.id="cp-graph-button";graphButton.textContent="Graph";
+ const youtubeButton=document.createElement("button");
+ youtubeButton.className="cp-float";youtubeButton.id="cp-yt";youtubeButton.textContent="▶ YouTube";
+ const floatTools=document.createElement("div");floatTools.id="cp-tools";floatTools.append(graphButton,youtubeButton);document.body.appendChild(floatTools);
+ const graphShade=document.createElement("div");graphShade.id="cp-graph-shade";
+ graphShade.innerHTML='<section id="cp-graph-window" role="dialog" aria-modal="true" aria-label="Graphing calculator"><header id="cp-graph-head">⌁ &nbsp; GRAPHING CALCULATOR<button id="cp-graph-close" aria-label="Close">×</button></header><div id="cp-graph-controls"><input id="cp-equation" value="x^2" aria-label="Function expression" spellcheck="false" placeholder="Enter a function, e.g. sin(x) or x^2"><button id="cp-plot">Plot graph</button><button id="cp-reset">Reset view</button></div><div id="cp-graph-note">Enter an expression in x. Examples: x^2, sin(x), cos(x), sqrt(x), 2*x+1. Use the mouse wheel or pinch to zoom.</div><div id="cp-graph-canvas-wrap"><canvas id="cp-graph-canvas"></canvas></div></section>';
+ document.body.appendChild(graphShade);
+ const canvas=graphShade.querySelector("#cp-graph-canvas"),ctx=canvas.getContext("2d"),eq=graphShade.querySelector("#cp-equation"),note=graphShade.querySelector("#cp-graph-note");
+ let xMin=-10,xMax=10,drag=null;
+ function compileExpression(raw){
+   let s=raw.trim().replace(/^y\s*=\s*/i,"").replace(/\^/g,"**");
+   if(!s)throw Error("Type a function first.");
+   if(!/^[0-9xXeEpiPI+\-*/().,\sA-Za-z*]+$/.test(s))throw Error("Use numbers, x, operators, and supported math functions.");
+   const allowed={sin:"Math.sin",cos:"Math.cos",tan:"Math.tan",asin:"Math.asin",acos:"Math.acos",atan:"Math.atan",sqrt:"Math.sqrt",abs:"Math.abs",log:"Math.log10",ln:"Math.log",exp:"Math.exp",floor:"Math.floor",ceil:"Math.ceil",round:"Math.round",pi:"Math.PI",e:"Math.E"};
+   s=s.replace(/\b([A-Za-z]+)\b/g,(all,name)=>{
+     const lower=name.toLowerCase();
+     if(lower==="x")return "x";
+     if(Object.prototype.hasOwnProperty.call(allowed,lower))return allowed[lower];
+     throw Error("Unsupported name: "+name);
+   });
+   if(/Math\.(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log10|log|exp|floor|ceil|round|PI|E)\s*\(/.test(s)===false && /Math\./.test(s))throw Error("Invalid function syntax.");
+   return new Function("x","return ("+s+");");
+ }
+ function resizeCanvas(){
+   const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+   if(!rect.width||!rect.height)return;
+   canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);drawGraph();
+ }
+ function drawGraph(){
+   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+   const yMin=-10,yMax=10, sx=w/(xMax-xMin),sy=h/(yMax-yMin);
+   const X=x=>(x-xMin)*sx, Y=y=>h-(y-yMin)*sy;
+   ctx.clearRect(0,0,w,h);ctx.fillStyle="#0a101b";ctx.fillRect(0,0,w,h);
+   ctx.lineWidth=1;ctx.strokeStyle="rgba(180,200,230,.12)";
+   const xStep=niceStep((xMax-xMin)/10),yStep=niceStep((yMax-yMin)/10);
+   for(let x=Math.ceil(xMin/xStep)*xStep;x<=xMax;x+=xStep){ctx.beginPath();ctx.moveTo(X(x),0);ctx.lineTo(X(x),h);ctx.stroke();}
+   for(let y=Math.ceil(yMin/yStep)*yStep;y<=yMax;y+=yStep){ctx.beginPath();ctx.moveTo(0,Y(y));ctx.lineTo(w,Y(y));ctx.stroke();}
+   ctx.strokeStyle="rgba(235,243,255,.72)";ctx.lineWidth=1.5;
+   if(xMin<=0&&xMax>=0){ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();}
+   if(yMin<=0&&yMax>=0){ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke();}
+   ctx.fillStyle="rgba(220,230,245,.65)";ctx.font="11px system-ui";
+   for(let x=Math.ceil(xMin/xStep)*xStep;x<=xMax;x+=xStep){if(Math.abs(x)>1e-8)ctx.fillText(Number(x.toPrecision(3)),X(x)+3,Math.max(12,Math.min(h-5,Y(0)-5)));}
+   for(let y=Math.ceil(yMin/yStep)*yStep;y<=yMax;y+=yStep){if(Math.abs(y)>1e-8)ctx.fillText(Number(y.toPrecision(3)),Math.max(4,Math.min(w-28,X(0)+5)),Y(y)-3);}
+   try{
+     const fn=compileExpression(eq.value);ctx.beginPath();ctx.strokeStyle="#8df0d7";ctx.lineWidth=2.6;ctx.shadowColor="#8df0d7";ctx.shadowBlur=9;
+     let started=false;
+     for(let px=0;px<=w;px+=1.5){const x=xMin+px/w*(xMax-xMin);let y;try{y=fn(x);}catch{y=NaN;}
+       if(typeof y!=="number"||!Number.isFinite(y)||Math.abs(y)>1e5){started=false;continue;}
+       const py=Y(y);if(py< -h*2||py>h*3){started=false;continue;}
+       if(!started){ctx.moveTo(px,py);started=true;}else ctx.lineTo(px,py);
+     }
+     ctx.stroke();ctx.shadowBlur=0;note.textContent="Plotted: y = "+eq.value+"  ·  x from "+xMin.toFixed(2)+" to "+xMax.toFixed(2);
+   }catch(err){ctx.shadowBlur=0;note.textContent=err.message;}
+ }
+ function niceStep(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-6)))),n=v/p;return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p;}
+ function plot(){try{compileExpression(eq.value);drawGraph();}catch(err){note.textContent=err.message;}}
+ graphButton.onclick=()=>{graphShade.classList.add("open");requestAnimationFrame(resizeCanvas);};
+ graphShade.querySelector("#cp-graph-close").onclick=()=>graphShade.classList.remove("open");
+ graphShade.querySelector("#cp-plot").onclick=plot;eq.addEventListener("keydown",e=>{if(e.key==="Enter")plot();});
+ graphShade.querySelector("#cp-reset").onclick=()=>{xMin=-10;xMax=10;resizeCanvas();};
+ canvas.addEventListener("wheel",e=>{e.preventDefault();const mid=(xMin+xMax)/2,scale=e.deltaY>0?1.18:.85,half=(xMax-xMin)*scale/2;xMin=mid-half;xMax=mid+half;drawGraph();},{passive:false});
+ canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,min:xMin,max:xMax};canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=(e.clientX-drag.x)/canvas.clientWidth*(drag.max-drag.min);xMin=drag.min-dx;xMax=drag.max-dx;drawGraph();});
+ canvas.addEventListener("pointerup",()=>drag=null);canvas.addEventListener("pointercancel",()=>drag=null);
+ window.addEventListener("resize",()=>{if(graphShade.classList.contains("open"))resizeCanvas();});
+ plot();
+
+ // YouTube browser remains available from the calculator screen.
+ const ytShade=document.createElement("div");ytShade.id="cp-shade";
+ ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Paste a YouTube link or video ID…" autocomplete="off"><button id="cp-watch">Watch</button><button id="cp-search">Search</button></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
+ document.body.appendChild(ytShade);
+ const input=ytShade.querySelector("#cp-query"),frame=ytShade.querySelector("#cp-frame");
+ function getId(s){s=s.trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||"";}catch{}return "";}
+ function watch(){const id=getId(input.value);if(id)frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";else window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener");}
+ function closeYT(){ytShade.classList.remove("open");frame.src="about:blank";}
+ youtubeButton.onclick=()=>{ytShade.classList.add("open");input.focus();};
+ ytShade.querySelector("#cp-close").onclick=closeYT;
+ ytShade.querySelector("#cp-watch").onclick=watch;
+ ytShade.querySelector("#cp-search").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener");
+ input.onkeydown=e=>{if(e.key==="Enter")watch();};
+ ytShade.onclick=e=>{if(e.target===ytShade)closeYT();};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){graphShade.classList.remove("open");closeYT();}});
+}catch(e){
+ document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>Refresh to try again.</p></div></main>';
+}
+})();
+</script>
+</body>
+</html>
