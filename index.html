@@ -23,7 +23,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-app
 #cp-query{min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff25;border-radius:12px;background:#080c14;color:white;outline:none}
 #cp-watch,#cp-search{border:1px solid #ffffff28;border-radius:12px;padding:0 15px;background:#e33e50;color:white;font-weight:750}
 #cp-search{background:#ffffff13;color:white}
-#cp-frame{width:100%;flex:1;min-height:0;border:0;background:#080b11}
+#cp-frame{width:100%;flex:1;min-height:0;border:0;background:#080b11;display:none}
+#cp-video-results{flex:1;min-height:0;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px;align-content:start}
+.cp-video{min-width:0;border:1px solid #ffffff20;border-radius:14px;overflow:hidden;background:#ffffff0a;color:white;text-align:left;cursor:pointer;padding:0}
+.cp-video:hover{border-color:#ffffff65;background:#ffffff14}
+.cp-video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#080b11}
+.cp-video b{display:block;padding:10px 11px 3px;font-size:13px;line-height:1.35}
+.cp-video small{display:block;padding:0 11px 11px;color:#aeb8c8;font-size:11px}
+#cp-video-status{padding:15px;color:#aeb8c8;font-size:13px}
+#cp-back{display:none;border:1px solid #ffffff28;border-radius:12px;padding:0 14px;background:#ffffff13;color:white;font-weight:700}
+@media(max-width:560px){#cp-video-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.cp-video b{font-size:11px;padding:7px}.cp-video small{font-size:10px;padding:0 7px 8px}}
 #cp-graph-shade{position:fixed;inset:0;z-index:2147483002;display:none;place-items:center;padding:14px;background:#070a10d9;backdrop-filter:blur(25px)}
 #cp-graph-shade.open{display:grid}
 #cp-graph-window{width:min(980px,100%);height:min(760px,calc(100dvh - 28px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff3d;border-radius:26px;background:linear-gradient(145deg,#222a38f2,#111722f5);box-shadow:0 32px 110px #000b}
@@ -151,21 +160,49 @@ try{
  window.addEventListener("resize",()=>{if(graphShade.classList.contains("open"))resizeCanvas();});
  plot();
 
- // YouTube browser remains available from the calculator screen.
+ // Full in-page YouTube-style video search and player.
  const ytShade=document.createElement("div");ytShade.id="cp-shade";
- ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Paste a YouTube link or video ID…" autocomplete="off"><button id="cp-watch">Watch</button><button id="cp-search">Search</button></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
+ ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Search any video…" autocomplete="off"><button id="cp-search">Search</button><button id="cp-back">← Results</button></div><div id="cp-video-status">Search for music, tutorials, gaming, science, or anything else.</div><div id="cp-video-results"></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
  document.body.appendChild(ytShade);
- const input=ytShade.querySelector("#cp-query"),frame=ytShade.querySelector("#cp-frame");
- function getId(s){s=s.trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||"";}catch{}return "";}
- function watch(){const id=getId(input.value);if(id)frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";else window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener");}
+ const input=ytShade.querySelector("#cp-query"),frame=ytShade.querySelector("#cp-frame"),results=ytShade.querySelector("#cp-video-results"),status=ytShade.querySelector("#cp-video-status"),back=ytShade.querySelector("#cp-back");
+ const instances=["https://inv.nadeko.net","https://invidious.nerdvpn.de","https://invidious.privacyredirect.com"];
  function closeYT(){ytShade.classList.remove("open");frame.src="about:blank";}
+ async function searchVideos(){
+   const q=input.value.trim();if(!q){status.textContent="Type something to search for.";return;}
+   frame.style.display="none";frame.src="about:blank";results.style.display="grid";back.style.display="none";
+   results.innerHTML="";status.style.display="block";status.textContent="Searching videos…";
+   let videos=null,lastError=null;
+   for(const host of instances){
+     try{
+       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+       const response=await fetch(host+"/api/v1/search?q="+encodeURIComponent(q)+"&type=video",{signal:controller.signal,headers:{Accept:"application/json"}});
+       clearTimeout(timer);if(!response.ok)throw Error("Search service unavailable");
+       const data=await response.json();if(!Array.isArray(data))throw Error("Unexpected search response");
+       videos=data.filter(v=>v.type==="video"&&v.videoId).slice(0,30);if(videos.length)break;
+     }catch(err){lastError=err;}
+   }
+   if(!videos){status.textContent="Video search is temporarily unavailable. Try again in a moment.";return;}
+   if(!videos.length){status.textContent="No videos found. Try another search.";return;}
+   status.style.display="none";
+   for(const v of videos){
+     const card=document.createElement("button");card.className="cp-video";card.type="button";
+     const img=document.createElement("img");img.loading="lazy";img.alt="";img.src=(v.videoThumbnails||[]).find(t=>t.quality==="medium")?.url||(v.videoThumbnails||[])[0]?.url||"";
+     const title=document.createElement("b");title.textContent=v.title||"Untitled video";
+     const author=document.createElement("small");author.textContent=v.author||"YouTube video";
+     card.append(img,title,author);
+     card.onclick=()=>{results.style.display="none";status.style.display="none";frame.style.display="block";back.style.display="inline-block";frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.videoId)+"?autoplay=1&rel=0";};
+     results.appendChild(card);
+   }
+ }
+ function showResults(){frame.src="about:blank";frame.style.display="none";results.style.display="grid";back.style.display="none";status.style.display="none";}
  youtubeButton.onclick=()=>{ytShade.classList.add("open");input.focus();};
  ytShade.querySelector("#cp-close").onclick=closeYT;
- ytShade.querySelector("#cp-watch").onclick=watch;
- ytShade.querySelector("#cp-search").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(input.value.trim()),"_blank","noopener");
- input.onkeydown=e=>{if(e.key==="Enter")watch();};
+ ytShade.querySelector("#cp-search").onclick=searchVideos;
+ back.onclick=showResults;
+ input.onkeydown=e=>{if(e.key==="Enter")searchVideos();};
  ytShade.onclick=e=>{if(e.target===ytShade)closeYT();};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){graphShade.classList.remove("open");closeYT();}});
+
 }catch(e){
  document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>Refresh to try again.</p></div></main>';
 }
