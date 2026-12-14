@@ -1,23 +1,14 @@
-# SmartStudy AI
+# Calcpad
 
-A responsive AI homework tutor with subject selection, text questions, photo-based homework help, step-by-step explanations, and follow-up questions.
+Calcpad's original calculator workspace with a YouTube panel added.
 
-## Stack
-- Static frontend: `index.html`
-- Vercel serverless API: `api/chat.js`
-- Gemini API called only from the server (the browser never receives the API key)
+- The original calculator interface is loaded from the existing compressed calculator asset.
+- The YouTube panel accepts video links and video IDs, and can search YouTube.
+- Playback uses YouTube's privacy-enhanced embed host. If a video disallows embedding, open it on YouTube.
+- No browser proxy or proxy-worker integration is included.
 
-## Deploy on Vercel
-1. Import this GitHub repository into your Vercel account.
-2. In Vercel, open **Project → Settings → Environment Variables**.
-3. Add `GEMINI_API_KEY` with a newly generated Gemini API key. Do not put the key in `index.html`, GitHub, or a chat message.
-4. Optionally add `GEMINI_MODEL` with value `gemini-2.5-flash`. The API uses that model by default.
-5. Redeploy the project after adding the environment variable.
+## Deploy
+Import this repository into Vercel as a static site using the repository root. No build command is required.
 
-The frontend calls the same-origin `/api/chat` endpoint. The endpoint accepts text and supported image uploads (JPEG, PNG, WEBP), applies basic request limits, and forwards them to Gemini using the server-side environment variable.
-
-## Local preview
-You need a serverless-function-compatible environment to test the API route. Deploy to Vercel for the simplest setup; opening `index.html` directly as a local file will not provide the `/api/chat` endpoint.
-
-## Security
-If an API key has ever been pasted into a chat, committed to a repository, or placed in browser code, revoke it and create a new key. Never commit secrets.
+## Existing asset
+The original calculator data remains hosted at the existing Calcpad Vercel asset URL referenced in index.html. Keep that asset deployment available until the data is moved into this repository.
