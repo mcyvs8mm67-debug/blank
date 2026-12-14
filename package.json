@@ -1,1 +1,5 @@
-{"name":"smartstudy-ai","version":"1.0.0","private":true}
+{
+  "name": "calcpad",
+  "version": "1.0.0",
+  "private": true
+}
