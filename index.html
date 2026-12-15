@@ -352,6 +352,58 @@ body:before{opacity:.09;background-size:56px 56px}
 @media(max-width:700px){.keypad{padding:12px;gap:7px}.key{min-height:56px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.key{transition:none}}
 
+
+/* CALCPAD HUD — precision instrument finish */
+.masthead{align-items:center;margin-bottom:25px}
+.wordmark{font-size:17px;letter-spacing:.22em}
+.mast-meta{border-color:#52675f;background:linear-gradient(120deg,#202d32,#1a292d);color:#c5d5cf;box-shadow:0 5px 18px #0002}
+.intro{border-color:#5c716e;background:linear-gradient(112deg,#24363b 0%,#1c3038 58%,#28372f 100%);box-shadow:0 22px 55px #050b12a8,inset 0 1px #ffffff20}
+.intro h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.072em}
+.intro h1 em{background:linear-gradient(95deg,#b7ead9,#d5d4ad 70%,#efbd91);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro p{max-width:470px;color:#c0cbc8;font-size:14px;line-height:1.75}
+.feature-row span{font-size:10px;letter-spacing:.04em}
+.purpose{border-color:#43564f;background:linear-gradient(135deg,#1c2930,#202d30);box-shadow:0 14px 36px #0003,inset 0 1px #ffffff0d}
+.purpose-kicker{color:#a9d5c8;letter-spacing:.2em}
+.purpose h2{letter-spacing:-.055em}
+.purpose h2 span{color:#b7d9cc}
+.purpose p{color:#b6c1c0;line-height:1.8}
+.purpose-note{border-left-color:#53685e}
+.purpose-note strong{color:#e4eee8}
+.calculator{border-color:#60776f;background:linear-gradient(145deg,#1c2a32,#17242c);box-shadow:0 30px 75px #0007,0 1px 0 #ffffff20 inset}
+.display{min-height:236px;padding:30px 32px 25px;background:radial-gradient(ellipse at 90% 0%,#9bdac51c,transparent 44%),linear-gradient(145deg,#0c171d,#101e25 70%,#14231f);border-bottom:1px solid #5d756b88}
+.display:after{left:30px;right:30px;background:linear-gradient(90deg,transparent,#a9d5c8,#e9b58b,transparent);opacity:.8}
+.display-top{color:#aebdb9;font-size:10px;letter-spacing:.2em}
+.mode{border-color:#658d7e;background:#203a34;color:#b8ead8;box-shadow:0 0 18px #8fd4b51c}
+#result{min-height:91px;font-size:clamp(43px,7vw,66px);font-weight:650;letter-spacing:-.065em;text-shadow:0 5px 28px #a9d5c81a;scrollbar-width:thin}
+.display-bottom{margin-top:16px;color:#9aaba8;font-size:10px;letter-spacing:.06em}
+.display-bottom button{padding:7px 11px;border:1px solid #526b61;border-radius:9px;background:#1d302e;color:#c2e6d7;letter-spacing:.12em}
+.display-bottom button:hover{background:#2a443c;border-color:#9acbb8}
+.keypad{padding:20px;background:linear-gradient(180deg,#1b2a32,#17242c);gap:10px}
+.key{min-height:66px;border-radius:15px;border-color:#4a6068;background:linear-gradient(155deg,#344753,#263943);box-shadow:0 6px 14px #07101788,0 1px 0 #ffffff20 inset,0 -2px 0 #0a141a55 inset;font-size:18px}
+.key:hover{border-color:#a9d5c8;background:linear-gradient(155deg,#405b61,#2d454d);box-shadow:0 10px 22px #050d1288,0 0 0 1px #a9d5c81c}
+.key.fn{border-color:#4d6968;background:linear-gradient(145deg,#2d4549,#23383e);color:#c3dcd4}
+.key.op{border-color:#9b7459;background:linear-gradient(145deg,#77533f,#503c34);color:#ffe0bd}
+.key.action{border-color:#92766c;background:linear-gradient(145deg,#614c49,#40383a);color:#f4d6c4}
+.key.equals{border-color:#d4f1df;background:linear-gradient(125deg,#c0e7d5,#a9d5c8 55%,#e8c39e);color:#162922;box-shadow:0 8px 22px #9acdb344,0 2px 0 #ffffff88 inset;font-size:25px}
+.key.equals:hover{background:linear-gradient(125deg,#d5f3e3,#bce6d6 55%,#f1d2b0);box-shadow:0 12px 28px #9acdb366,0 2px 0 #ffffffaa inset}
+.side{border-color:#52675f;background:linear-gradient(155deg,#202e35,#19262e);box-shadow:0 20px 45px #0004,inset 0 1px #ffffff12}
+.side-head{padding-bottom:12px;border-bottom:1px solid #43574f}
+.side-head strong{letter-spacing:.16em}
+.history-item{border-color:#4a605d;background:linear-gradient(140deg,#2c4144,#23353b)}
+.history-item:hover{border-color:#a9d5c8;background:#314b4b}
+.hint{line-height:1.9}
+.footer{padding:0 4px;letter-spacing:.1em}
+@media(max-width:700px){
+ .intro{min-height:205px}
+ .intro h1{font-size:clamp(34px,9vw,46px)}
+ .intro p{font-size:12px}
+ .display{min-height:198px;padding:23px 20px}
+ #result{min-height:78px;font-size:clamp(39px,10vw,56px)}
+ .keypad{padding:13px;gap:7px}
+ .key{min-height:59px;border-radius:13px}
+ .side{padding:15px}
+}
+
 </style>
 </head>
 <body>
