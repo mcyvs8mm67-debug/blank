@@ -3,73 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172536">
-<title>Calcpad</title>
+<meta name="theme-color" content="#111923">
+<meta name="description" content="Calcpad — a precise, thoughtfully designed scientific calculator.">
+<title>Calcpad — Calculator</title>
 <style>
-:root{color-scheme:dark;--ink:#f3eee7;--ink-soft:#c1cbd5;--paper:#101722;--panel:#1b293a;--line:#3b4d61;--muted:#aeb9c7;--coral:#e9a16f;--coral-dark:#f0b27f;--sage:#83cfc0;--sage-dark:#68b7a8;--gold:#e9b76b}
+:root{color-scheme:dark;--bg:#111923;--surface:#1b2733;--surface-2:#243443;--screen:#0d151e;--line:#344655;--text:#f2f0e9;--muted:#9ba9b4;--mint:#91cbbb;--mint-ink:#10231f;--amber:#e6ad78;--amber-bg:#49382f;--red:#e2a18f}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),radial-gradient(ellipse at 88% 13%,#6bb6a518,transparent 32%),var(--paper);color:var(--ink)}
-.app{width:min(100%,480px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}
-.brand{font-size:13px;font-weight:900;letter-spacing:.2em}
-.brand span{color:var(--coral-dark)}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
-.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
-.calculator{overflow:hidden;border:1px solid #3b4d61;border-radius:25px;background:#1b293a;box-shadow:0 18px 42px #050b1480}
-.screen{min-height:166px;padding:23px 24px 20px;background:#101722;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;text-align:right}
-.screen-label{color:#aeb9c5;font-size:10px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
-.expression{min-height:25px;margin-top:10px;color:#b8c4cf;font-size:15px;overflow-wrap:anywhere}
-.output{font-size:clamp(38px,9vw,54px);font-weight:650;letter-spacing:-.055em;line-height:1.12;overflow-wrap:anywhere}
-.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px}
-.key{height:66px;border:1px solid var(--line);border-radius:15px;background:#26384a;color:#f3eee7;font-family:inherit;font-size:20px;font-weight:650;cursor:pointer;transition:background .12s,border-color .12s,transform .12s;touch-action:manipulation}
-.key:hover{background:#30465a;border-color:#60758b}
-.key:active{transform:scale(.97)}
-.key.utility{background:#34465b;color:#d2dce5;font-size:16px}
-.key.operator{background:#4a3540;color:#f0b27f;border-color:#795b59;font-size:22px}
-.key.equals{background:var(--sage);border-color:var(--sage);color:#10201e;font-size:24px}
-.key.equals:hover{background:var(--sage-dark);border-color:var(--sage-dark)}
-.key.zero{grid-column:span 2;text-align:left;padding-left:25px}
-.footer{display:flex;justify-content:space-between;gap:12px;margin:14px 3px 0;color:#aeb9c7;font-size:10px;letter-spacing:.04em}
-@media(max-width:420px){body{padding:13px}.topbar{margin-bottom:13px}.calculator{border-radius:21px}.screen{min-height:150px;padding:19px}.keypad{gap:8px;padding:13px}.key{height:61px;border-radius:13px}.footer{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.key{transition:none}}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;padding:clamp(14px,3vw,34px);display:grid;place-items:center;background:radial-gradient(ellipse at 12% 0%,#c38b5c12,transparent 35%),radial-gradient(ellipse at 92% 100%,#79b7a515,transparent 38%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{touch-action:manipulation}
+.shell{width:min(100%,960px);margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 2px 18px}
+.wordmark{font-size:14px;font-weight:850;letter-spacing:.19em}.wordmark span{color:var(--mint)}
+.mast-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.06em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:14px;align-items:start}
+.calculator{overflow:hidden;border:1px solid #3a4b58;border-radius:22px;background:var(--surface);box-shadow:0 24px 65px #0005}
+.display{min-height:188px;padding:23px 25px 21px;background:var(--screen);border-bottom:1px solid #263744;display:flex;flex-direction:column;justify-content:flex-end}
+.display-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.mode{border:1px solid #435563;border-radius:20px;padding:5px 9px;color:var(--mint);background:#15241f;font-size:9px;font-weight:800;letter-spacing:.1em}
+#expression{width:100%;margin-top:17px;padding:0;border:0;outline:0;background:transparent;color:#aebbc4;text-align:right;font-size:clamp(17px,2.6vw,23px);font-weight:450;letter-spacing:.01em}
+#expression::placeholder{color:#60717e}
+#result{min-height:56px;margin-top:5px;text-align:right;overflow-wrap:anywhere;font-size:clamp(36px,6vw,53px);font-weight:620;letter-spacing:-.055em;line-height:1.1}
+.display-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#778894;font-size:10px}
+.display-bottom button{border:0;padding:3px 0;background:none;color:var(--mint);font-size:10px;cursor:pointer}
+.keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:15px}
+.key{min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);font-size:16px;font-weight:590;cursor:pointer;transition:background .14s,border-color .14s,transform .14s}
+.key:hover{background:#304657;border-color:#587081}.key:active{transform:scale(.975)}
+.key.fn{background:#202f3b;color:#c7d2d6;font-size:13px}
+.key.op{background:var(--amber-bg);border-color:#71513d;color:#f0bd8f;font-size:19px}
+.key.action{background:#30343a;color:#e0c2b0}
+.key.equals{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);font-size:21px;font-weight:800}
+.key.equals:hover{background:#a6d9ca}
+.key.wide{grid-column:span 2}
+.key:focus-visible,.history-item:focus-visible,.display-bottom button:focus-visible,#expression:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.side{border:1px solid #344655;border-radius:18px;background:#18232e;padding:16px;min-height:100%}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.side-head strong{font-size:12px;letter-spacing:.08em}
+.side-head button{border:0;background:none;color:var(--mint);font-size:10px;cursor:pointer}
+#history{display:flex;flex-direction:column;gap:7px}
+.history-empty{padding:12px 0;color:#788994;font-size:11px;line-height:1.6}
+.history-item{width:100%;padding:10px;border:1px solid #344655;border-radius:10px;background:#202e39;color:var(--text);text-align:right;cursor:pointer}
+.history-item span{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.history-item strong{display:block;margin-top:4px;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.hint{margin-top:16px;padding-top:13px;border-top:1px solid #344655;color:#82929d;font-size:10px;line-height:1.7}
+.hint b{color:#bdc9c9;font-weight:650}
+.footer{display:flex;justify-content:space-between;gap:12px;margin:13px 3px 0;color:#82919c;font-size:10px}
+@media(max-width:700px){body{padding:12px}.layout{grid-template-columns:1fr}.side{min-height:0}.side-head{margin-bottom:8px}#history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.history-empty{grid-column:1/-1}.display{min-height:165px;padding:19px}.keypad{gap:6px;padding:10px}.key{min-height:52px;border-radius:10px}.footer{font-size:9px}.hint{display:none}}
+@media(max-width:370px){.key{min-height:47px;font-size:14px}.key.fn{font-size:11px}.keypad{gap:5px;padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main class="app">
-  <header class="topbar"><div class="brand">CALC<span>PAD</span></div><div class="status">Ready</div></header>
-  <section class="calculator" aria-label="Calculator">
-    <div class="screen" aria-live="polite">
-      <div class="screen-label">Standard calculator</div>
-      <div class="expression" id="expression">&nbsp;</div>
-      <div class="output" id="output">0</div>
-    </div>
-    <div class="keypad" id="keypad">
-      <button class="key utility" data-action="clear" type="button">AC</button>
-      <button class="key utility" data-action="sign" type="button">+/−</button>
-      <button class="key utility" data-action="percent" type="button">%</button>
-      <button class="key operator" data-op="÷" type="button">÷</button>
-      <button class="key" data-digit="7" type="button">7</button>
-      <button class="key" data-digit="8" type="button">8</button>
-      <button class="key" data-digit="9" type="button">9</button>
-      <button class="key operator" data-op="×" type="button">×</button>
-      <button class="key" data-digit="4" type="button">4</button>
-      <button class="key" data-digit="5" type="button">5</button>
-      <button class="key" data-digit="6" type="button">6</button>
-      <button class="key operator" data-op="−" type="button">−</button>
-      <button class="key" data-digit="1" type="button">1</button>
-      <button class="key" data-digit="2" type="button">2</button>
-      <button class="key" data-digit="3" type="button">3</button>
-      <button class="key operator" data-op="+" type="button">+</button>
-      <button class="key zero" data-digit="0" type="button">0</button>
-      <button class="key" data-action="decimal" type="button">.</button>
-      <button class="key equals" data-action="equals" type="button">=</button>
-    </div>
-  </section>
-  <footer class="footer"><span>Everyday calculations, made simple.</span><span>00000 + Enter opens arcade</span></footer>
+<main class="shell">
+<header class="masthead"><div class="wordmark">CALC<span>PAD</span></div><div class="mast-meta"><span class="live-dot"></span> SCIENTIFIC CALCULATOR</div></header>
+<div class="layout">
+<section class="calculator" aria-label="Scientific calculator">
+<div class="display">
+ <div class="display-top"><span>Expression</span><span class="mode" id="angleMode">DEG</span></div>
+ <input id="expression" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type an expression…" aria-label="Type a math expression">
+ <div id="result" aria-live="polite">0</div>
+ <div class="display-bottom"><span id="message">Ready for your calculation</span><button id="copyResult" type="button">COPY RESULT</button></div>
+</div>
+<div class="keypad" id="keypad">
+<button class="key fn" data-insert="(">(</button><button class="key fn" data-insert=")">)</button><button class="key fn" data-insert="^">xʸ</button><button class="key fn" data-insert="!">n!</button><button class="key action" data-action="back">⌫</button>
+<button class="key fn" data-insert="sin(">sin</button><button class="key fn" data-insert="cos(">cos</button><button class="key fn" data-insert="tan(">tan</button><button class="key fn" data-insert="sqrt(">√</button><button class="key action" data-action="clear">AC</button>
+<button class="key fn" data-insert="asin(">sin⁻¹</button><button class="key fn" data-insert="log(">log</button><button class="key fn" data-insert="ln(">ln</button><button class="key fn" data-insert="π">π</button><button class="key fn" data-insert="e">e</button>
+<button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key op" data-insert="÷">÷</button><button class="key fn" data-insert="%">%</button>
+<button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key op" data-insert="×">×</button><button class="key fn" data-insert="abs(">abs</button>
+<button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key op" data-insert="−">−</button><button class="key fn" data-action="angle">DEG/RAD</button>
+<button class="key wide" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key op" data-insert="+">+</button><button class="key equals" data-action="equals">=</button>
+</div>
+</section>
+<aside class="side"><div class="side-head"><strong>RECENT RESULTS</strong><button id="clearHistory" type="button">CLEAR</button></div><div id="history"><div class="history-empty">Your recent calculations will appear here.</div></div><div class="hint"><b>Type naturally.</b><br>Examples: 12*(8+3), sqrt(144), sin(30), 2π, 5!, log(1000), 2^10.<br><br><b>Keyboard:</b> Enter calculates · Esc clears · Backspace deletes.</div></aside>
+</div>
+<footer class="footer"><span>CALCPAD · BUILT FOR EVERYDAY MATH</span><span>00000 + Enter opens arcade</span></footer>
 </main>
 <script>
-(()=>{const output=document.getElementById("output"),expression=document.getElementById("expression"),keypad=document.getElementById("keypad");let current="0",stored=null,operator=null,replace=true,zeroCount=0;const fmt=n=>!Number.isFinite(n)?"Error":Math.abs(n)<1e-10?"0":Number(n.toPrecision(11)).toString();function paint(){output.textContent=current;expression.textContent=stored!==null&&operator?fmt(stored)+" "+operator:"\u00a0"}function resetSecret(){zeroCount=0}function digit(d){if(d==="0")zeroCount=Math.min(5,zeroCount+1);else resetSecret();if(replace){current=d;replace=false}else if(current.replace("-","").length<14)current=current==="0"?d:current+d;paint()}function decimal(){resetSecret();if(replace){current="0.";replace=false}else if(!current.includes("."))current+=".";paint()}function clear(){current="0";stored=null;operator=null;replace=true;resetSecret();paint()}function calculate(){if(zeroCount===5){location.assign("/games/");return}if(stored===null||!operator)return;const a=stored,b=Number(current);let n;if(operator==="+")n=a+b;else if(operator==="−")n=a-b;else if(operator==="×")n=a*b;else n=b===0?NaN:a/b;expression.textContent=fmt(a)+" "+operator+" "+fmt(b)+" =";current=fmt(n);stored=null;operator=null;replace=true;resetSecret();output.textContent=current}function chooseOp(op){resetSecret();if(stored!==null&&operator&&!replace)calculate();if(!Number.isFinite(Number(current)))return;stored=Number(current);operator=op;replace=true;paint()}function act(a){if(a==="clear")clear();else if(a==="decimal")decimal();else if(a==="equals")calculate();else if(a==="sign"){resetSecret();if(current!=="0"&&current!=="Error")current=current.startsWith("-")?current.slice(1):"-"+current;paint()}else if(a==="percent"){resetSecret();current=fmt(Number(current)/100);replace=true;paint()}else if(a==="delete"){resetSecret();current=replace?"0":current.length>1?current.slice(0,-1):"0";if(current==="-")current="0";paint()}}keypad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.digit!==undefined)digit(b.dataset.digit);else if(b.dataset.op)chooseOp(b.dataset.op);else act(b.dataset.action)});document.addEventListener("keydown",e=>{if(/^[0-9]$/.test(e.key)){digit(e.key);e.preventDefault()}else if(e.key==="."){decimal();e.preventDefault()}else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault()}else if(e.key==="Backspace"){act("delete");e.preventDefault()}else if(e.key==="Escape")clear();else if(e.key==="+")chooseOp("+");else if(e.key==="-")chooseOp("−");else if(e.key==="*")chooseOp("×");else if(e.key==="/"){chooseOp("÷");e.preventDefault()}else if(e.key==="%")act("percent")});paint()})();
+(()=> {
+ const field=document.getElementById('expression'),result=document.getElementById('result'),message=document.getElementById('message'),historyBox=document.getElementById('history');
+ let angle='DEG',ans=0,history=[];
+ const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,log:Math.log10,ln:Math.log,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round};
+ function factorial(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Factorial needs a whole number from 0 to 170');let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+ function tokenize(src){
+  const tokens=[];let i=0;
+  while(i<src.length){const rest=src.slice(i);if(/^\s+/.test(rest)){i+=rest.match(/^\s+/)[0].length;continue}
+   const num=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(num){tokens.push({type:'num',value:Number(num[0])});i+=num[0].length;continue}
+   const id=rest.match(/^[a-zA-Z]+/);if(id){tokens.push({type:'id',value:id[0].toLowerCase()});i+=id[0].length;continue}
+   const ch=src[i];if('+-−*/÷×^()%!,'.includes(ch)){tokens.push({type:'op',value:ch});i++;continue}
+   if(ch==='π'){tokens.push({type:'id',value:'pi'});i++;continue}
+   throw Error('Unknown character: '+ch);
+  }return tokens;
+ }
+ function evaluate(source){
+  const t=tokenize(source);let p=0;
+  const peek=()=>t[p],take=()=>t[p++],isOp=x=>peek()&&peek().value===x;
+  const deg=v=>angle==='DEG'?v*Math.PI/180:v,fromRad=v=>angle==='DEG'?v*180/Math.PI:v;
+  function primary(){
+   if(!peek())throw Error('Complete the expression');
+   if(isOp('+')||isOp('-')||isOp('−')){const op=take().value,v=primary();return op==='+'?v:-v}
+   if(isOp('(')){take();const v=expr(0);if(!isOp(')'))throw Error('Missing closing parenthesis');take();return v}
+   const token=take();
+   if(token.type==='num')return token.value;
+   if(token.type==='id'){
+    const name=token.value;
+    if(name==='pi')return Math.PI;if(name==='e')return Math.E;if(name==='ans')return ans;
+    if(!Object.prototype.hasOwnProperty.call(funcs,name))throw Error('Unknown function: '+name);
+    if(!isOp('('))throw Error(name+' needs parentheses');take();const v=expr(0);if(!isOp(')'))throw Error('Missing ) after '+name);take();
+    let out=name==='sin'||name==='cos'||name==='tan'?funcs[name](deg(v)):name==='asin'||name==='acos'||name==='atan'?fromRad(funcs[name](v)):funcs[name](v);
+    return out;
+   }
+   throw Error('Check the expression');
+  }
+  function postfix(v){while(isOp('!')||isOp('%')){const op=take().value;v=op==='!'?factorial(v):v/100}return v}
+  function startsPrimary(){return !!peek()&&(peek().type==='num'||peek().type==='id'||peek().value==='(')}
+  function expr(min){
+   let left=postfix(primary());
+   while(peek()){
+    let op=peek().value,prec,implicit=false;
+    if(op==='+'||op==='-'||op==='−')prec=1;
+    else if(op==='*'||op==='×'||op==='/'||op==='÷')prec=2;
+    else if(op==='^')prec=4;
+    else if(startsPrimary()){op='*';prec=2;implicit=true}
+    else break;
+    if(prec<min)break;if(!implicit)take();
+    const right=expr(prec+(op==='^'?0:1));
+    if(op==='+')left+=right;else if(op==='-'||op==='−')left-=right;else if(op==='*'||op==='×')left*=right;else if(op==='/'||op==='÷'){if(right===0)throw Error('Cannot divide by zero');left/=right}else if(op==='^')left=Math.pow(left,right);
+    left=postfix(left);
+   }return left;
+  }
+  if(!t.length)throw Error('Enter an expression');
+  const value=expr(0);if(p<t.length)throw Error('Check near "'+t[p].value+'"');
+  if(!Number.isFinite(value))throw Error('Result is outside the supported range');
+  return value;
+ }
+ function format(n){if(Object.is(n,-0))n=0;if(Math.abs(n)>1e12||Math.abs(n)!==0&&Math.abs(n)<1e-8)return n.toExponential(8).replace(/\.?0+e/,'e');return Number(n.toPrecision(12)).toString()}
+ function renderHistory(){historyBox.innerHTML='';if(!history.length){historyBox.innerHTML='<div class="history-empty">Your recent calculations will appear here.</div>';return}history.slice(0,8).forEach(item=>{const b=document.createElement('button');b.type='button';b.className='history-item';const s=document.createElement('span');s.textContent=item.expr;const strong=document.createElement('strong');strong.textContent=item.value;b.append(s,strong);b.addEventListener('click',()=>{field.value=item.expr;field.focus()});historyBox.append(b)})}
+ function calculate(){const raw=field.value.trim();if(raw==='00000'){location.assign('/games/');return}try{const value=evaluate(raw),shown=format(value);result.textContent=shown;message.textContent='Calculated successfully';ans=value;history.unshift({expr:raw,value:shown});history=history.slice(0,8);renderHistory()}catch(err){result.textContent='—';message.textContent=err.message}}
+ function insert(value){const a=field.selectionStart??field.value.length,b=field.selectionEnd??field.value.length;field.setRangeText(value,a,b,'end');field.focus()}
+ document.getElementById('keypad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;if(a==='equals'){calculate();return}if(a==='clear'){field.value='';result.textContent='0';message.textContent='Cleared';field.focus();return}if(a==='back'){const s=field.selectionStart??field.value.length,en=field.selectionEnd??s;if(s===en&&s>0)field.setRangeText('',s-1,s,'end');else field.setRangeText('',s,en,'end');field.focus();return}if(a==='angle'){angle=angle==='DEG'?'RAD':'DEG';document.getElementById('angleMode').textContent=angle;message.textContent='Angle mode: '+angle;return}if(b.dataset.insert)insert(b.dataset.insert)});
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calculate()}else if(e.key==='Escape'){field.value='';result.textContent='0';message.textContent='Cleared'}});
+ document.getElementById('clearHistory').addEventListener('click',()=>{history=[];renderHistory()});
+ document.getElementById('copyResult').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.textContent);message.textContent='Result copied'}catch{message.textContent='Select the result to copy'}});
+ field.addEventListener('input',()=>{if(message.textContent!=='Ready for your calculation')message.textContent='Press Enter to calculate'});
+ renderHistory();field.focus({preventScroll:true});
+})();
 </script>
 </body>
 </html>
