@@ -380,6 +380,70 @@ h1{text-shadow:none;letter-spacing:-.045em}
 @media(max-width:650px){.sidebar{backdrop-filter:none}.topbar{position:relative;top:auto}.hud-tile{backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
+<style>
+
+/* Final arcade visual-system pass */
+:root{color-scheme:dark;--bg:#111824;--accent:#eab68c;--hud-cyan:#b8e5d5;--hud-blue:#aabbe0;--hud-violet:#c7b3d8}
+body{background:radial-gradient(ellipse at 12% 0%,#b8e5d51a,transparent 32%),radial-gradient(ellipse at 91% 13%,#eab68c12,transparent 29%),#111824;color:#f4f2ec}
+.main-content{max-width:1500px}
+.sidebar{background:linear-gradient(180deg,#1d2b35,#17232c);border-color:#52665f;box-shadow:10px 0 35px #050a1080}
+.brandmark{background:linear-gradient(145deg,#c9eadc,#a8d3c5 60%,#edc39f);color:#1a2b27;box-shadow:0 8px 24px #b8e5d533;border-radius:13px}
+.sidebar-btn{border:1px solid #4b605e;border-radius:12px;background:#263942;color:#e4ece6;transition:background .16s,border-color .16s,transform .16s}
+.sidebar-btn:hover{background:#314c4a;border-color:#b8e5d5;transform:translateY(-1px)}
+.topbar{position:sticky;top:10px;z-index:20;padding:13px 17px;border:1px solid #526b68;border-radius:17px;background:#1c2b35ed;box-shadow:0 14px 34px #050b1280,inset 0 1px #ffffff12;backdrop-filter:blur(12px)}
+.brand{color:#f4f2ec;font-size:13px;letter-spacing:.22em}
+.brand span{color:#b8e5d5}
+#searchInput{min-height:46px;padding:12px 16px;border:1px solid #52676b;border-radius:12px;background:#101b25;color:#f6f4ed;box-shadow:inset 0 1px #ffffff10}
+#searchInput::placeholder{color:#9eafac}
+#searchInput:focus{border-color:#b8e5d5;outline:0;box-shadow:0 0 0 3px #b8e5d526}
+.hero.hero-upgrade{position:relative;overflow:hidden;min-height:270px;padding:clamp(28px,4.5vw,48px);border:1px solid #627a70;border-radius:24px;background:radial-gradient(ellipse at 86% 25%,#b8e5d522,transparent 34%),linear-gradient(118deg,#293e48,#1b2d37 58%,#303c34);box-shadow:0 24px 55px #03091088,inset 0 1px #ffffff20}
+.hero.hero-upgrade:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#b8e5d5,#eab68c,transparent)}
+.hero-upgrade h1{font-size:clamp(42px,6.5vw,72px);line-height:.96;letter-spacing:-.075em;color:#f4f2ec}
+.hero-upgrade h1 span{background:linear-gradient(95deg,#c5ebdc,#e4d9bb 65%,#efc39d);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-upgrade .subtitle{max-width:510px;color:#c3cfca;font-size:14px;line-height:1.8}
+.eyebrow{color:#b8e5d5;font-size:10px;letter-spacing:.2em}
+.hero-tags{gap:8px}
+.hero-tags span{padding:8px 12px;border:1px solid #60776e;border-radius:999px;background:#1d3435;color:#dbe9e1;font-size:9px;letter-spacing:.12em}
+.hud-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 18px}
+.hud-tile{position:relative;overflow:hidden;min-width:0;min-height:115px;padding:16px;border:1px solid #526a68;border-radius:17px;background:linear-gradient(145deg,#253943,#1b2d36 68%,#293932);box-shadow:0 12px 28px #03091070,inset 0 1px #ffffff17;transition:transform .18s,border-color .18s,box-shadow .18s}
+.hud-tile:after{content:"";position:absolute;right:-40px;bottom:-68px;width:145px;height:145px;border:1px solid #b8e5d526;border-radius:50%;box-shadow:0 0 0 15px #b8e5d50b,0 0 0 31px #b8e5d507;pointer-events:none}
+.hud-tile:hover{transform:translateY(-3px);border-color:#b8e5d5;box-shadow:0 18px 36px #03091088,inset 0 1px #ffffff20}
+.hud-label{display:flex;align-items:center;gap:9px;color:#b8c7c1;font-size:9px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.hud-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid #719486;border-radius:9px;background:#314c48;color:#c8eadc;font-size:13px}
+.hud-value{display:flex;align-items:baseline;gap:8px;margin-top:10px;color:#f6f3ec}
+.hud-value strong{font-size:clamp(19px,2vw,26px);letter-spacing:-.05em;color:#f6f3ec!important;background:none!important;-webkit-text-fill-color:currentColor}
+.hud-value small{color:#b8e5d5;font-size:9px;font-weight:800;letter-spacing:.15em}
+.hud-sub{margin-top:8px;color:#9eafaa;font-size:9px;letter-spacing:.1em}
+.hud-live{width:7px;height:7px;border-radius:50%;background:#b8e5d5;box-shadow:0 0 12px #b8e5d5a8}
+.arcade-command,.category-dock{padding:18px;border:1px solid #506761;border-radius:18px;background:linear-gradient(130deg,#202f38,#192832);box-shadow:0 12px 28px #03091055,inset 0 1px #ffffff0d}
+.command-title{color:#edf2ec;font-size:10px;font-weight:850;letter-spacing:.19em}
+.command-hint,.search-meta{color:#aab9b3;font-size:10px}
+.jump-rail{gap:7px;padding:4px 1px 9px}
+.jump-chip{min-width:36px;height:36px;border:1px solid #526964;border-radius:10px;background:#263b40;color:#dbe7e0;transition:transform .14s,background .14s,border-color .14s}
+.jump-chip:hover,.jump-chip:focus-visible{transform:translateY(-2px);border-color:#b8e5d5;background:#b8e5d5;color:#172a25;box-shadow:0 7px 17px #b8e5d52a}
+.search-meta strong,.category-top>span{color:#b8e5d5;letter-spacing:.12em}
+.search-meter{height:4px;overflow:hidden;border-radius:99px;background:#0f1b22}
+.search-meter span{background:linear-gradient(90deg,#b8e5d5,#eab68c);box-shadow:0 0 12px #b8e5d544}
+.category-top h2{color:#f4f2ec;font-size:25px;letter-spacing:-.055em}
+.category-chip{padding:9px 13px;border:1px solid #506660;border-radius:10px;background:#263a40;color:#d7e2dc;font-size:11px;transition:transform .14s,background .14s,border-color .14s}
+.category-chip:hover,.category-chip.active{border-color:#b8e5d5;background:#36534b;color:#f0faf4;box-shadow:0 6px 15px #0002}
+.category-chip:active{transform:scale(.97)}
+.letter-section{border:1px solid #405a59;border-radius:17px;background:linear-gradient(145deg,#1d2d38,#172530);box-shadow:0 12px 28px #03091055,inset 0 1px #ffffff0b}
+.letter-header{color:#f0f1e9;font-size:19px;letter-spacing:-.04em}
+.letter-header:after{background:linear-gradient(90deg,#b8e5d588,#eab68c44,transparent)}
+.game-card{overflow:hidden;border:1px solid #435b62!important;border-radius:14px!important;background:linear-gradient(145deg,#293e49,#20323b)!important;box-shadow:0 7px 17px #03091066!important;transition:transform .16s,border-color .16s,box-shadow .16s!important}
+.game-card:hover{transform:translateY(-3px)!important;border-color:#b8e5d5!important;background:linear-gradient(145deg,#304b51,#243c42)!important;box-shadow:0 14px 25px #03091088,0 0 0 1px #b8e5d51c!important}
+.game-type-label{border:1px solid #607d70!important;border-radius:7px!important;background:#2a4944!important;color:#c5ead9!important;font-size:9px;letter-spacing:.13em}
+.game-card-copy strong{color:#f4f2ec;font-size:13px;line-height:1.35}
+.game-play{border:1px solid #f2d5b7!important;border-radius:8px!important;background:linear-gradient(135deg,#f1c49d,#dca77f)!important;color:#1c292a!important;box-shadow:0 5px 13px #0003!important}
+#ytButton{border:1px solid #806b58;background:#473a33;color:#f5e8dc}
+#ytButton:hover{border-color:#eab68c;filter:brightness(1.08)}
+button:focus-visible{outline:2px solid #c8ecde;outline-offset:3px}
+@media(max-width:900px){.hud-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.main-content{padding-left:20px;padding-right:20px}}
+@media(max-width:650px){.topbar{position:relative;top:auto;display:grid;gap:10px;padding:12px;border-radius:15px}.hero.hero-upgrade{min-height:0;padding:25px 19px;border-radius:19px}.hero-upgrade h1{font-size:clamp(36px,10vw,49px)}.hero-upgrade .subtitle{font-size:12px}.hud-strip{gap:8px}.hud-tile{min-height:98px;padding:12px;border-radius:13px}.hud-label{font-size:8px;letter-spacing:.1em}.hud-value strong{font-size:20px}.hud-sub{font-size:8px}.arcade-command,.category-dock{padding:14px;border-radius:15px}.category-top h2{font-size:21px}.letter-section{border-radius:14px}.game-card{border-radius:11px!important}}
+@media(prefers-reduced-motion:reduce){.hud-tile,.game-card,.category-chip,.jump-chip,.sidebar-btn{transition:none!important}}
+
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar"><div class="brandmark" aria-label="Momo Studios">M</div></aside>
