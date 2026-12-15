@@ -47,6 +47,42 @@ input[type=button]:active{transform:translateY(0)}
 .yttools{display:flex;gap:8px;padding:12px}.yttools input{flex:1;min-width:0;border:1px solid #ffffff25;background:#0e121b;color:white;border-radius:10px;padding:11px 12px;outline:none}.yttools button{border:0;border-radius:10px;padding:0 15px;background:#e94355;color:white;font-weight:800;cursor:pointer}.yttools .searchyt{background:#303746;color:#fff}
 .ytcaption{padding:0 14px 10px;color:#aab4c5;font-size:11px}#ytResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;padding:0 12px 12px;max-height:180px;overflow:auto} .ytResult{display:flex;gap:9px;align-items:center;text-align:left;padding:7px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff0a;color:#f4f6fb;cursor:pointer;min-width:0}.ytResult:hover{background:#a8f0dc20;border-color:#a8f0dc88}.ytResult img{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#080b11}.ytResult span{font-size:11px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.ytResult small{display:block;color:#9ba8ba;font-size:10px;font-weight:500;margin-top:4px}#ytPlayer{width:100%;flex:1;min-height:180px;border:0;background:#080b11}
 @media(max-width:650px){.sidebar{left:7px;top:7px;bottom:7px;width:48px;padding:9px 5px;border-radius:15px}.sidebar-btn{width:34px;height:34px;min-height:34px}.brandmark{width:34px;height:34px}.main-content{margin-left:62px;padding:17px 12px 45px}.topbar{gap:10px;margin-bottom:17px}.brand{font-size:10px}#searchInput{width:100%;margin-left:0;padding:11px}.hero{padding:21px 17px;border-radius:18px;margin-bottom:17px}.letter-section{padding:14px 12px;margin-bottom:15px;border-radius:15px}.letter-header{font-size:19px}.buttons-container{grid-template-columns:1fr}.yttools{flex-wrap:wrap}.yttools input{flex-basis:100%}.yttools button{min-height:39px;flex:1}#ytButton{right:13px;bottom:13px;padding:11px 13px}}
+
+/* Premium animated arcade HUD */
+:root{--hud-cyan:#9fffe5;--hud-blue:#9bbcff;--hud-violet:#c4a8ff}
+body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 40deg,transparent 0 22%,#8fffe50c 28%,transparent 36% 58%,#9c9bff12 66%,transparent 76%);filter:blur(55px);animation:hudAura 24s linear infinite}
+@keyframes hudAura{to{transform:rotate(360deg)}}
+.topbar{position:relative;padding:13px 15px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(120deg,#ffffff13,#ffffff05);box-shadow:0 16px 50px #0004,inset 0 1px #ffffff1c;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%)}
+.topbar:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff0b 45%,transparent 70%);background-size:220% 100%;animation:hudShine 8s ease-in-out infinite}
+@keyframes hudShine{0%,55%{background-position:130% 0}100%{background-position:-100% 0}}
+.brand{font-size:13px;letter-spacing:.24em;text-shadow:0 0 24px #a8f0dc55}
+#searchInput{position:relative;z-index:1;border-radius:15px;padding:14px 17px;background:#080d18a8;transition:box-shadow .25s,border-color .25s,transform .25s}
+#searchInput:focus{transform:translateY(-1px);box-shadow:0 0 0 4px #a8f0dc1c,0 12px 35px #0005}
+.hero{border-radius:28px;padding:clamp(25px,4vw,42px);background:linear-gradient(120deg,#ffffff18,#ffffff06 55%,#a8f0dc0c);box-shadow:0 25px 80px #0005,inset 0 1px #ffffff25;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(125deg,#b8ffed88,#ffffff10 38%,#a9baff66 72%,#ffffff16);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.hero:after{width:330px;height:330px;right:-80px;top:-175px;background:radial-gradient(circle,#a8f0dc35, #9c9bff12 42%,transparent 70%);filter:blur(8px);animation:heroFloat 9s ease-in-out infinite alternate}
+@keyframes heroFloat{to{transform:translate(-35px,35px) scale(1.14)}}
+.eyebrow{display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#8dffcf;box-shadow:0 0 14px #8dffcf;animation:statusPulse 1.8s ease-in-out infinite}
+@keyframes statusPulse{50%{opacity:.4;box-shadow:0 0 3px #8dffcf}}
+h1{font-size:clamp(36px,6vw,58px);text-shadow:0 8px 38px #0008}
+.subtitle{line-height:1.65}
+.hud-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px;max-width:760px}
+.hud-tile{position:relative;overflow:hidden;min-height:76px;padding:14px 16px;border:1px solid #ffffff1c;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff12,0 12px 30px #0002;backdrop-filter:blur(16px);transition:transform .25s,border-color .25s,background .25s}
+.hud-tile:hover{transform:translateY(-4px);border-color:#a8f0dc66;background:linear-gradient(145deg,#a8f0dc1b,#ffffff08)}
+.hud-label{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:#9eaabe;font-weight:850}
+.hud-value{margin-top:7px;font-size:17px;font-weight:850;letter-spacing:-.03em;color:#f4fffc}
+.hud-value small{font-size:10px;color:#9fb6b3;font-weight:650;letter-spacing:.06em}
+.hud-live{display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#8dffcf;box-shadow:0 0 12px #8dffcf}
+.letter-section{transition:transform .25s,border-color .25s,background .25s;animation:sectionRise .55s both}
+.letter-section:hover{border-color:#a8f0dc35;background:#ffffff09;transform:translateY(-2px)}
+@keyframes sectionRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.letter-header{display:flex;align-items:center;gap:10px}
+.letter-header:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#a8f0dc55,transparent)}
+input[type=button]{border-radius:14px;min-height:49px;background:linear-gradient(135deg,#ffffff13,#ffffff06);transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+input[type=button]:hover{transform:translateY(-3px) scale(1.012);border-color:#a8f0dca0;box-shadow:0 12px 30px #0005,0 0 22px #a8f0dc12}
+@media(max-width:650px){.topbar{padding:11px;border-radius:16px}.hero{padding:23px 18px}.hud-strip{grid-template-columns:1fr 1fr;gap:8px}.hud-tile:last-child{grid-column:1/-1}.hud-tile{min-height:68px;padding:12px}.hud-value{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -54,6 +90,11 @@ input[type=button]:active{transform:translateY(0)}
 <main class="main-content">
   <header class="topbar"><div class="brand">MOMO <span>STUDIOS</span></div><input type="search" placeholder="Search all arcade games, including Second Calc…" id="searchInput" aria-label="Search games"></header>
   <section class="hero"><div class="eyebrow">The complete arcade library</div><h1>Momo Studios</h1><div class="subtitle">Explore the full game collection. Pick a title and jump straight in.</div></section>
+  <div class="hud-strip" aria-label="Arcade status">
+  <div class="hud-tile"><div class="hud-label">System status</div><div class="hud-value"><span class="hud-live"></span>ONLINE <small>READY TO PLAY</small></div></div>
+  <div class="hud-tile"><div class="hud-label">Game collection</div><div class="hud-value" id="hudGameCount">— <small>TITLES</small></div></div>
+  <div class="hud-tile"><div class="hud-label">Quick controls</div><div class="hud-value">SEARCH <small>· BROWSE · PLAY</small></div></div>
+</div>
   <div id="sections-container"></div>
 </main>
 <button id="ytButton" type="button">▶ YouTube</button>
@@ -2760,6 +2801,7 @@ let files = [
 "cl�oo",
 "cl?"
 ];
+const hudCount=document.getElementById('hudGameCount');if(hudCount)hudCount.innerHTML=files.length.toLocaleString()+' <small>TITLES</small>';
 function generateAllSections() {
   try {
     document.getElementById("lolbutton").remove();
