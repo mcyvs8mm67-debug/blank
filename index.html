@@ -31,6 +31,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-app
 .cp-video b{display:block;padding:10px 11px 3px;font-size:13px;line-height:1.35}
 .cp-video small{display:block;padding:0 11px 11px;color:#aeb8c8;font-size:11px}
 #cp-video-status{padding:15px;color:#aeb8c8;font-size:13px}
+#cp-yt-nav{display:flex;gap:8px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+#cp-yt-nav::-webkit-scrollbar{display:none}
+.cp-yt-chip{flex:0 0 auto;border:1px solid #ffffff20;border-radius:999px;padding:8px 13px;background:#ffffff10;color:#e9edf5;font-size:12px;font-weight:700;cursor:pointer}
+.cp-yt-chip.active,.cp-yt-chip:hover{background:#f1f3f5;color:#111827;border-color:#fff}
+#cp-video-status a{color:#9bdcff;text-decoration:underline;margin-left:6px}
+#cp-video-results{padding-top:6px}
+
 #cp-back{display:none;border:1px solid #ffffff28;border-radius:12px;padding:0 14px;background:#ffffff13;color:white;font-weight:700}
 @media(max-width:560px){#cp-video-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.cp-video b{font-size:11px;padding:7px}.cp-video small{font-size:10px;padding:0 7px 8px}}
 #cp-graph-shade{position:fixed;inset:0;z-index:2147483002;display:none;place-items:center;padding:14px;background:#070a10d9;backdrop-filter:blur(25px)}
@@ -162,13 +169,30 @@ try{
 
  // Full in-page YouTube-style video search and player.
  const ytShade=document.createElement("div");ytShade.id="cp-shade";
- ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-fullscreen" title="Full screen" aria-label="Full screen">⛶</button><button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Search any video…" autocomplete="off"><button id="cp-search">Search</button><button id="cp-back">← Results</button></div><div id="cp-video-status">Search for music, tutorials, gaming, science, or anything else.</div><div id="cp-video-results"></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
+ ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-fullscreen" title="Full screen" aria-label="Full screen">⛶</button><button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Search any video…" autocomplete="off"><button id="cp-search">Search</button><button id="cp-back">← Results</button></div><nav id="cp-yt-nav" aria-label="YouTube categories"><button class="cp-yt-chip active" data-query="trending videos">Home</button><button class="cp-yt-chip" data-query="music videos">Music</button><button class="cp-yt-chip" data-query="gaming videos">Gaming</button><button class="cp-yt-chip" data-query="science and technology">Technology</button><button class="cp-yt-chip" data-query="educational videos">Education</button><button class="cp-yt-chip" data-query="live streams">Live</button><button class="cp-yt-chip" data-query="youtube shorts">Shorts</button></nav><div id="cp-video-status">Search for music, tutorials, gaming, science, or anything else.</div><div id="cp-video-results"></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
  document.body.appendChild(ytShade);
  const input=ytShade.querySelector("#cp-query"),frame=ytShade.querySelector("#cp-frame"),results=ytShade.querySelector("#cp-video-results"),status=ytShade.querySelector("#cp-video-status"),back=ytShade.querySelector("#cp-back");
+ const ytNav=ytShade.querySelector("#cp-yt-nav");
+ function playVideo(videoId){
+   results.style.display="none";status.style.display="none";frame.style.display="block";back.style.display="inline-block";
+   frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1";
+ }
+ function getDirectVideoId(value){
+   const match=value.match(/(?:youtube\\.com\\/(?:watch\\?v=|shorts\\/|embed\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{11})/i);
+   if(match)return match[1];
+   return /^[A-Za-z0-9_-]{11}$/.test(value)?value:null;
+ }
+ ytNav.addEventListener("click",e=>{
+   const chip=e.target.closest(".cp-yt-chip");if(!chip)return;
+   ytNav.querySelectorAll(".cp-yt-chip").forEach(x=>x.classList.toggle("active",x===chip));
+   input.value=chip.dataset.query;searchVideos();
+ });
+
 
  function closeYT(){ytShade.classList.remove("open");frame.src="about:blank";}
  async function searchVideos(){
    const q=input.value.trim();if(!q){status.textContent="Type something to search for.";return;}
+   const directId=getDirectVideoId(q);if(directId){playVideo(directId);return;}
    frame.style.display="none";frame.src="about:blank";results.style.display="grid";back.style.display="none";
    results.innerHTML="";status.style.display="block";status.textContent="Searching videos…";
    let videos=null;
@@ -181,7 +205,8 @@ try{
      if(!response.ok)throw Error(payload.error||"Video search is temporarily unavailable.");
      videos=Array.isArray(payload.videos)?payload.videos:[];
    }catch(err){
-     status.textContent=err.message||"Video search is temporarily unavailable. Try again.";
+     status.textContent=err.message||"Video search is temporarily unavailable.";
+     const fallback=document.createElement("a");fallback.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);fallback.target="_blank";fallback.rel="noopener noreferrer";fallback.textContent="Search directly on YouTube";status.appendChild(fallback);
      return;
    }
    if(!videos.length){status.textContent="No videos found. Try another search.";return;}
@@ -192,7 +217,7 @@ try{
      const title=document.createElement("b");title.textContent=v.title||"Untitled video";
      const author=document.createElement("small");author.textContent=v.author||"YouTube video";
      card.append(img,title,author);
-     card.onclick=()=>{results.style.display="none";status.style.display="none";frame.style.display="block";back.style.display="inline-block";frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.videoId)+"?autoplay=1&rel=0";};
+     card.onclick=()=>playVideo(v.videoId);
      results.appendChild(card);
    }
  }
