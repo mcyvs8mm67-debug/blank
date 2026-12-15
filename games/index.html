@@ -3202,7 +3202,7 @@ function closeGamePlayer(){
 (function(){
  const shade=document.getElementById('proxyShade'),open=document.getElementById('proxyOpen'),close=document.getElementById('proxyClose'),frame=document.getElementById('proxyFrame');
  if(!shade||!open||!close||!frame)return;
- function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');if(!frame.src)frame.src=frame.dataset.src;document.body.style.overflow='hidden';close.focus();}
+ function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;document.body.style.overflow='hidden';close.focus();}
  function hide(){shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  open.addEventListener('click',show);close.addEventListener('click',hide);
  shade.addEventListener('click',e=>{if(e.target===shade)hide();});
