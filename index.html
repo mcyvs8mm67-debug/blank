@@ -250,6 +250,88 @@ body:before{
  @keyframes auroraIn{from{opacity:.6;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 }
 
+
+/* Calcpad — editorial, human-first product direction */
+:root{--bg:#10151d;--surface:#1b232d;--surface-2:#28333f;--screen:#111923;--line:#3b4855;--text:#f3f1eb;--muted:#a9b0b5;--mint:#a9d5c8;--mint-ink:#13251f;--amber:#e9b58b;--amber-bg:#45352e}
+html{background:#10151d}
+body{background:radial-gradient(ellipse at 12% 0%,#a9d5c810,transparent 34%),radial-gradient(ellipse at 90% 12%,#e9b58b0b,transparent 28%),linear-gradient(150deg,#10151d,#151e28 58%,#111923);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{opacity:.09;background-size:56px 56px}
+.shell{width:min(100%,1040px)}
+.masthead{margin-bottom:25px}
+.wordmark{font-size:15px;letter-spacing:.16em}
+.brand-mark{width:7px;height:7px;background:#a9d5c8;box-shadow:none}
+.brand-caption{color:#aeb5b8;font-size:11px}
+.mast-meta{border-color:#46515a;background:#1b252e;color:#c0c5c5;backdrop-filter:none;letter-spacing:.09em}
+.live-dot{background:#a9d5c8;box-shadow:none}
+.intro{min-height:250px;margin-bottom:18px;padding:clamp(25px,4vw,43px);border:1px solid #56636c;background:linear-gradient(112deg,#202c35 0%,#202a32 64%,#29342f 100%);border-radius:19px;box-shadow:0 16px 38px #0003,0 1px 0 #ffffff0b inset}
+.intro:before{background:linear-gradient(100deg,transparent 55%,#a9d5c809 100%)}
+.eyebrow{color:#b8d4cb;letter-spacing:.13em;font-size:9px}
+.eyebrow-line{background:#a9d5c8}
+.intro h1{font-size:clamp(34px,5.2vw,53px);font-weight:650;letter-spacing:-.055em;line-height:1.04}
+.intro h1 em{color:#b6ddcf;background:none;-webkit-text-fill-color:initial}
+.intro p{max-width:440px;color:#c0c6c5;font-size:13px;line-height:1.75}
+.feature-row{gap:9px 18px}
+.feature-row span{color:#d1d5d1;font-size:10px}
+.feature-row i{background:#a9d5c8;box-shadow:none}
+.intro-art{opacity:.6;filter:saturate(.55)}
+.orbit-one,.orbit-two{border-color:#a9d5c83b}
+.orbit-core{border:1px solid #a9d5c866;border-radius:19px;background:#a9d5c815;box-shadow:none;color:#c8e6db}
+.float-symbol{border-color:#71827b55;background:#26352f;color:#c7e0d5;box-shadow:none}
+.symbol-b,.symbol-d{color:#edc6a5}
+.purpose{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:26px;align-items:stretch;margin:0 0 19px;padding:25px 27px;border:1px solid #46535d;border-radius:18px;background:#19232c}
+.purpose-main{max-width:690px}
+.purpose-kicker{color:#a9d5c8;font-size:9px;font-weight:800;letter-spacing:.16em}
+.purpose h2{margin:12px 0 13px;color:#f0f0e9;font-size:clamp(22px,3vw,31px);font-weight:620;line-height:1.18;letter-spacing:-.04em}
+.purpose h2 span{color:#b6c5bf}
+.purpose p{max-width:680px;margin:0 0 10px;color:#b2bbbd;font-size:12px;line-height:1.8}
+.purpose-note{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:17px;border-left:1px solid #46535d}
+.note-mark{color:#a9d5c8;font-size:10px;font-weight:800;letter-spacing:.15em}
+.purpose-note strong{color:#e9eee9;font-size:13px;font-weight:650}
+.purpose-note>span:last-child{color:#aeb9b8;font-size:11px;line-height:1.7}
+.calculator{border-color:#56636d;background:linear-gradient(145deg,#202b35,#19232d);border-radius:20px;box-shadow:0 20px 55px #0005,0 1px 0 #ffffff0d inset}
+.display{background:linear-gradient(135deg,#111a23,#151f28);border-bottom-color:#394751;min-height:205px}
+.display:after{background:linear-gradient(90deg,transparent,#a9d5c87a,transparent)}
+.mode{border-color:#607c70;background:#23372f;color:#b9e0d1}
+#result{text-shadow:none}
+.keypad{background:#1b2630;gap:9px}
+.key{border-color:#46535e;background:linear-gradient(155deg,#303d48,#28343e);box-shadow:0 2px 0 #ffffff08 inset,0 4px 9px #0002}
+.key:hover{background:#3a4a54;border-color:#82968f;box-shadow:0 4px 12px #0003}
+.key.fn{background:#27343e;border-color:#414f59;color:#c5cfcd}
+.key.op{background:#46362f;border-color:#715849;color:#f0c39e}
+.key.action{background:#3c3533;border-color:#5b5049;color:#e9c7ae}
+.key.equals{background:linear-gradient(135deg,#b8dfcf,#94c9b7);border-color:#c5e9db;color:#17271f;box-shadow:0 4px 13px #8ecbb522}
+.key.equals:hover{background:#c5e9db;box-shadow:0 5px 15px #8ecbb533}
+.side{border-color:#46535e;background:#1a252e;box-shadow:0 14px 34px #0003;padding:18px;border-radius:18px}
+.history-item{border-color:#44535d;background:#26333d}
+.history-item:hover{border-color:#8eafa1;background:#2c3c42}
+.history-item span{color:#adb9b8}
+.history-item strong{color:#f0f0e9}
+.side-head strong{color:#e0e6e1}
+.side-head button,.display-bottom button{color:#b4dfce}
+.hint{border-top-color:#46535e;color:#aab5b6}
+.hint b{color:#d4ded8}
+.footer{color:#87969a;letter-spacing:.07em}
+@media(max-width:700px){
+ .masthead{margin-bottom:17px}
+ .intro{min-height:195px;margin-bottom:13px;padding:23px 20px;border-radius:16px}
+ .intro h1{font-size:clamp(31px,8.5vw,42px)}
+ .intro p{max-width:290px;font-size:11px;line-height:1.65}
+ .intro-art{right:-53px;opacity:.24}
+ .feature-row span{font-size:8px}
+ .purpose{grid-template-columns:1fr;gap:14px;padding:20px;border-radius:15px}
+ .purpose h2{font-size:23px}
+ .purpose p{font-size:11px}
+ .purpose-note{border-left:0;border-top:1px solid #46535d;padding:13px 0 0;gap:7px}
+ .layout{gap:13px}
+ .calculator{border-radius:17px}
+ .display{min-height:177px}
+ .side{border-radius:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .intro{animation:none}
+ .orbit-one,.orbit-two,.orbit-core{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -257,12 +339,21 @@ body:before{
 <header class="masthead"><div><div class="wordmark">CALC<span>PAD</span><i class="brand-mark"></i></div><div class="brand-caption">A clearer way to work through numbers.</div></div><div class="mast-meta"><span class="live-dot"></span><span>SCIENTIFIC WORKSPACE</span></div></header>
 <section class="intro" aria-label="Calculator introduction">
   <div class="intro-copy">
-    <div class="eyebrow"><span class="eyebrow-line"></span> YOUR EVERYDAY MATH SPACE</div>
-    <h1>Make numbers<br><em>make sense.</em></h1>
-    <p>A focused scientific calculator, built to keep every calculation clear.</p>
-    <div class="feature-row"><span><i></i> Fast calculations</span><span><i></i> Scientific tools</span><span><i></i> Keyboard ready</span></div>
+    <div class="eyebrow"><span class="eyebrow-line"></span> MATH SHOULD FEEL MORE APPROACHABLE</div>
+    <h1>A little more clarity.<br><em>A lot less friction.</em></h1>
+    <p>Calcpad is a straightforward place to work things out — from quick everyday sums to the science and maths you’re learning.</p>
+    <div class="feature-row"><span><i></i> No clutter</span><span><i></i> Scientific functions</span><span><i></i> Your recent work</span></div>
   </div>
-  <div class="intro-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">∑</div><span class="float-symbol symbol-a">π</span><span class="float-symbol symbol-b">√x</span><span class="float-symbol symbol-c">x²</span><span class="float-symbol symbol-d">÷</span></div>
+  <div class="intro-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">+</div><span class="float-symbol symbol-a">12</span><span class="float-symbol symbol-b">√x</span><span class="float-symbol symbol-c">π</span><span class="float-symbol symbol-d">=</span></div>
+</section>
+<section class="purpose" aria-label="Why Calcpad exists">
+  <div class="purpose-main">
+    <div class="purpose-kicker">WHY WE MADE CALCPAD</div>
+    <h2>Math is part of everyday life.<br><span>Using it shouldn’t be complicated.</span></h2>
+    <p>We made Calcpad because a calculator should help you focus on the problem — not make you fight the tool. Sometimes you need to check a quick total. Sometimes you’re studying, exploring a formula, or trying to understand what happens when a number changes. You deserve a space that feels clear, dependable, and easy to use.</p>
+    <p>Our goal is simple: make useful maths tools feel welcoming to more people, whether you’re at school, at work, or figuring something out for yourself.</p>
+  </div>
+  <div class="purpose-note"><span class="note-mark">01</span><strong>Made to be useful.</strong><span>Clear tools, familiar controls, and less visual noise — so the maths stays in the foreground.</span></div>
 </section>
 <div class="layout">
 <section class="calculator" aria-label="Scientific calculator">
