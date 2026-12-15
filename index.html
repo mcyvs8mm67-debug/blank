@@ -332,6 +332,26 @@ body:before{opacity:.09;background-size:56px 56px}
  .orbit-one,.orbit-two,.orbit-core{animation:none}
 }
 
+
+/* Color-pop keypad refresh */
+.keypad{gap:10px;padding:20px;background:linear-gradient(160deg,#1d2938,#182332)}
+.key{position:relative;isolation:isolate;overflow:hidden;min-height:64px;border:1px solid #66718d80;border-radius:16px;background:linear-gradient(145deg,#3a4568 0%,#293651 58%,#243047 100%);color:#f7f7ff;font-size:18px;font-weight:680;box-shadow:0 7px 16px #03081755,0 1px 0 #ffffff20 inset,0 -2px 0 #080e1c35 inset;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,border-color .18s,box-shadow .18s}
+.key:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.55;background:linear-gradient(125deg,#ffffff22,transparent 42%,#ffffff08);pointer-events:none}
+.key:hover{transform:translateY(-2px);filter:brightness(1.17);border-color:#a6b5e5;box-shadow:0 11px 23px #03081770,0 0 0 1px #a99aff25,0 1px 0 #ffffff2a inset}
+.key:active{transform:translateY(1px) scale(.96);filter:brightness(1.25);box-shadow:0 2px 6px #03081770,0 0 18px #9b8aff38}
+.key:focus-visible{outline:2px solid #9be9e0;outline-offset:3px}
+.key.fn{border-color:#536a91;background:linear-gradient(145deg,#35476b,#273954);color:#c9dcff;font-weight:650}
+.key.fn:hover{border-color:#91b5ed;box-shadow:0 10px 22px #03081770,0 0 18px #75b9ff25}
+.key.op{border-color:#a86b78;background:linear-gradient(145deg,#a65370,#70435f 65%,#503752);color:#ffe4df;box-shadow:0 7px 17px #170b1c55,0 1px 0 #ffffff30 inset}
+.key.op:hover{border-color:#ffc1bb;box-shadow:0 10px 24px #a6537045,0 1px 0 #ffffff40 inset}
+.key.action{border-color:#9277bd;background:linear-gradient(145deg,#7955a2,#544475 70%,#3b385d);color:#f4e7ff}
+.key.action:hover{border-color:#d1b0ff;box-shadow:0 10px 24px #7955a255,0 1px 0 #ffffff40 inset}
+.key.equals{border:1px solid #d5fff6;background:linear-gradient(120deg,#b0a0ff 0%,#7bdde8 52%,#9aefc9 100%);color:#10212a;font-size:23px;font-weight:850;text-shadow:0 1px 0 #ffffff80;box-shadow:0 4px 0 #ffffff66 inset,0 9px 24px #69d9d655,0 -2px 0 #418d9255 inset}
+.key.equals:hover{filter:brightness(1.1) saturate(1.1);border-color:#fff;box-shadow:0 12px 28px #69d9d677,0 4px 0 #ffffff80 inset}
+.key.equals:active{transform:translateY(1px) scale(.96)}
+@media(max-width:700px){.keypad{padding:12px;gap:7px}.key{min-height:56px;border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.key{transition:none}}
+
 </style>
 </head>
 <body>
