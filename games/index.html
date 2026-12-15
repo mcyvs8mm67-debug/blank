@@ -285,6 +285,48 @@ body{background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),rad
 .hero-tags span{color:#dce7e4;border-color:#536276;background:#172333}
 @media(max-width:700px){.game-card{min-height:105px}.game-card-copy{padding:8px 9px 3px}.game-type-label{margin:10px 9px 0}.game-play{font-size:8px;padding:5px 6px}}
 </style>
+<style>
+:root{--bg:#111923;--glass:rgba(31,45,57,.82);--line:rgba(191,211,214,.16);--muted:#a8b4bc;--accent:#91cbbb}
+body{background:radial-gradient(ellipse at 12% 0%,#c38b5c18,transparent 35%),radial-gradient(ellipse at 90% 12%,#79b7a515,transparent 34%),#111923;color:#f2f0e9}
+.sidebar{background:#17232deF;border-color:#3a4b58;box-shadow:0 14px 38px #0005;backdrop-filter:blur(14px)}
+.brandmark{background:#91cbbb;color:#10231f;box-shadow:none;border-radius:11px}
+.sidebar-btn{background:#243443;border-color:#344655;color:#e6e7e1}
+.sidebar-btn:hover{background:#344b58;border-color:#91cbbb;transform:none}
+.topbar{background:#192631;border-color:#3a4b58;box-shadow:0 12px 34px #0004;backdrop-filter:blur(14px)}
+.topbar:after{display:none}
+.brand span{color:#91cbbb;text-shadow:none}
+#searchInput{background:#101a23;border-color:#3a4b58;box-shadow:none}
+#searchInput:focus{border-color:#91cbbb;box-shadow:0 0 0 3px #91cbbb22;transform:none}
+.hero{background:linear-gradient(125deg,#263744,#1a2833 65%,#29352f);border-color:#455764;box-shadow:0 18px 48px #0004;backdrop-filter:none}
+.hero:before,.hero:after{display:none}
+.eyebrow{color:#91cbbb}.eyebrow:before{background:#91cbbb;box-shadow:none;animation:none}
+h1{text-shadow:none;letter-spacing:-.045em}
+.hud-strip{gap:9px}
+.hud-tile{background:#1b2a35;border-color:#3a4b58;box-shadow:inset 0 1px #ffffff0b,0 8px 22px #0002;backdrop-filter:none;transition:border-color .15s}
+.hud-tile:before{display:none}
+.hud-tile:hover{transform:none;border-color:#91cbbb;background:#20333d}
+.hud-icon{background:#91cbbb18;border-color:#91cbbb40;color:#a7dfd1}
+.hud-value strong,.hud-tile:nth-child(2) .hud-value strong{background:none;color:#f2f0e9;-webkit-text-fill-color:currentColor}
+.hud-live{background:#91cbbb;box-shadow:none}
+.arcade-command{background:#192631;border-color:#3a4b58;box-shadow:0 10px 28px #0003;backdrop-filter:none}
+.command-title{color:#d9e2df}.jump-rail{scrollbar-color:#91cbbb55 transparent}
+.jump-chip{background:#243443;border-color:#405361;color:#c8d0d2}
+.jump-chip:hover,.jump-chip:focus-visible{color:#10231f;background:#91cbbb;border-color:#91cbbb;box-shadow:none;transform:none}
+.search-meta strong{color:#91cbbb}
+.search-meter span{background:linear-gradient(90deg,#91cbbb,#e6ad78);box-shadow:none}
+.letter-section{background:#192631;border-color:#354754;box-shadow:0 8px 25px #0002;backdrop-filter:none;animation:none;transition:border-color .15s}
+.letter-section:hover{border-color:#718d8d;background:#1c2c37;transform:none}
+.letter-header{color:#f2f0e9;text-shadow:none}.letter-header:after{background:linear-gradient(90deg,#91cbbb55,transparent)}
+.game-card{border-color:#394d5b!important;border-radius:11px!important;background:#223340!important;box-shadow:none!important;transition:background .15s,border-color .15s!important}
+.game-card:hover{transform:translateY(-1px)!important;border-color:#91cbbb!important;background:#2a414c!important;box-shadow:0 7px 18px #0003!important}
+.game-type-label{background:#263b43!important;border-color:#486a68!important;color:#a5d9ca!important;border-radius:5px!important}
+.game-card-copy strong{color:#f0eee7}
+.game-play{background:#e6ad78!important;border-color:#e6ad78!important;color:#1b2227!important;box-shadow:none!important}
+#ytButton{background:#49382f;border-color:#775740;box-shadow:0 8px 22px #0004;backdrop-filter:none}
+#ytButton:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:650px){.sidebar{backdrop-filter:none}.topbar{position:relative;top:auto}.hud-tile{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar"><div class="brandmark" aria-label="Momo Studios">M</div></aside>
