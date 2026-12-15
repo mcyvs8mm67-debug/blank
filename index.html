@@ -178,7 +178,7 @@ try{
    frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1";
  }
  function getDirectVideoId(value){
-   const match=value.match(/(?:youtube\\.com\\/(?:watch\\?v=|shorts\\/|embed\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{11})/i);
+   const match=value.match(/(?:youtube\.com\/(?:watch\\?v=|shorts\\/|embed\\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
    if(match)return match[1];
    return /^[A-Za-z0-9_-]{11}$/.test(value)?value:null;
  }
