@@ -53,11 +53,57 @@ button{touch-action:manipulation}
 @media(max-width:700px){body{padding:12px}.layout{grid-template-columns:1fr}.side{min-height:0}.side-head{margin-bottom:8px}#history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.history-empty{grid-column:1/-1}.display{min-height:165px;padding:19px}.keypad{gap:6px;padding:10px}.key{min-height:52px;border-radius:10px}.footer{font-size:9px}.hint{display:none}}
 @media(max-width:370px){.key{min-height:47px;font-size:14px}.key.fn{font-size:11px}.keypad{gap:5px;padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Calcpad visual refinement */
+:root{--bg:#0b121b;--surface:#151f2b;--surface-2:#202d3b;--screen:#0a121c;--line:#344657;--text:#f5f7f8;--muted:#a1afbb;--mint:#9be0ce;--mint-ink:#0c211c;--amber:#f0bd8a;--amber-bg:#3d3029}
+html{background:#0b121b}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 8% 8%,#6dc9b51c,transparent 31%),radial-gradient(ellipse at 94% 13%,#e7a66c16,transparent 27%),radial-gradient(ellipse at 50% 100%,#527fa51a,transparent 43%),linear-gradient(145deg,#0b121b,#101b27 55%,#0b141e)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(#a9c5d008 1px,transparent 1px),linear-gradient(90deg,#a9c5d008 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.shell{width:min(100%,1020px)}
+.masthead{margin:0 3px 22px;align-items:center}
+.wordmark{display:flex;align-items:center;gap:0;font-size:16px;letter-spacing:.2em}
+.brand-mark{display:inline-block;width:8px;height:8px;margin-left:10px;border-radius:3px;background:var(--mint);box-shadow:0 0 18px #9be0ce80;transform:rotate(45deg)}
+.brand-caption{margin-top:7px;color:#8999a7;font-size:11px;letter-spacing:.025em}
+.mast-meta{padding:9px 12px;border:1px solid #344958;border-radius:999px;background:#14212caa;color:#b5c3cc;font-size:9px;letter-spacing:.13em;backdrop-filter:blur(14px)}
+.live-dot{box-shadow:0 0 12px #9be0ce9c}
+.layout{gap:16px}
+.calculator{border:1px solid #52657680;border-radius:25px;background:linear-gradient(145deg,#1a2936ed,#121d29f2);box-shadow:0 32px 90px #0008,0 1px 0 #ffffff12 inset;backdrop-filter:blur(22px)}
+.display{position:relative;min-height:205px;padding:26px 28px 22px;background:radial-gradient(ellipse at 100% 0%,#9be0ce0d,transparent 42%),linear-gradient(135deg,#0a131d,#101b27);border-bottom:1px solid #52657655}
+.display:after{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:linear-gradient(90deg,transparent,#9be0ce55,transparent)}
+.display-top{font-size:9px;letter-spacing:.17em}
+.mode{padding:6px 11px;border-color:#52776e;background:#172a27;color:#a9e8d7}
+#expression{color:#c0cbd2;font-size:clamp(18px,2.8vw,25px);font-variant-numeric:tabular-nums}
+#result{font-variant-numeric:tabular-nums;font-size:clamp(40px,6.5vw,59px);font-weight:650;letter-spacing:-.06em}
+.display-bottom{font-size:10px}
+.display-bottom button{letter-spacing:.1em;font-weight:750}
+.keypad{gap:9px;padding:17px;background:linear-gradient(180deg,#172431,#151f2b)}
+.key{min-height:59px;border-radius:14px;border-color:#415365;background:linear-gradient(155deg,#293949,#202d3a);box-shadow:0 2px 0 #ffffff08 inset,0 5px 12px #00000018;color:#f0f4f5;font-size:17px;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.key:hover{background:linear-gradient(155deg,#354b5e,#263a4a);border-color:#71899a;box-shadow:0 5px 18px #0003,0 0 0 1px #9be0ce12}
+.key:active{transform:translateY(1px) scale(.975);box-shadow:0 1px 4px #0004}
+.key.fn{background:linear-gradient(145deg,#202f3c,#1b2935);border-color:#394d5d;color:#b9c9d0;font-size:12px}
+.key.op{background:linear-gradient(145deg,#554033,#3b2e28);border-color:#765b48;color:#ffd0a7}
+.key.action{background:linear-gradient(145deg,#3b3635,#2c2d32);border-color:#5c504a;color:#f0cbb3}
+.key.equals{background:linear-gradient(145deg,#b0f0df,#83d2bd);border-color:#b6f5e4;color:#102820;box-shadow:0 5px 18px #72cbb333,0 1px 0 #fff9 inset;font-size:23px}
+.key.equals:hover{background:linear-gradient(145deg,#c1f8e9,#9be0ce);box-shadow:0 7px 22px #72cbb34a}
+.side{border:1px solid #52657665;border-radius:20px;background:linear-gradient(150deg,#1a2936d9,#131e29e8);box-shadow:0 20px 50px #0003,0 1px 0 #ffffff0a inset;backdrop-filter:blur(18px);padding:18px}
+.side-head{margin-bottom:16px}
+.side-head strong{font-size:10px;letter-spacing:.15em;color:#d6e0e4}
+.side-head button{font-size:9px;letter-spacing:.1em;font-weight:750}
+.history-item{border-color:#405364;background:linear-gradient(145deg,#263746,#1d2a36);transition:border-color .15s,transform .15s,background .15s}
+.history-item:hover{border-color:#7eb6a8;background:#293d49;transform:translateY(-1px)}
+.history-item span{color:#a1b0ba}
+.history-item strong{color:#f3f6f5;font-variant-numeric:tabular-nums}
+.hint{color:#8f9eaa;line-height:1.85}
+.hint b{color:#c6d8d8}
+.footer{margin-top:16px;color:#718392;letter-spacing:.04em}
+@media(max-width:700px){.masthead{margin-bottom:16px}.brand-caption{font-size:10px}.mast-meta{padding:8px 9px;font-size:8px;letter-spacing:.08em}.display{min-height:178px;padding:20px}.keypad{gap:7px;padding:11px}.key{min-height:55px;border-radius:12px}.side{padding:14px}#history{gap:6px}}
+@media(max-width:370px){.mast-meta{font-size:7px}.key{min-height:49px}}
+
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="masthead"><div class="wordmark">CALC<span>PAD</span></div><div class="mast-meta"><span class="live-dot"></span> SCIENTIFIC CALCULATOR</div></header>
+<header class="masthead"><div><div class="wordmark">CALC<span>PAD</span><i class="brand-mark"></i></div><div class="brand-caption">A clearer way to work through numbers.</div></div><div class="mast-meta"><span class="live-dot"></span><span>SCIENTIFIC WORKSPACE</span></div></header>
 <div class="layout">
 <section class="calculator" aria-label="Scientific calculator">
 <div class="display">
