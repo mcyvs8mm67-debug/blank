@@ -52,7 +52,7 @@ input[type=button]:active{transform:translateY(0)}
 <body>
 <aside class="sidebar" id="sidebar"><div class="brandmark" aria-label="Momo Studios">M</div></aside>
 <main class="main-content">
-  <header class="topbar"><div class="brand">MOMO <span>STUDIOS</span></div><input type="search" placeholder="Search the entire game library…" id="searchInput" aria-label="Search games"></header>
+  <header class="topbar"><div class="brand">MOMO <span>STUDIOS</span></div><input type="search" placeholder="Search all arcade games, including Second Calc…" id="searchInput" aria-label="Search games"></header>
   <section class="hero"><div class="eyebrow">The complete arcade library</div><h1>Momo Studios</h1><div class="subtitle">Explore the full game collection. Pick a title and jump straight in.</div></section>
   <div id="sections-container"></div>
 </main>
@@ -2905,19 +2905,16 @@ generateAllSections();
 </script>
 <script>document.getElementById('searchInput').addEventListener('input', function () {
   const query = this.value.toLowerCase().trim();
-  const sections = document.querySelectorAll('.letter-section');
-
-  sections.forEach(section => {
+  // Search every game button in the arcade, including the dynamically-added Second Calc collection.
+  document.querySelectorAll('#sections-container .letter-section').forEach(section => {
     const buttons = section.querySelectorAll('input[type="button"]');
     let anyVisible = false;
-
     buttons.forEach(btn => {
-      const label = btn.value.toLowerCase();
-      const matches = query === '' || label.includes(query);
-      btn.style.display = matches ? '' : 'none';
+      const matches = !query || btn.value.toLowerCase().includes(query);
+      btn.hidden = !matches;
       if (matches) anyVisible = true;
     });
-    section.style.display = anyVisible ? '' : 'none';
+    section.hidden = query.length > 0 && !anyVisible;
   });
 });</script>
 <script>
@@ -2963,7 +2960,7 @@ function closeGamePlayer(){
   section.id='section-other-games';
   const heading=document.createElement('div');
   heading.className='letter-header';
-  heading.textContent='Other Games';
+  heading.textContent='Second Calc';
   section.appendChild(heading);
   const container=document.createElement('div');
   container.className='buttons-container';
@@ -2987,7 +2984,7 @@ function closeGamePlayer(){
   const count=document.createElement('div');
   count.className='subtitle';
   count.style.marginTop='12px';
-  count.textContent=available.length+' additional activities included';
+  count.textContent=available.length+' games in Second Calc — searchable from the main search bar';
   section.appendChild(count);
 })();
 </script>
