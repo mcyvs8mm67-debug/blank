@@ -272,6 +272,59 @@ body{background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),rad
 .game-thumb-fallback strong{font-size:12px;color:#f4eee7}
 .game-thumb-fallback small{font-size:8px;color:#b7c6d3;letter-spacing:.12em}
 @media(prefers-reduced-motion:reduce){.game-card,.category-chip,.jump-chip{transition:none!important}}
+
+/* MOMO STUDIOS HUD — refined command-center interface */
+.topbar{padding:14px 17px;border-radius:18px;border-color:#526276;background:linear-gradient(110deg,#1c2a3b,#192638 62%,#26333b);box-shadow:0 13px 34px #050b14a8,inset 0 1px #ffffff18}
+.brand{font-size:13px;letter-spacing:.24em;color:#f5f2e9}
+.brand span{color:#a9d5c8}
+#searchInput{min-height:46px;padding:13px 17px;border-radius:12px;border-color:#536779;background:#101c29;color:#f7f5ef;box-shadow:inset 0 1px #ffffff12,0 5px 15px #0002}
+#searchInput::placeholder{color:#91a0aa}
+#searchInput:focus{border-color:#a9d5c8;box-shadow:0 0 0 3px #a9d5c822,0 8px 22px #0004}
+.hero.hero-upgrade{min-height:250px;padding:clamp(27px,4vw,43px);border-radius:23px;border-color:#61736f;background:radial-gradient(ellipse at 83% 35%,#a9d5c81c,transparent 32%),linear-gradient(115deg,#263c48,#1d303b 57%,#35423a);box-shadow:0 22px 55px #050b1288,inset 0 1px #ffffff1c}
+.hero-upgrade h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.075em;line-height:.97}
+.hero-upgrade h1 span{background:linear-gradient(95deg,#b9e8d8,#d9d4b0 70%,#efbd91);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-upgrade .subtitle{max-width:490px;color:#c1ceca;font-size:14px;line-height:1.7}
+.hero-tags span{border-color:#65796f;background:#1a2d32;color:#d9e8df;letter-spacing:.12em;padding:8px 12px}
+.hud-strip{gap:13px;margin:0 auto 17px}
+.hud-tile{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:17px 18px;border-radius:17px;border-color:#596d70;background:linear-gradient(145deg,#253945,#1b2c37 66%,#293a37);box-shadow:0 13px 30px #030a1280,inset 0 1px #ffffff20;transition:transform .2s,border-color .2s,box-shadow .2s}
+.hud-tile:after{content:"";position:absolute;z-index:-1;right:-30px;bottom:-58px;width:145px;height:145px;border:1px solid #a9d5c81e;border-radius:50%;box-shadow:0 0 0 15px #a9d5c808,0 0 0 31px #a9d5c805;pointer-events:none}
+.hud-tile:hover{transform:translateY(-3px);border-color:#a9d5c8;box-shadow:0 18px 36px #030a128c,inset 0 1px #ffffff24}
+.hud-label{color:#b4c2bf;font-size:9px;letter-spacing:.18em}
+.hud-icon{width:27px;height:27px;border-radius:9px;border-color:#68877c;background:#314b49;color:#c4e5d8;font-size:13px}
+.hud-value{margin-top:9px;gap:7px;color:#f5f2e9}
+.hud-value strong{font-size:25px;letter-spacing:-.055em;color:#f3f1e9!important;background:none!important;-webkit-text-fill-color:currentColor}
+.hud-value small{color:#a9d5c8;font-size:9px;letter-spacing:.16em}
+.hud-sub{margin-top:8px;color:#99aaa9;font-size:9px;letter-spacing:.1em}
+.hud-live{width:7px;height:7px;background:#a9d5c8;box-shadow:0 0 13px #a9d5c8a8}
+.arcade-command{padding:17px 18px;border-radius:18px;border-color:#52675f;background:linear-gradient(120deg,#202f39,#1a2932);box-shadow:0 13px 30px #0003,inset 0 1px #ffffff12}
+.command-title{color:#e6eee8;letter-spacing:.2em}
+.command-hint{color:#9eafad}
+.jump-rail{gap:7px;padding:3px 1px 7px}
+.jump-chip{min-width:36px;height:36px;border-radius:10px;border-color:#50635f;background:#263941;color:#d1ddd7}
+.jump-chip:hover,.jump-chip:focus-visible{background:linear-gradient(135deg,#b9e8d8,#d6d5b2);border-color:#d5f1e3;color:#182820;box-shadow:0 6px 16px #a9d5c833;transform:translateY(-2px)}
+.search-meta{color:#9cadaa;font-size:10px}
+.search-meta strong{color:#c3e6d7;letter-spacing:.08em}
+.search-meter{height:4px;background:#0f1b22}
+.search-meter span{background:linear-gradient(90deg,#a9d5c8,#e7bd91);box-shadow:0 0 12px #a9d5c855}
+.category-dock{padding:18px;border-radius:18px;border-color:#4e625e;background:linear-gradient(135deg,#202f39,#1a2932);box-shadow:0 12px 28px #0003}
+.category-top h2{font-size:24px;letter-spacing:-.06em}
+.category-chip{padding:9px 13px;border-radius:10px;border-color:#4e625e;background:#253740;color:#cdd9d4;transition:background .16s,border-color .16s,transform .16s}
+.category-chip:hover,.category-chip.active{border-color:#a9d5c8;background:#34504b;color:#e6f5ed;box-shadow:0 5px 14px #0002}
+.category-chip:active{transform:scale(.97)}
+@media(max-width:650px){
+ .topbar{padding:11px;border-radius:15px}
+ .hero.hero-upgrade{min-height:225px;padding:23px 18px;border-radius:18px}
+ .hero-upgrade h1{font-size:clamp(35px,10vw,48px)}
+ .hero-upgrade .subtitle{font-size:12px}
+ .hud-strip{gap:8px}
+ .hud-tile{min-height:93px;padding:12px;border-radius:14px}
+ .hud-value strong{font-size:21px}
+ .arcade-command{padding:13px;border-radius:15px}
+ .category-dock{padding:14px;border-radius:15px}
+ .category-top h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.hud-tile,.category-chip,.jump-chip{transition:none}}
+
 </style>
 
 <style>
