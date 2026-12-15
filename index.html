@@ -49,11 +49,11 @@ try{
  proxyButton.id="calcpadProxyOpen";proxyButton.type="button";proxyButton.textContent="◉  WEB PROXY";
  const proxyShade=document.createElement("div");
  proxyShade.id="calcpadProxyShade";proxyShade.setAttribute("aria-hidden","true");
- proxyShade.innerHTML='<section id="calcpadProxyWindow" role="dialog" aria-modal="true" aria-label="Web proxy"><header id="calcpadProxyHead">WEB PROXY <span>Enter a website address on CroxyProxy</span><a href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button id="calcpadProxyClose" type="button" aria-label="Close proxy">×</button></header><div id="calcpadProxyNote">CroxyProxy opens in a new tab so its own address/search box works. Enter your destination there and press Go. Use only where permitted.</div><iframe id="calcpadProxyFrame" title="External web proxy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe></section>';
+ proxyShade.innerHTML='<section id="calcpadProxyWindow" role="dialog" aria-modal="true" aria-label="Web proxy"><header id="calcpadProxyHead">WEB PROXY <span>Browse right inside Calcpad</span><a href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button id="calcpadProxyClose" type="button" aria-label="Close proxy">×</button></header><div id="calcpadProxyNote">Enter a website address in CroxyProxy below. Your browsing session stays inside this window when the provider allows embedding.</div><iframe id="calcpadProxyFrame" title="External web proxy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe></section>';
  document.body.appendChild(proxyButton);document.body.appendChild(proxyShade);
  const proxyFrame=proxyShade.querySelector("#calcpadProxyFrame");
  const closeProxy=()=>{proxyShade.classList.remove("open");proxyShade.setAttribute("aria-hidden","true");document.body.style.overflow="";};
- proxyButton.addEventListener("click",()=>{window.open("https://www.croxyproxy.com/","_blank","noopener,noreferrer");});
+ proxyButton.addEventListener("click",()=>{proxyShade.classList.add("open");proxyShade.setAttribute("aria-hidden","false");if(!proxyFrame.hasAttribute("src"))proxyFrame.src="https://www.croxyproxy.com/";document.body.style.overflow="hidden";});
  proxyShade.querySelector("#calcpadProxyClose").addEventListener("click",closeProxy);
  proxyShade.addEventListener("click",e=>{if(e.target===proxyShade)closeProxy();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProxy();});
