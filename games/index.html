@@ -181,6 +181,13 @@ body{background:radial-gradient(ellipse at 8% 0%,#536bff35,transparent 35%),radi
 .yttools button{background:linear-gradient(135deg,#ff8a70,#db638b);color:#211322}.yttools .searchyt{background:#263655;color:#edf2ff}#ytClose{background:#263655;color:#fff}
 @media(max-width:700px){.game-thumb{height:91px}.game-thumb-fallback{padding:9px}.game-thumb-fallback strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.game-thumb img{transition:none}}
+
+/* Keep the large library responsive on phones and lower-powered devices. */
+body:before{animation:none;filter:blur(28px)}
+.topbar:after,.hud-tile:before{animation:none;display:none}
+.letter-section{animation:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.game-card{transition:transform .14s,border-color .14s,box-shadow .14s}
+.game-thumb img{transition:none}
 </style>
 </head>
 <body>
@@ -3013,7 +3020,7 @@ function generateAllSections() {
           const img = document.createElement("img");
           img.src = gameArtUrl(artPath);
           img.alt = (readableName || file) + " game artwork";
-          img.loading = "lazy"; img.decoding = "async"; img.width = 320; img.height = 180;
+          img.loading = "lazy"; img.decoding = "async"; img.fetchPriority = "low"; img.width = 320; img.height = 180;
           img.onerror = () => showGameFallback(thumb, readableName || file, gameCategory);
           thumb.appendChild(img);
           btn.classList.add("has-real-art");
