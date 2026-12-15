@@ -88,6 +88,36 @@ input[type=button]{border-radius:14px;min-height:49px;background:linear-gradient
 input[type=button]:hover{transform:translateY(-3px) scale(1.012);border-color:#a8f0dca0;box-shadow:0 12px 30px #0005,0 0 22px #a8f0dc12}
 @media(max-width:650px){.topbar{padding:11px;border-radius:16px}.hero{padding:23px 18px}.hud-strip{grid-template-columns:1fr 1fr;gap:8px}.hud-tile:last-child{grid-column:1/-1}.hud-tile{min-height:68px;padding:12px}.hud-value{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Arcade HUD v2 — command deck */
+.hud-strip{max-width:1100px;margin:0 auto 15px;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.hud-tile{min-height:91px;padding:16px 17px;border-radius:20px;background:linear-gradient(145deg,#ffffff17,#ffffff06 58%,#9fffe509);box-shadow:inset 0 1px #ffffff20,0 16px 38px #0003;transform:translateZ(0)}
+.hud-tile:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 18%,#ffffff0c 48%,transparent 72%);transform:translateX(-120%);animation:tileSweep 8s ease-in-out infinite}
+.hud-tile:nth-child(2):before{animation-delay:1.4s}.hud-tile:nth-child(3):before{animation-delay:2.8s}.hud-tile:nth-child(4):before{animation-delay:4.2s}
+@keyframes tileSweep{0%,65%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.hud-icon{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:7px;border-radius:9px;background:#a8f0dc18;border:1px solid #a8f0dc2a;color:#baffec;font-size:13px;vertical-align:middle}
+.hud-value{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hud-value strong{font-size:23px;letter-spacing:-.055em}
+.hud-value small{font-size:9px;letter-spacing:.13em}
+.hud-sub{margin-top:8px;color:#8f9bb0;font-size:10px;letter-spacing:.035em}
+.hud-tile:nth-child(2) .hud-value strong{background:linear-gradient(90deg,#baffec,#a9baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arcade-command{max-width:1100px;margin:0 auto 24px;padding:14px 16px;border:1px solid #ffffff19;border-radius:20px;background:linear-gradient(120deg,#ffffff0e,#ffffff04);box-shadow:0 16px 45px #0003,inset 0 1px #ffffff12;backdrop-filter:blur(22px)}
+.command-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.command-title{font-size:10px;font-weight:900;letter-spacing:.2em;color:#c9d7e8;text-transform:uppercase}
+.command-hint{font-size:10px;color:#8794a9}
+.jump-rail{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin;scrollbar-color:#a8f0dc55 transparent}
+.jump-chip{flex:0 0 auto;min-width:31px;height:31px;padding:0 9px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08;color:#bfc9d8;font-size:10px;font-weight:850;cursor:pointer;transition:all .2s}
+.jump-chip:hover,.jump-chip:focus-visible{outline:0;color:#101b20;background:linear-gradient(135deg,#baffec,#a9c7ff);border-color:transparent;box-shadow:0 0 22px #9fffe544;transform:translateY(-2px)}
+.jump-chip:disabled{opacity:.22;cursor:default;transform:none;box-shadow:none}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;color:#8794a9;font-size:10px}
+.search-meta strong{color:#c9fff0;font-weight:850}
+.search-meter{height:3px;margin-top:9px;border-radius:9px;background:#ffffff0c;overflow:hidden}
+.search-meter span{display:block;width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,#8dffcf,#a6baff,#d4aaff);box-shadow:0 0 12px #a8f0dc66;transition:transform .35s}
+.letter-section{transition:opacity .25s,transform .25s,border-color .25s}
+.letter-section[hidden]{display:none!important}
+@media(max-width:800px){.hud-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-tile:nth-child(4){grid-column:1/-1}}
+@media(max-width:650px){.hud-strip{grid-template-columns:1fr 1fr}.hud-tile:nth-child(4){grid-column:1/-1}.hud-tile{min-height:79px}.hud-value strong{font-size:20px}.arcade-command{padding:12px;border-radius:16px}.command-hint{display:none}}
+
 </style>
 </head>
 <body>
@@ -95,11 +125,18 @@ input[type=button]:hover{transform:translateY(-3px) scale(1.012);border-color:#a
 <main class="main-content">
   <header class="topbar"><div class="brand">SECOND <span>CALC</span></div><input type="search" placeholder="Search the entire game library…" id="searchInput" aria-label="Search games"></header>
   <section class="hero"><div class="eyebrow">Your second game library</div><h1>Second Calc</h1><div class="subtitle">Explore the Second Calc collection. Pick a game and jump straight in.</div></section>
-  <div class="hud-strip" aria-label="Arcade status">
-  <div class="hud-tile"><div class="hud-label">System status</div><div class="hud-value"><span class="hud-live"></span>ONLINE <small>READY TO PLAY</small></div></div>
-  <div class="hud-tile"><div class="hud-label">Game collection</div><div class="hud-value" id="hudGameCount">— <small>TITLES</small></div></div>
-  <div class="hud-tile"><div class="hud-label">Quick controls</div><div class="hud-value">SEARCH <small>· BROWSE · PLAY</small></div></div>
+  <div class="hud-strip" aria-label="Live arcade dashboard">
+  <div class="hud-tile"><div class="hud-label"><span class="hud-icon">◉</span>System status</div><div class="hud-value"><span class="hud-live"></span><strong>ONLINE</strong></div><div class="hud-sub">ALL SYSTEMS OPERATIONAL</div></div>
+  <div class="hud-tile"><div class="hud-label"><span class="hud-icon">▦</span>Game library</div><div class="hud-value" id="hudGameCount"><strong>—</strong><small>TITLES</small></div><div class="hud-sub">THE FULL ARCADE COLLECTION</div></div>
+  <div class="hud-tile"><div class="hud-label"><span class="hud-icon">⌕</span>Search status</div><div class="hud-value"><strong id="hudMatchCount">—</strong><small>MATCHES</small></div><div class="hud-sub" id="hudSearchLabel">READY TO DISCOVER</div></div>
+  <div class="hud-tile"><div class="hud-label"><span class="hud-icon">⌘</span>Controls</div><div class="hud-value"><strong>TYPE</strong><small>TO SEARCH</small></div><div class="hud-sub">PICK A GAME · PRESS PLAY</div></div>
 </div>
+  <section class="arcade-command" aria-label="Arcade quick navigation">
+    <div class="command-head"><div class="command-title">QUICK NAVIGATION</div><div class="command-hint">Jump straight to a letter</div></div>
+    <nav class="jump-rail" id="jumpRail" aria-label="Jump to game category"></nav>
+    <div class="search-meta"><span id="searchSummary">Showing the complete game collection</span><strong id="searchPercent">100% LIBRARY</strong></div>
+    <div class="search-meter"><span id="searchMeterFill"></span></div>
+  </section>
   <div id="sections-container"></div>
 </main>
 <button id="ytButton" type="button">▶ YouTube</button>
@@ -3036,6 +3073,52 @@ function closeGamePlayer(){
   count.style.marginTop='12px';
   count.textContent=available.length+' games included in Second Calc';
   section.appendChild(count);
+})();
+</script>
+
+<script>
+(function(){
+ const search=document.getElementById('searchInput');
+ const rail=document.getElementById('jumpRail');
+ const sections=()=>Array.from(document.querySelectorAll('#sections-container .letter-section'));
+ const allGames=()=>sections().flatMap(section=>Array.from(section.querySelectorAll('input[type="button"],button')));
+ function buildRail(){
+   if(!rail)return;
+   rail.innerHTML='';
+   sections().forEach(section=>{
+     const heading=section.querySelector('.letter-header');
+     if(!heading)return;
+     const label=heading.textContent.trim().slice(0,1).toUpperCase();
+     const chip=document.createElement('button');
+     chip.type='button';chip.className='jump-chip';chip.textContent=label;chip.setAttribute('aria-label','Jump to '+heading.textContent.trim());
+     chip.addEventListener('click',()=>{if(search&&search.value){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}section.scrollIntoView({behavior:'smooth',block:'start'});});
+     rail.appendChild(chip);
+   });
+ }
+ function updateHud(){
+   const games=allGames();
+   const visible=games.filter(game=>!game.hidden&&game.offsetParent!==null);
+   const q=search?search.value.trim():'';
+   const total=games.length;
+   const matched=q?visible.length:total;
+   const count=document.getElementById('hudMatchCount');
+   const label=document.getElementById('hudSearchLabel');
+   const summary=document.getElementById('searchSummary');
+   const percent=document.getElementById('searchPercent');
+   const fill=document.getElementById('searchMeterFill');
+   if(count)count.textContent=matched.toLocaleString();
+   if(label)label.textContent=q?'LIVE SEARCH RESULTS':'READY TO DISCOVER';
+   if(summary)summary.textContent=q?(matched.toLocaleString()+' games match “'+q+'”'):'Showing the complete game collection';
+   const ratio=total?Math.round(matched/total*100):100;
+   if(percent)percent.textContent=ratio+'% '+(q?'MATCHED':'LIBRARY');
+   if(fill)fill.style.transform='scaleX('+(ratio/100)+')';
+ }
+ function refresh(){buildRail();updateHud();}
+ if(search)search.addEventListener('input',()=>requestAnimationFrame(updateHud));
+ window.addEventListener('load',()=>{refresh();setTimeout(refresh,350);});
+ const observer=new MutationObserver(()=>updateHud());
+ const root=document.getElementById('sections-container');
+ if(root)observer.observe(root,{childList:true,subtree:true});
 })();
 </script>
 
