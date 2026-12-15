@@ -146,6 +146,7 @@ input[type=button]:hover{border-color:#a9ffe899;background:linear-gradient(140de
 .proxy-action.primary{border-color:#a9ffe85c;background:linear-gradient(135deg,#a9ffe82a,#a9c5ff18)}
 .proxy-close{width:38px;height:38px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;color:#fff;font-size:21px;cursor:pointer}
 .proxy-note{padding:9px 14px;border-bottom:1px solid #ffffff12;color:#9eacc0;font-size:10px;line-height:1.5}
+.proxy-address-form{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #ffffff12;background:#101827}.proxy-address-form input{min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0d;color:#f5fffd;font:inherit;font-size:13px;outline:none}.proxy-address-form input:focus{border-color:#a9ffe8aa;box-shadow:0 0 0 3px #a9ffe81c}.proxy-address-form button{min-width:66px}
 .proxy-frame-wrap{position:relative;flex:1;min-height:0;background:#fff}#proxyFrame{display:block;width:100%;height:100%;border:0;background:#fff}
 .proxy-fallback{position:absolute;inset:auto 14px 14px;display:flex;justify-content:center;pointer-events:none}
 .proxy-fallback a{pointer-events:auto;padding:10px 14px;border:1px solid #ffffff40;border-radius:12px;background:#111827ef;color:white;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 8px 25px #0006}
@@ -3194,15 +3195,18 @@ function closeGamePlayer(){
   <header class="proxy-head"><div class="proxy-head-copy"><div class="proxy-head-title">WEB PROXY</div><div class="proxy-head-sub">Browse right inside the arcade</div></div>
    <div class="proxy-head-actions"><a class="proxy-action primary" href="https://web-6v8l.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button class="proxy-close" id="proxyClose" type="button" aria-label="Close proxy">×</button></div>
   </header>
-  <div class="proxy-note">Enter a website address below to browse inside this arcade window. This uses a third-party proxy; avoid sensitive logins.</div>
-  <div class="proxy-frame-wrap"><iframe id="proxyFrame" title="External web proxy" data-src="https://web-6v8l.vercel.app/" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe><div class="proxy-fallback"><a href="https://web-6v8l.vercel.app/" target="_blank" rel="noopener noreferrer">If the embedded view does not load, open the proxy here ↗</a></div></div>
+  <form id="proxyForm" class="proxy-address-form"><input id="proxyUrl" type="text" inputmode="url" autocomplete="url" placeholder="Enter a website, e.g. wikipedia.org" aria-label="Website address"><button class="proxy-action primary" type="submit">GO ↗</button></form>
+  <div class="proxy-note" id="proxyNote">Type a website address and press GO. Some sites block proxy access; do not enter passwords or sensitive information.</div>
+  <div class="proxy-frame-wrap"><iframe id="proxyFrame" title="Proxied website" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe><div class="proxy-fallback"><a href="https://web-6v8l.vercel.app/" target="_blank" rel="noopener noreferrer">Open proxy service in a new tab ↗</a></div></div>
  </section>
 </div>
 <script>
 (function(){
- const shade=document.getElementById('proxyShade'),open=document.getElementById('proxyOpen'),close=document.getElementById('proxyClose'),frame=document.getElementById('proxyFrame');
- if(!shade||!open||!close||!frame)return;
- function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;document.body.style.overflow='hidden';close.focus();}
+ const shade=document.getElementById('proxyShade'),open=document.getElementById('proxyOpen'),close=document.getElementById('proxyClose'),frame=document.getElementById('proxyFrame'),form=document.getElementById('proxyForm'),urlInput=document.getElementById('proxyUrl');
+ if(!shade||!open||!close||!frame||!form||!urlInput)return;
+ function navigate(value){let target=value.trim();if(!target)return;if(!/^https?:\/\//i.test(target))target='https://'+target;let parsed;try{parsed=new URL(target)}catch{urlInput.setCustomValidity('Enter a valid website address.');urlInput.reportValidity();return}if(!['http:','https:'].includes(parsed.protocol))return;urlInput.setCustomValidity('');urlInput.value=parsed.href;frame.src='https://web-6v8l.vercel.app/api/proxy?url='+encodeURIComponent(parsed.href);}
+ form.addEventListener('submit',e=>{e.preventDefault();navigate(urlInput.value);});
+ function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';urlInput.focus();}
  function hide(){shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  open.addEventListener('click',show);close.addEventListener('click',hide);
  shade.addEventListener('click',e=>{if(e.target===shade)hide();});
