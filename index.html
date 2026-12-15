@@ -68,9 +68,18 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-app
 (async()=>{
 try{
  await new Promise(r=>setTimeout(r,350));
- const r=await fetch("https://calc-cwgcwh9pw-mohammadbuisnessacount-3159.vercel.app/calculator.dat");
- if(!r.ok)throw Error("Calculator asset unavailable");
- const original=await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
+ const r=await fetch("https://calc-cwgcwh9pw-mohammadbuisnessacount-3159.vercel.app/calculator.dat",{cache:"no-store"});
+ if(!r.ok)throw Error("Calculator asset unavailable (HTTP "+r.status+")");
+ const bytes=new Uint8Array(await r.arrayBuffer());
+ const isGzip=bytes.length>2&&bytes[0]===0x1f&&bytes[1]===0x8b;
+ let original;
+ if(isGzip){
+   if(typeof DecompressionStream==="undefined")throw Error("This browser cannot decompress the calculator file. Try updating Safari or Chrome.");
+   original=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+ }else{
+   original=new TextDecoder("utf-8").decode(bytes);
+ }
+ if(!original.trim().startsWith("<")||original.length<1000)throw Error("The calculator file did not decode correctly.");
  document.open();document.write(original);document.close();
 
  // Secret arcade passcode: five zeroes, then Enter (or the calculator equals key).
@@ -244,7 +253,7 @@ try{
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){graphShade.classList.remove("open");closeYT();}});
 
 }catch(e){
- document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>Refresh to try again.</p></div></main>';
+ document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>'+String(e&&e.message||e).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</p><button onclick="location.reload()" style="margin-top:12px;padding:12px 18px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:white">Try again</button></div></main>';
 }
 })();
 </script>
