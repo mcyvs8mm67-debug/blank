@@ -30,41 +30,6 @@ try{
  if(!original.trim().startsWith("<")||original.length<1000)throw Error("The calculator file did not decode correctly.");
  document.open();document.write(original);document.close();
 
- // Add the same integrated proxy panel to the calculator home screen.
- const proxyStyle=document.createElement("style");
- proxyStyle.textContent=`
- #calcpadProxyOpen{position:fixed;z-index:9998;right:16px;bottom:16px;min-height:46px;padding:0 16px;border:1px solid #a9ffe866;border-radius:15px;background:linear-gradient(135deg,#142c31ed,#1c2340ed);color:#eafff9;font:900 11px system-ui;letter-spacing:.12em;box-shadow:0 12px 35px #0008,0 0 25px #a9ffe51b;backdrop-filter:blur(20px);cursor:pointer}
- #calcpadProxyShade{display:none;position:fixed;inset:0;z-index:9999;padding:clamp(8px,2vw,24px);place-items:center;background:#050811df;backdrop-filter:blur(22px)}
- #calcpadProxyShade.open{display:grid}
- #calcpadProxyWindow{display:flex;flex-direction:column;width:min(1180px,100%);height:min(850px,94dvh);min-height:400px;overflow:hidden;border:1px solid #ffffff2b;border-radius:24px;background:#101827;box-shadow:0 35px 110px #000b}
- #calcpadProxyHead{display:flex;align-items:center;gap:10px;padding:13px 15px;color:#f0fff9;font:900 11px system-ui;letter-spacing:.15em}
- #calcpadProxyHead span{flex:1;color:#aab8c9;font-weight:600;letter-spacing:0}
- #calcpadProxyHead a,#calcpadProxyClose{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0d;color:white;text-decoration:none;font:800 10px system-ui}
- #calcpadProxyFullscreen{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border:1px solid #a9ffe85c;border-radius:10px;background:#a9ffe822;color:#eafff9;font:800 10px system-ui;white-space:nowrap}
- #calcpadProxyWindow.is-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:10000!important}
- #calcpadProxyFrame{display:block;flex:1;width:100%;min-height:0;border:0;background:white}
- #calcpadProxyNote{padding:8px 12px;border-block:1px solid #ffffff18;color:#aab8c9;font:10px/1.5 system-ui}
- @media(max-width:650px){#calcpadProxyOpen{right:12px;bottom:12px;min-height:42px}#calcpadProxyShade{padding:0}#calcpadProxyWindow{width:100%;height:100dvh;max-height:100dvh;min-height:0;border:0;border-radius:0}#calcpadProxyHead{padding:calc(10px + env(safe-area-inset-top)) 10px 10px}#calcpadProxyHead span{display:none}}
- `;
- document.head.appendChild(proxyStyle);
- const proxyButton=document.createElement("button");
- proxyButton.id="calcpadProxyOpen";proxyButton.type="button";proxyButton.textContent="◉  WEB PROXY";
- const proxyShade=document.createElement("div");
- proxyShade.id="calcpadProxyShade";proxyShade.setAttribute("aria-hidden","true");
- proxyShade.innerHTML='<section id="calcpadProxyWindow" role="dialog" aria-modal="true" aria-label="Web proxy"><header id="calcpadProxyHead">WEB PROXY <span>Browse right inside Calcpad</span><a id="calcpadProxyOpenTab" href="https://calcpad-web-proxy.calcpad-browser.workers.dev/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button id="calcpadProxyFullscreen" type="button" aria-label="Enter fullscreen">⛶ FULLSCREEN</button><button id="calcpadProxyClose" type="button" aria-label="Close proxy">×</button></header><form id="calcpadProxyForm" style="display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #ffffff18;background:#101827"><input id="calcpadProxyUrl" type="text" inputmode="url" autocomplete="url" placeholder="Enter a website, e.g. wikipedia.org" aria-label="Website address" style="min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0d;color:#f5fffd;font:13px system-ui;outline:none"><button type="submit" style="min-width:68px;padding:0 14px;border:1px solid #a9ffe866;border-radius:12px;background:#a9ffe822;color:#eafff9;font:900 11px system-ui;cursor:pointer">GO ↗</button></form><div id="calcpadProxyNote">Enter a website address and press GO. This uses a third-party proxy; avoid sensitive logins.</div><iframe id="calcpadProxyFrame" title="Proxied website" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay" style="display:block;flex:1;width:100%;min-height:0;border:0;background:#fff"></iframe></section>';
- document.body.appendChild(proxyButton);document.body.appendChild(proxyShade);
- const proxyFrame=proxyShade.querySelector("#calcpadProxyFrame"),proxyForm=proxyShade.querySelector("#calcpadProxyForm"),proxyUrl=proxyShade.querySelector("#calcpadProxyUrl");
- const proxyWindow=proxyShade.querySelector("#calcpadProxyWindow"),proxyFullscreen=proxyShade.querySelector("#calcpadProxyFullscreen"),proxyOpenTab=proxyShade.querySelector("#calcpadProxyOpenTab");
- proxyFullscreen.addEventListener("click",()=>{proxyWindow.classList.toggle("is-fullscreen");const active=proxyWindow.classList.contains("is-fullscreen");proxyFullscreen.textContent=active?"⤢ EXIT FULLSCREEN":"⛶ FULLSCREEN";proxyFullscreen.setAttribute("aria-label",active?"Exit fullscreen":"Enter fullscreen");});
- const openProxyUrl=value=>{let target=value.trim();if(!target)return;if(!/^https?:\/\//i.test(target))target="https://"+target;let parsed;try{parsed=new URL(target)}catch{proxyUrl.setCustomValidity("Enter a valid website address.");proxyUrl.reportValidity();return}if(!["http:","https:"].includes(parsed.protocol))return;proxyUrl.setCustomValidity("");proxyUrl.value=parsed.href;const ytHost=/(^|\.)((youtube\.com)|(youtube-nocookie\.com)|(youtu\.be))$/i.test(parsed.hostname);let videoId=parsed.hostname==="youtu.be"?parsed.pathname.split("/").filter(Boolean)[0]:(parsed.searchParams.get("v")||parsed.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/i)?.[1]);let proxied;if(ytHost&&videoId&&/^[\w-]{11}$/.test(videoId)){const start=parsed.searchParams.get("start")||parsed.searchParams.get("t");const seconds=start?((start.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/)||[]).slice(1).reduce((n,x,i)=>n+(Number(x||0)*[3600,60,1][i]),0)||Number(start)||0):0;proxied="https://www.youtube-nocookie.com/embed/"+videoId+"?playsinline=1&rel=0"+(seconds?"&start="+seconds:"");}else{proxied="https://calcpad-web-proxy.calcpad-browser.workers.dev/?url="+encodeURIComponent(parsed.href);}proxyFrame.src=proxied;proxyOpenTab.href=proxied;};
- proxyForm.addEventListener("submit",e=>{e.preventDefault();openProxyUrl(proxyUrl.value);});
- const closeProxy=()=>{proxyShade.classList.remove("open");proxyShade.setAttribute("aria-hidden","true");document.body.style.overflow="";proxyWindow.classList.remove("is-fullscreen");proxyFullscreen.textContent="⛶ FULLSCREEN";};
- proxyButton.addEventListener("click",()=>{proxyShade.classList.add("open");proxyShade.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";proxyUrl.focus();});
- proxyShade.querySelector("#calcpadProxyClose").addEventListener("click",closeProxy);
- proxyShade.addEventListener("click",e=>{if(e.target===proxyShade)closeProxy();});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProxy();});
-
-
  // Secret arcade passcode: five zeroes, then Enter (or the calculator equals key).
  let zeroCount=0;
  function launchGames(){location.href="/games/";}
