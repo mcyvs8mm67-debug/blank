@@ -3187,10 +3187,10 @@ function closeGamePlayer(){
 
 <div id="proxyShade" aria-hidden="true">
  <section class="proxy-window" role="dialog" aria-modal="true" aria-label="Web proxy">
-  <header class="proxy-head"><div class="proxy-head-copy"><div class="proxy-head-title">WEB PROXY</div><div class="proxy-head-sub">Browse through the external proxy service</div></div>
+  <header class="proxy-head"><div class="proxy-head-copy"><div class="proxy-head-title">WEB PROXY</div><div class="proxy-head-sub">Enter a website address on CroxyProxy</div></div>
    <div class="proxy-head-actions"><a class="proxy-action primary" href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button class="proxy-close" id="proxyClose" type="button" aria-label="Close proxy">×</button></div>
   </header>
-  <div class="proxy-note">The proxy is provided by a third party. If it does not load inside this window, use “Open in new tab.” Use it only where permitted; the provider processes browsing requests.</div>
+  <div class="proxy-note">CroxyProxy opens in a new tab so its own address/search box works. Enter your destination there and press Go. Use only where permitted; the provider processes browsing requests.</div>
   <div class="proxy-frame-wrap"><iframe id="proxyFrame" title="External web proxy" data-src="https://www.croxyproxy.com/" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe><div class="proxy-fallback"><a href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">If the window is blank, open the proxy here ↗</a></div></div>
  </section>
 </div>
@@ -3198,7 +3198,7 @@ function closeGamePlayer(){
 (function(){
  const shade=document.getElementById('proxyShade'),open=document.getElementById('proxyOpen'),close=document.getElementById('proxyClose'),frame=document.getElementById('proxyFrame');
  if(!shade||!open||!close||!frame)return;
- function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;document.body.style.overflow='hidden';close.focus();}
+ function show(){window.open('https://www.croxyproxy.com/','_blank','noopener,noreferrer');}
  function hide(){shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  open.addEventListener('click',show);close.addEventListener('click',hide);
  shade.addEventListener('click',e=>{if(e.target===shade)hide();});
