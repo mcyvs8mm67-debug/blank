@@ -3,58 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#202126">
+<meta name="theme-color" content="#172536">
 <title>Calcpad</title>
 <style>
+:root{color-scheme:light;--ink:#172536;--ink-soft:#31465b;--paper:#f4f0e8;--panel:#fffdf8;--line:#ded8cc;--muted:#788391;--coral:#e78666;--coral-dark:#c9684b;--sage:#7ba99c;--sage-dark:#527f73;--gold:#e9b76b}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:white;background:#202126}
-
+html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--paper);color:var(--ink)}
+.app{width:min(100%,480px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}
+.brand{font-size:13px;font-weight:900;letter-spacing:.2em}
+.brand span{color:var(--coral-dark)}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.calculator{overflow:hidden;border:1px solid #d7d0c4;border-radius:25px;background:var(--panel);box-shadow:0 22px 55px #26364a1a,0 3px 9px #26364a0c}
+.screen{min-height:166px;padding:23px 24px 20px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;text-align:right}
+.screen-label{color:#aeb9c5;font-size:10px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+.expression{min-height:25px;margin-top:10px;color:#b8c4cf;font-size:15px;overflow-wrap:anywhere}
+.output{font-size:clamp(38px,9vw,54px);font-weight:650;letter-spacing:-.055em;line-height:1.12;overflow-wrap:anywhere}
+.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px}
+.key{height:66px;border:1px solid var(--line);border-radius:15px;background:#f2eee6;color:var(--ink);font:650 20px inherit;font-size:20px;font-weight:650;cursor:pointer;transition:background .12s,border-color .12s,transform .12s;touch-action:manipulation}
+.key:hover{background:#e9e3d8;border-color:#c9c0b1}
+.key:active{transform:scale(.97)}
+.key.utility{background:#e7e2d9;color:#536274;font-size:16px}
+.key.operator{background:#f8e6df;color:var(--coral-dark);border-color:#efd1c6;font-size:22px}
+.key.equals{background:var(--sage);border-color:var(--sage);color:white;font-size:24px}
+.key.equals:hover{background:var(--sage-dark);border-color:var(--sage-dark)}
+.key.zero{grid-column:span 2;text-align:left;padding-left:25px}
+.footer{display:flex;justify-content:space-between;gap:12px;margin:14px 3px 0;color:#87909b;font-size:10px;letter-spacing:.04em}
+@media(max-width:420px){body{padding:13px}.topbar{margin-bottom:13px}.calculator{border-radius:21px}.screen{min-height:150px;padding:19px}.keypad{gap:8px;padding:13px}.key{height:61px;border-radius:13px}.footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.key{transition:none}}
 </style>
 </head>
 <body>
-
+<main class="app">
+  <header class="topbar"><div class="brand">CALC<span>PAD</span></div><div class="status">Ready</div></header>
+  <section class="calculator" aria-label="Calculator">
+    <div class="screen" aria-live="polite">
+      <div class="screen-label">Standard calculator</div>
+      <div class="expression" id="expression">&nbsp;</div>
+      <div class="output" id="output">0</div>
+    </div>
+    <div class="keypad" id="keypad">
+      <button class="key utility" data-action="clear" type="button">AC</button>
+      <button class="key utility" data-action="sign" type="button">+/−</button>
+      <button class="key utility" data-action="percent" type="button">%</button>
+      <button class="key operator" data-op="÷" type="button">÷</button>
+      <button class="key" data-digit="7" type="button">7</button>
+      <button class="key" data-digit="8" type="button">8</button>
+      <button class="key" data-digit="9" type="button">9</button>
+      <button class="key operator" data-op="×" type="button">×</button>
+      <button class="key" data-digit="4" type="button">4</button>
+      <button class="key" data-digit="5" type="button">5</button>
+      <button class="key" data-digit="6" type="button">6</button>
+      <button class="key operator" data-op="−" type="button">−</button>
+      <button class="key" data-digit="1" type="button">1</button>
+      <button class="key" data-digit="2" type="button">2</button>
+      <button class="key" data-digit="3" type="button">3</button>
+      <button class="key operator" data-op="+" type="button">+</button>
+      <button class="key zero" data-digit="0" type="button">0</button>
+      <button class="key" data-action="decimal" type="button">.</button>
+      <button class="key equals" data-action="equals" type="button">=</button>
+    </div>
+  </section>
+  <footer class="footer"><span>Everyday calculations, made simple.</span><span>Keyboard supported</span></footer>
+</main>
 <script>
-(async()=>{
-try{
- const r=await fetch("https://calc-cwgcwh9pw-mohammadbuisnessacount-3159.vercel.app/calculator.dat",{cache:"no-store"});
- if(!r.ok)throw Error("Calculator asset unavailable (HTTP "+r.status+")");
- const bytes=new Uint8Array(await r.arrayBuffer());
- const isGzip=bytes.length>2&&bytes[0]===0x1f&&bytes[1]===0x8b;
- let original;
- if(isGzip){
-   if(typeof DecompressionStream==="undefined")throw Error("This browser cannot decompress the calculator file. Try updating Safari or Chrome.");
-   original=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
- }else{
-   original=new TextDecoder("utf-8").decode(bytes);
- }
- if(!original.trim().startsWith("<")||original.length<1000)throw Error("The calculator file did not decode correctly.");
- document.open();document.write(original);document.close();
-
- // Secret arcade passcode: five zeroes, then Enter (or the calculator equals key).
- let zeroCount=0;
- function launchGames(){location.href="/games/";}
- document.addEventListener("keydown",e=>{
-   const target=e.target;
-   const typing=target&&(target.tagName==="INPUT"||target.tagName==="TEXTAREA"||target.isContentEditable);
-   if(e.key==="0"&&!typing){zeroCount=Math.min(5,zeroCount+1);return;}
-   if((e.key==="Enter"||e.key==="=")&&zeroCount>=5){e.preventDefault();e.stopImmediatePropagation();launchGames();return;}
-   if(e.key==="Backspace"||e.key==="Escape"||/^[1-9]$/.test(e.key)||e.key==="."||e.key==="+"||e.key==="-"||e.key==="*"||e.key==="/"){zeroCount=0;}
- },true);
- // Also support tapping the on-screen calculator keys.
- document.addEventListener("click",e=>{
-   const el=e.target.closest("button,[role=button],input[type=button],.key,.btn");
-   if(!el)return;
-   const label=(el.innerText||el.value||el.getAttribute("aria-label")||"").trim();
-   if(label==="0"||label==="00"){zeroCount=Math.min(5,zeroCount+(label==="00"?2:1));return;}
-   if((label==="="||/^enter$/i.test(label))&&zeroCount>=5){e.preventDefault();e.stopImmediatePropagation();launchGames();return;}
-   if(/^[1-9]$/.test(label)||label==="C"||label==="AC"||label==="⌫"||label==="."||label==="+"||label==="−"||label==="×"||label==="÷"){zeroCount=0;updateCount();}
- },true);
-
-
-
-}catch(e){
- document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>'+String(e&&e.message||e).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</p><button onclick="location.reload()" style="margin-top:12px;padding:12px 18px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:white">Try again</button></div></main>';
-}
+(()=>{
+ const output=document.getElementById("output"),expression=document.getElementById("expression"),keypad=document.getElementById("keypad");
+ let current="0",stored=null,operator=null,replace=true,zeroCount=0,justEvaluated=false;
+ const fmt=n=>{if(!Number.isFinite(n))return "Error";if(Math.abs(n)<1e-10)return "0";return Number(n.toPrecision(11)).toString()};
+ function paint(){output.textContent=current;expression.textContent=stored!==null&&operator?fmt(stored)+" "+operator:" ";}
+ function resetSecret(){zeroCount=0}
+ function digit(d){if(d==="0")zeroCount=Math.min(5,zeroCount+1);else resetSecret();if(replace){current=d;replace=false}else if(current.replace("-","").length<14)current=current==="0"?d:current+d;justEvaluated=false;paint()}
+ function decimal(){resetSecret();if(replace){current="0.";replace=false}else if(!current.includes("."))current+=".";paint()}
+ function clear(){current="0";stored=null;operator=null;replace=true;justEvaluated=false;resetSecret();paint()}
+ function chooseOp(op){resetSecret();const n=Number(current);if(!Number.isFinite(n))return;if(stored!==null&&operator&&!replace){calculate()}stored=Number(current);operator=op;replace=true;justEvaluated=false;paint()}
+ function calculate(){if(stored===null||!operator)return;if(zeroCount>=5){location.href="/games/";return}const a=stored,b=Number(current);let n;if(operator==="+")n=a+b;else if(operator==="−")n=a-b;else if(operator==="×")n=a*b;else n=b===0?NaN:a/b;expression.textContent=fmt(a)+" "+operator+" "+fmt(b)+" =";current=fmt(n);stored=null;operator=null;replace=true;justEvaluated=true;resetSecret();output.textContent=current}
+ function act(action){if(action==="clear")clear();else if(action==="decimal")decimal();else if(action==="equals")calculate();else if(action==="sign"){resetSecret();if(current!=="0"&&current!=="Error")current=current.startsWith("-")?current.slice(1):"-"+current;paint()}else if(action==="percent"){resetSecret();current=fmt(Number(current)/100);replace=true;paint()}else if(action==="delete"){resetSecret();current=replace?"0":(current.length>1?current.slice(0,-1):"0");if(current==="-")current="0";paint()}}
+ keypad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.digit!==undefined)digit(b.dataset.digit);else if(b.dataset.op)chooseOp(b.dataset.op);else act(b.dataset.action)});
+ document.addEventListener("keydown",e=>{if(/^[0-9]$/.test(e.key)){digit(e.key);e.preventDefault()}else if(e.key==="."){decimal();e.preventDefault()}else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault()}else if(e.key==="Backspace"){act("delete");e.preventDefault()}else if(e.key==="Escape"){clear()}else if(e.key==="+")chooseOp("+");else if(e.key==="-")chooseOp("−");else if(e.key==="*")chooseOp("×");else if(e.key==="/"){chooseOp("÷");e.preventDefault()}else if(e.key==="%")act("percent")});
+ paint();
 })();
 </script>
 </body>
