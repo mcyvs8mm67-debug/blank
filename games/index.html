@@ -444,7 +444,37 @@ button:focus-visible{outline:2px solid #c8ecde;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hud-tile,.game-card,.category-chip,.jump-chip,.sidebar-btn{transition:none!important}}
 
 </style>
-</head>
+<style>/* Color theory: navy foundation, teal identity, coral action accents */
+:root{color-scheme:dark;--bg:#101b2b;--panel:#17283b;--teal:#67c6b2;--mint:#9ce0cb;--coral:#f2ad78;--ink:#f4f5f1;--muted:#b5c5c8;--line:#385565}
+body{background:radial-gradient(ellipse at 8% 0%,#67c6b21c,transparent 34%),radial-gradient(ellipse at 94% 12%,#f2ad7814,transparent 28%),var(--bg);color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#1b3044,#142536);border-color:var(--line)}
+.brandmark{background:linear-gradient(145deg,var(--mint),var(--teal));color:#12333a}
+.sidebar-btn{background:#203c4d;border-color:#42616c;color:#e9f2ee}.sidebar-btn:hover{background:#28594f;border-color:var(--mint)}
+.topbar{background:#172b3bef;border-color:#3e626d}.brand span{color:var(--mint)}
+#searchInput{background:#101e2e;border-color:#456272;color:var(--ink)}#searchInput:focus{border-color:var(--teal);box-shadow:0 0 0 3px #67c6b226}#searchInput::placeholder{color:#a9bdc1}
+.hero.hero-upgrade{background:radial-gradient(ellipse at 86% 20%,#67c6b22b,transparent 35%),linear-gradient(118deg,#1d3c50,#1b3548 57%,#254d4b);border-color:#477b79}
+.hero-upgrade h1 span{background:linear-gradient(100deg,var(--mint),var(--teal) 58%,var(--coral));background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-upgrade .subtitle{color:#c3d0d1}.eyebrow{color:var(--mint)}
+.hero-tags span{background:#20434a;border-color:#4c8079;color:#d8f3e9}
+.hud-tile{background:linear-gradient(145deg,#203c50,#1b3545 66%,#244744);border-color:#426b70}
+.hud-tile:after{border-color:#67c6b233;box-shadow:0 0 0 15px #67c6b20d,0 0 0 31px #67c6b208}
+.hud-tile:hover{border-color:var(--mint)}.hud-icon{background:#28554f;border-color:#579b8c;color:#c9f2e4}
+.hud-label,.hud-sub,.command-hint,.search-meta{color:var(--muted)}.hud-value strong{color:var(--ink)!important}
+.hud-value small,.search-meta strong,.category-top>span{color:var(--mint)}.hud-live{background:var(--teal);box-shadow:0 0 12px #67c6b2a8}
+.arcade-command,.category-dock{background:linear-gradient(130deg,#1c3547,#172c3b);border-color:#3e626d}
+.command-title{color:var(--ink)}.jump-chip{background:#203c4d;border-color:#456773;color:#e5f1ec}
+.jump-chip:hover,.jump-chip:focus-visible{background:var(--mint);border-color:#c5f0df;color:#102c31}
+.search-meter{background:#0d1b2a}.search-meter span{background:linear-gradient(90deg,var(--teal),var(--coral))}
+.category-top h2{color:var(--ink)}.category-chip{background:#20394a;border-color:#45616c;color:#d8e5e1}
+.category-chip:hover,.category-chip.active{background:#28584f;border-color:var(--mint);color:#f4fff9}
+.letter-section{background:linear-gradient(145deg,#1b3043,#172b3a);border-color:#3b5d68}
+.letter-header{color:var(--ink)}.letter-header:after{background:linear-gradient(90deg,#67c6b299,#f2ad7855,transparent)}
+.game-card{background:linear-gradient(145deg,#244357,#1d3547)!important;border-color:#42616e!important}
+.game-card:hover{background:linear-gradient(145deg,#2a5858,#214455)!important;border-color:var(--mint)!important}
+.game-type-label{background:#24574f!important;border-color:#559789!important;color:#c9f2e4!important}
+.game-card-copy strong{color:var(--ink)}.game-play{background:linear-gradient(135deg,var(--coral),#dc9368)!important;border-color:#ffd0a7!important;color:#2d2523!important}
+#ytButton{background:#5c4439;border-color:#d49a72;color:#fff0df}#ytButton:hover{border-color:var(--coral)}
+button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}</style></head>
 <body>
 <aside class="sidebar" id="sidebar"><div class="brandmark" aria-label="Momo Studios">M</div></aside>
 <main class="main-content">
