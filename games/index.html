@@ -230,6 +230,48 @@ body{background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),rad
 .game-thumb-fallback strong{font-size:12px;color:#f4eee7}
 .game-thumb-fallback small{font-size:8px;color:#b7c6d3;letter-spacing:.12em}
 @media(prefers-reduced-motion:reduce){.game-card,.category-chip,.jump-chip{transition:none!important}}
+
+/* Refined, lower-motion palette */
+:root{--bg:#101722;--accent:#e9a16f;--hud-cyan:#83cfc0;--hud-blue:#8ea8cf;--hud-violet:#b7a1c9}
+body{background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),radial-gradient(ellipse at 88% 13%,#6bb6a518,transparent 32%),#101722}
+.hero,.category-dock,.arcade-command,.letter-section,.hud-tile,.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.topbar{background:#182333;border-color:#344255;box-shadow:0 8px 24px #07101c66}
+.brand{color:#f4e9dd}.brand span{color:#e9a16f}
+#searchInput{background:#0f1927;border-color:#405067}
+#searchInput:focus{border-color:#e9a16f;box-shadow:0 0 0 3px #e9a16f22}
+.hero{background:linear-gradient(115deg,#27364a,#1a2738 62%,#243c3a);border-color:#40516a;box-shadow:0 14px 35px #050b14aa}
+.hero-upgrade h1 span{background:linear-gradient(95deg,#f4c28c,#e99a77,#a9d5c7);background-clip:text;-webkit-background-clip:text}
+.eyebrow{color:#eab184}.eyebrow:before{background:#eab184;box-shadow:none;animation:none}
+.hero-tags span{border-color:#536276;background:#172333;color:#e5e9ed}
+.hud-tile{background:#1b293a;border-color:#36485c;box-shadow:0 7px 18px #070d1680}
+.hud-tile:before,.topbar:after{display:none}
+.hud-tile:hover{transform:translateY(-2px);border-color:#83cfc0;background:#213547;box-shadow:0 10px 22px #070d1680}
+.hud-icon{background:#2b3d50;border-color:#506276;color:#b6d9d0}
+.hud-live{background:#83cfc0;box-shadow:none}
+.hud-value strong{color:#f2e7db!important;background:none!important;-webkit-text-fill-color:currentColor}
+.hud-sub,.hud-label{color:#aeb9c7}
+.arcade-command,.category-dock{background:#182536;border-color:#34465b;box-shadow:0 8px 24px #07101c66}
+.category-top>span,.search-meta strong{color:#eab184}
+.category-chip,.jump-chip{background:#202f42;border-color:#40516a;color:#e5eaf0}
+.category-chip:hover,.category-chip.active{background:#e9a16f;color:#17202c;border-color:#e9a16f}
+.jump-chip:hover,.jump-chip:focus-visible{background:#83cfc0;color:#10201e;box-shadow:none}
+.letter-section{background:#172435;border-color:#34465b;box-shadow:0 7px 20px #07101c66}
+.letter-section:before{background:linear-gradient(180deg,#e9a16f,#83cfc0,transparent)}
+.letter-section:hover{transform:none;border-color:#6a829a;background:#1a2a3d}
+.letter-section,.game-card{animation:none!important}
+.letter-header{color:#f3e9df}
+.letter-header:after{background:linear-gradient(90deg,#e4a77d66,transparent)}
+.game-card{background:#202f42;border-color:#40516a;box-shadow:0 5px 12px #07101c55;transition:border-color .16s,background .16s}
+.game-card:hover{transform:translateY(-2px);border-color:#83cfc0;background:#263a4d;box-shadow:0 9px 18px #07101c77}
+.game-thumb{background:#26384a}
+.game-thumb:after{background:linear-gradient(0deg,#111c2bdb,transparent 70%)}
+.game-card-copy small{color:#f0b27f}
+.game-play{background:#152131;color:#f7eee6;border-color:#63758b}
+.game-thumb-fallback{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px;text-align:center;background:linear-gradient(135deg,#35465a,#263c4a)}
+.game-thumb-fallback .art-mark{font-size:15px;letter-spacing:.18em;color:#f0b27f;font-weight:900}
+.game-thumb-fallback strong{font-size:12px;color:#f4eee7}
+.game-thumb-fallback small{font-size:8px;color:#b7c6d3;letter-spacing:.12em}
+@media(prefers-reduced-motion:reduce){.game-card,.category-chip,.jump-chip{transition:none!important}}
 </style>
 </head>
 <body>
@@ -3062,9 +3104,17 @@ function generateAllSections() {
         const img = document.createElement("img");
         img.alt = (readableName || file) + " game screenshot";
         img.loading = "lazy"; img.decoding = "async"; img.fetchPriority = "low"; img.width = 320; img.height = 180;
+        if (!artPath) img.dataset.mshot = "1";
+        img.onload = () => {
+          if (img.dataset.mshot === "1" && !img.dataset.retried && img.naturalWidth <= 400 && img.naturalHeight <= 300) {
+            img.dataset.retried = "1";
+            setTimeout(() => { if (img.isConnected) img.src = gameScreenshotUrl(file, true); }, 6500);
+          }
+        };
         img.onerror = () => {
-          if (!img.dataset.screenshotFallback) {
+          if (img.dataset.screenshotFallback !== "1") {
             img.dataset.screenshotFallback = "1";
+            img.dataset.mshot = "1";
             img.src = gameScreenshotUrl(file);
           } else {
             showGameFallback(thumb, readableName || file, gameCategory);
