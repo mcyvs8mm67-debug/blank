@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#172536">
 <title>Calcpad</title>
 <style>
-:root{color-scheme:light;--ink:#172536;--ink-soft:#31465b;--paper:#f4f0e8;--panel:#fffdf8;--line:#ded8cc;--muted:#788391;--coral:#e78666;--coral-dark:#c9684b;--sage:#7ba99c;--sage-dark:#527f73;--gold:#e9b76b}
+:root{color-scheme:dark;--ink:#f3eee7;--ink-soft:#c1cbd5;--paper:#101722;--panel:#1b293a;--line:#3b4d61;--muted:#aeb9c7;--coral:#e9a16f;--coral-dark:#f0b27f;--sage:#83cfc0;--sage-dark:#68b7a8;--gold:#e9b76b}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--paper);color:var(--ink)}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 12% 0%,#d58d5b18,transparent 34%),radial-gradient(ellipse at 88% 13%,#6bb6a518,transparent 32%),var(--paper);color:var(--ink)}
 .app{width:min(100%,480px)}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}
 .brand{font-size:13px;font-weight:900;letter-spacing:.2em}
@@ -22,12 +22,12 @@ body{min-height:100vh;display:grid;place-items:center;padding:24px;background:va
 .expression{min-height:25px;margin-top:10px;color:#b8c4cf;font-size:15px;overflow-wrap:anywhere}
 .output{font-size:clamp(38px,9vw,54px);font-weight:650;letter-spacing:-.055em;line-height:1.12;overflow-wrap:anywhere}
 .keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px}
-.key{height:66px;border:1px solid var(--line);border-radius:15px;background:#f2eee6;color:var(--ink);font-family:inherit;font-size:20px;font-weight:650;cursor:pointer;transition:background .12s,border-color .12s,transform .12s;touch-action:manipulation}
+.key{height:66px;border:1px solid var(--line);border-radius:15px;background:#26384a;color:#f3eee7;font-family:inherit;font-size:20px;font-weight:650;cursor:pointer;transition:background .12s,border-color .12s,transform .12s;touch-action:manipulation}
 .key:hover{background:#e9e3d8;border-color:#c9c0b1}
 .key:active{transform:scale(.97)}
-.key.utility{background:#e7e2d9;color:#536274;font-size:16px}
-.key.operator{background:#f8e6df;color:var(--coral-dark);border-color:#efd1c6;font-size:22px}
-.key.equals{background:var(--sage);border-color:var(--sage);color:white;font-size:24px}
+.key.utility{background:#34465b;color:#d2dce5;font-size:16px}
+.key.operator{background:#4a3540;color:#f0b27f;border-color:#795b59;font-size:22px}
+.key.equals{background:var(--sage);border-color:var(--sage);color:#10201e;font-size:24px}
 .key.equals:hover{background:var(--sage-dark);border-color:var(--sage-dark)}
 .key.zero{grid-column:span 2;text-align:left;padding-left:25px}
 .footer{display:flex;justify-content:space-between;gap:12px;margin:14px 3px 0;color:#87909b;font-size:10px;letter-spacing:.04em}
@@ -66,25 +66,10 @@ body{min-height:100vh;display:grid;place-items:center;padding:24px;background:va
       <button class="key equals" data-action="equals" type="button">=</button>
     </div>
   </section>
-  <footer class="footer"><span>Everyday calculations, made simple.</span><span>Keyboard supported</span></footer>
+  <footer class="footer"><span>Everyday calculations, made simple.</span><span>00000 + Enter opens arcade</span></footer>
 </main>
 <script>
-(()=>{
- const output=document.getElementById("output"),expression=document.getElementById("expression"),keypad=document.getElementById("keypad");
- let current="0",stored=null,operator=null,replace=true,zeroCount=0,justEvaluated=false;
- const fmt=n=>{if(!Number.isFinite(n))return "Error";if(Math.abs(n)<1e-10)return "0";return Number(n.toPrecision(11)).toString()};
- function paint(){output.textContent=current;expression.textContent=stored!==null&&operator?fmt(stored)+" "+operator:" ";}
- function resetSecret(){zeroCount=0}
- function digit(d){if(d==="0")zeroCount=Math.min(5,zeroCount+1);else resetSecret();if(replace){current=d;replace=false}else if(current.replace("-","").length<14)current=current==="0"?d:current+d;justEvaluated=false;paint()}
- function decimal(){resetSecret();if(replace){current="0.";replace=false}else if(!current.includes("."))current+=".";paint()}
- function clear(){current="0";stored=null;operator=null;replace=true;justEvaluated=false;resetSecret();paint()}
- function chooseOp(op){resetSecret();const n=Number(current);if(!Number.isFinite(n))return;if(stored!==null&&operator&&!replace){calculate()}stored=Number(current);operator=op;replace=true;justEvaluated=false;paint()}
- function calculate(){if(zeroCount>=5){location.href="/games/";return}if(stored===null||!operator)return}const a=stored,b=Number(current);let n;if(operator==="+")n=a+b;else if(operator==="−")n=a-b;else if(operator==="×")n=a*b;else n=b===0?NaN:a/b;expression.textContent=fmt(a)+" "+operator+" "+fmt(b)+" =";current=fmt(n);stored=null;operator=null;replace=true;justEvaluated=true;resetSecret();output.textContent=current}
- function act(action){if(action==="clear")clear();else if(action==="decimal")decimal();else if(action==="equals")calculate();else if(action==="sign"){resetSecret();if(current!=="0"&&current!=="Error")current=current.startsWith("-")?current.slice(1):"-"+current;paint()}else if(action==="percent"){resetSecret();current=fmt(Number(current)/100);replace=true;paint()}else if(action==="delete"){resetSecret();current=replace?"0":(current.length>1?current.slice(0,-1):"0");if(current==="-")current="0";paint()}}
- keypad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.digit!==undefined)digit(b.dataset.digit);else if(b.dataset.op)chooseOp(b.dataset.op);else act(b.dataset.action)});
- document.addEventListener("keydown",e=>{if(/^[0-9]$/.test(e.key)){digit(e.key);e.preventDefault()}else if(e.key==="."){decimal();e.preventDefault()}else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault()}else if(e.key==="Backspace"){act("delete");e.preventDefault()}else if(e.key==="Escape"){clear()}else if(e.key==="+")chooseOp("+");else if(e.key==="-")chooseOp("−");else if(e.key==="*")chooseOp("×");else if(e.key==="/"){chooseOp("÷");e.preventDefault()}else if(e.key==="%")act("percent")});
- paint();
-})();
+(()=>{const output=document.getElementById("output"),expression=document.getElementById("expression"),keypad=document.getElementById("keypad");let current="0",stored=null,operator=null,replace=true,zeroCount=0;const fmt=n=>!Number.isFinite(n)?"Error":Math.abs(n)<1e-10?"0":Number(n.toPrecision(11)).toString();function paint(){output.textContent=current;expression.textContent=stored!==null&&operator?fmt(stored)+" "+operator:"\u00a0"}function resetSecret(){zeroCount=0}function digit(d){if(d==="0")zeroCount=Math.min(5,zeroCount+1);else resetSecret();if(replace){current=d;replace=false}else if(current.replace("-","").length<14)current=current==="0"?d:current+d;paint()}function decimal(){resetSecret();if(replace){current="0.";replace=false}else if(!current.includes("."))current+=".";paint()}function clear(){current="0";stored=null;operator=null;replace=true;resetSecret();paint()}function calculate(){if(zeroCount===5){location.assign("/games/");return}if(stored===null||!operator)return;const a=stored,b=Number(current);let n;if(operator==="+")n=a+b;else if(operator==="−")n=a-b;else if(operator==="×")n=a*b;else n=b===0?NaN:a/b;expression.textContent=fmt(a)+" "+operator+" "+fmt(b)+" =";current=fmt(n);stored=null;operator=null;replace=true;resetSecret();output.textContent=current}function chooseOp(op){resetSecret();if(stored!==null&&operator&&!replace)calculate();if(!Number.isFinite(Number(current)))return;stored=Number(current);operator=op;replace=true;paint()}function act(a){if(a==="clear")clear();else if(a==="decimal")decimal();else if(a==="equals")calculate();else if(a==="sign"){resetSecret();if(current!=="0"&&current!=="Error")current=current.startsWith("-")?current.slice(1):"-"+current;paint()}else if(a==="percent"){resetSecret();current=fmt(Number(current)/100);replace=true;paint()}else if(a==="delete"){resetSecret();current=replace?"0":current.length>1?current.slice(0,-1):"0";if(current==="-")current="0";paint()}}keypad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.digit!==undefined)digit(b.dataset.digit);else if(b.dataset.op)chooseOp(b.dataset.op);else act(b.dataset.action)});document.addEventListener("keydown",e=>{if(/^[0-9]$/.test(e.key)){digit(e.key);e.preventDefault()}else if(e.key==="."){decimal();e.preventDefault()}else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault()}else if(e.key==="Backspace"){act("delete");e.preventDefault()}else if(e.key==="Escape")clear();else if(e.key==="+")chooseOp("+");else if(e.key==="-")chooseOp("−");else if(e.key==="*")chooseOp("×");else if(e.key==="/"){chooseOp("÷");e.preventDefault()}else if(e.key==="%")act("percent")});paint()})();
 </script>
 </body>
 </html>
