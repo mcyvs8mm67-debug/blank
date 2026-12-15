@@ -471,7 +471,34 @@ button:focus-visible{outline:2px solid #c4eadb;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.key,.history-item{transition:none!important}}
 
 </style>
-</head>
+<style>/* Color theory: 60% deep navy, 30% blue-teal, 10% warm coral */
+:root{color-scheme:dark;--bg:#101b2b;--panel:#17283b;--panel2:#20384b;--teal:#67c6b2;--mint:#9ce0cb;--coral:#f2ad78;--ink:#f4f5f1;--muted:#b5c5c8;--line:#385565}
+body{background:radial-gradient(ellipse at 8% 0%,#67c6b21c,transparent 34%),radial-gradient(ellipse at 95% 14%,#f2ad7814,transparent 28%),var(--bg);color:var(--ink)}
+.mast-meta,.mode{background:#1d3b43;border-color:#4b877f;color:#c7f0e3}
+.intro{background:radial-gradient(ellipse at 88% 15%,#67c6b226,transparent 34%),linear-gradient(118deg,#1d3c50,#1b3548 56%,#254d4b);border-color:#477b79}
+.intro h1 em{background:linear-gradient(100deg,var(--mint),var(--teal) 52%,var(--coral));background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow,.purpose-kicker{color:var(--mint)}.intro p,.purpose p{color:#c3d0d1}
+.feature-row i{background:var(--teal);box-shadow:0 0 12px #67c6b277}
+.orbit{border-color:#67c6b255}.orbit-core{background:linear-gradient(145deg,var(--mint),var(--teal));color:#12333a}
+.float-symbol{background:#244b54;border-color:#67c6b277;color:#d7f5e9}
+.purpose{background:linear-gradient(125deg,#1a3043,#1b3b43);border-color:#3e696e}.purpose h2 span{color:var(--mint)}.purpose-note{border-color:var(--teal)}
+.calculator{background:linear-gradient(145deg,#1a3043,#17283a);border-color:#416b72}
+.display{background:radial-gradient(ellipse at 85% 0%,#67c6b226,transparent 43%),linear-gradient(145deg,#0d1a2a,#142d3b 75%,#183b3a);border-color:#3e6469}
+.display:after{background:linear-gradient(90deg,transparent,var(--teal),var(--coral),transparent)}
+#result{color:#f6f7f2}.display-top,.display-bottom,.history-empty,.hint{color:var(--muted)}
+.display-bottom button{background:#214a4a;border-color:#4c8d7e;color:#d7f5e9}
+.keypad{background:linear-gradient(180deg,#1b3042,#17283a)}
+.key{background:linear-gradient(155deg,#304b60,#263e52);border-color:#496579;color:var(--ink)}
+.key:hover{border-color:var(--mint)}
+.key.fn{background:linear-gradient(145deg,#245a59,#1d454b);border-color:#43877e;color:#c9f2e4}
+.key.op{background:linear-gradient(145deg,#a96947,#784b3e);border-color:#e2a276;color:#fff0df}
+.key.action{background:linear-gradient(145deg,#596477,#3d4d60);border-color:#77879a;color:white}
+.key.equals{background:linear-gradient(120deg,var(--mint),var(--teal) 70%,var(--coral));border-color:#c3f0df;color:#102b30;box-shadow:0 9px 22px #67c6b244}
+.side{background:linear-gradient(155deg,#1c3547,#172b3a);border-color:#3e626d}
+.side-head{border-color:#3a5866}.side-head strong,.hint b{color:#eff5f1}.side-head button{color:var(--mint)}
+.history-item{background:linear-gradient(140deg,#254b52,#203b4a);border-color:#426a70;color:#e5f1eb}.history-item strong{color:var(--mint)}
+.history-item:hover{background:#2d5d5a;border-color:var(--mint)}
+button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}</style></head>
 <body>
 <main class="shell">
 <header class="masthead"><div><div class="wordmark">CALC<span>PAD</span><i class="brand-mark"></i></div><div class="brand-caption">A clearer way to work through numbers.</div></div><div class="mast-meta"><span class="live-dot"></span><span>SCIENTIFIC WORKSPACE</span></div></header>
