@@ -14,32 +14,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-app
 #cp-tools{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:9px}
 .cp-float{border:1px solid #ffffff55;border-radius:999px;padding:13px 18px;background:linear-gradient(145deg,#ffffff38,#ffffff12);color:white;font-weight:700;box-shadow:0 12px 38px #0007;backdrop-filter:blur(24px);cursor:pointer}
 .cp-float:hover{background:linear-gradient(145deg,#ffffff50,#ffffff1c);transform:translateY(-1px)}
-#cp-shade{position:fixed;inset:0;z-index:2147483001;display:none;place-items:center;padding:16px;background:#070a10d9;backdrop-filter:blur(24px)}
-#cp-shade.open{display:grid}
-#cp-window{width:min(1120px,100%);height:min(760px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff38;border-radius:24px;background:#111722;box-shadow:0 32px 110px #000b}
-#cp-window:fullscreen,#cp-window.cp-fullscreen{width:100vw;height:100dvh;max-width:none;border-radius:0;border:0}\n#cp-head{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #ffffff20;font-size:12px;font-weight:800;letter-spacing:.12em}
-#cp-fullscreen{margin-left:auto;margin-right:8px;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:10px;height:36px;padding:0 11px;font-size:17px;cursor:pointer}\n#cp-close{margin-left:0;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:10px;width:36px;height:36px;font-size:21px;cursor:pointer}
-#cp-tools-row{display:flex;gap:8px;padding:12px}
-#cp-query{min-width:0;flex:1;padding:12px 14px;border:1px solid #ffffff25;border-radius:12px;background:#080c14;color:white;outline:none}
-#cp-watch,#cp-search{border:1px solid #ffffff28;border-radius:12px;padding:0 15px;background:#e33e50;color:white;font-weight:750}
-#cp-search{background:#ffffff13;color:white}
-#cp-frame{width:100%;flex:1;min-height:0;border:0;background:#080b11;display:none}
-#cp-video-results{flex:1;min-height:0;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px;align-content:start}
-.cp-video{min-width:0;border:1px solid #ffffff20;border-radius:14px;overflow:hidden;background:#ffffff0a;color:white;text-align:left;cursor:pointer;padding:0}
-.cp-video:hover{border-color:#ffffff65;background:#ffffff14}
-.cp-video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#080b11}
-.cp-video b{display:block;padding:10px 11px 3px;font-size:13px;line-height:1.35}
-.cp-video small{display:block;padding:0 11px 11px;color:#aeb8c8;font-size:11px}
-#cp-video-status{padding:15px;color:#aeb8c8;font-size:13px}
-#cp-yt-nav{display:flex;gap:8px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
-#cp-yt-nav::-webkit-scrollbar{display:none}
-.cp-yt-chip{flex:0 0 auto;border:1px solid #ffffff20;border-radius:999px;padding:8px 13px;background:#ffffff10;color:#e9edf5;font-size:12px;font-weight:700;cursor:pointer}
-.cp-yt-chip.active,.cp-yt-chip:hover{background:#f1f3f5;color:#111827;border-color:#fff}
-#cp-video-status a{color:#9bdcff;text-decoration:underline;margin-left:6px}
-#cp-video-results{padding-top:6px}
 
-#cp-back{display:none;border:1px solid #ffffff28;border-radius:12px;padding:0 14px;background:#ffffff13;color:white;font-weight:700}
-@media(max-width:560px){#cp-video-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.cp-video b{font-size:11px;padding:7px}.cp-video small{font-size:10px;padding:0 7px 8px}}
 #cp-graph-shade{position:fixed;inset:0;z-index:2147483002;display:none;place-items:center;padding:14px;background:#070a10d9;backdrop-filter:blur(25px)}
 #cp-graph-shade.open{display:grid}
 #cp-graph-window{width:min(980px,100%);height:min(760px,calc(100dvh - 28px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff3d;border-radius:26px;background:linear-gradient(145deg,#222a38f2,#111722f5);box-shadow:0 32px 110px #000b}
@@ -55,7 +30,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-app
 #cp-zero-count{position:fixed;left:14px;bottom:14px;z-index:2147482999;padding:7px 10px;border:1px solid #ffffff25;border-radius:999px;background:#151923bd;color:#ffffff9e;font-size:10px;letter-spacing:.08em;backdrop-filter:blur(16px);pointer-events:none;opacity:.72}
 @media(max-width:620px){
 #cp-tools{right:12px;bottom:12px;gap:6px}.cp-float{padding:11px 13px;font-size:12px}
-#cp-shade{padding:0}#cp-window{height:100dvh;border-radius:0}
 #cp-graph-shade{padding:0}#cp-graph-window{height:100dvh;border-radius:0}
 #cp-graph-controls{gap:6px;padding:10px}#cp-equation{flex-basis:100%}#cp-plot,#cp-reset{flex:1}
 #cp-zero-count{left:9px;bottom:9px}
@@ -109,9 +83,7 @@ try{
  // Graphing tool: standalone canvas plotter with expression parsing and live redraw.
  const graphButton=document.createElement("button");
  graphButton.className="cp-float";graphButton.id="cp-graph-button";graphButton.textContent="Graph";
- const youtubeButton=document.createElement("button");
- youtubeButton.className="cp-float";youtubeButton.id="cp-yt";youtubeButton.textContent="▶ YouTube";
- const floatTools=document.createElement("div");floatTools.id="cp-tools";floatTools.append(graphButton,youtubeButton);document.body.appendChild(floatTools);
+ const floatTools=document.createElement("div");floatTools.id="cp-tools";floatTools.append(graphButton);document.body.appendChild(floatTools);
  const graphShade=document.createElement("div");graphShade.id="cp-graph-shade";
  graphShade.innerHTML='<section id="cp-graph-window" role="dialog" aria-modal="true" aria-label="Graphing calculator"><header id="cp-graph-head">⌁ &nbsp; GRAPHING CALCULATOR<button id="cp-graph-close" aria-label="Close">×</button></header><div id="cp-graph-controls"><input id="cp-equation" value="x^2" aria-label="Function expression" spellcheck="false" placeholder="Enter a function, e.g. sin(x) or x^2"><button id="cp-plot">Plot graph</button><button id="cp-reset">Reset view</button></div><div id="cp-graph-note">Enter an expression in x. Examples: x^2, sin(x), cos(x), sqrt(x), 2*x+1. Use the mouse wheel or pinch to zoom.</div><div id="cp-graph-canvas-wrap"><canvas id="cp-graph-canvas"></canvas></div></section>';
  document.body.appendChild(graphShade);
@@ -175,82 +147,6 @@ try{
  canvas.addEventListener("pointerup",()=>drag=null);canvas.addEventListener("pointercancel",()=>drag=null);
  window.addEventListener("resize",()=>{if(graphShade.classList.contains("open"))resizeCanvas();});
  plot();
-
- // Full in-page YouTube-style video search and player.
- const ytShade=document.createElement("div");ytShade.id="cp-shade";
- ytShade.innerHTML='<section id="cp-window" role="dialog" aria-modal="true" aria-label="YouTube"><header id="cp-head">▶ &nbsp; YOUTUBE<button id="cp-fullscreen" title="Full screen" aria-label="Full screen">⛶</button><button id="cp-close" aria-label="Close">×</button></header><div id="cp-tools-row"><input id="cp-query" type="search" placeholder="Search any video…" autocomplete="off"><button id="cp-search">Search</button><button id="cp-back">← Results</button></div><nav id="cp-yt-nav" aria-label="YouTube categories"><button class="cp-yt-chip active" data-query="trending videos">Home</button><button class="cp-yt-chip" data-query="music videos">Music</button><button class="cp-yt-chip" data-query="gaming videos">Gaming</button><button class="cp-yt-chip" data-query="science and technology">Technology</button><button class="cp-yt-chip" data-query="educational videos">Education</button><button class="cp-yt-chip" data-query="live streams">Live</button><button class="cp-yt-chip" data-query="youtube shorts">Shorts</button></nav><div id="cp-video-status">Search for music, tutorials, gaming, science, or anything else.</div><div id="cp-video-results"></div><iframe id="cp-frame" title="YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>';
- document.body.appendChild(ytShade);
- const input=ytShade.querySelector("#cp-query"),frame=ytShade.querySelector("#cp-frame"),results=ytShade.querySelector("#cp-video-results"),status=ytShade.querySelector("#cp-video-status"),back=ytShade.querySelector("#cp-back");
- const ytNav=ytShade.querySelector("#cp-yt-nav");
- function playVideo(videoId){
-   results.style.display="none";status.style.display="none";frame.style.display="block";back.style.display="inline-block";
-   frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1";
- }
- function getDirectVideoId(value){
-   const match=value.match(/(?:youtube\.com\/(?:watch\\?v=|shorts\\/|embed\\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-   if(match)return match[1];
-   return /^[A-Za-z0-9_-]{11}$/.test(value)?value:null;
- }
- ytNav.addEventListener("click",e=>{
-   const chip=e.target.closest(".cp-yt-chip");if(!chip)return;
-   ytNav.querySelectorAll(".cp-yt-chip").forEach(x=>x.classList.toggle("active",x===chip));
-   input.value=chip.dataset.query;searchVideos();
- });
-
-
- function closeYT(){ytShade.classList.remove("open");frame.src="about:blank";}
- async function searchVideos(){
-   const q=input.value.trim();if(!q){status.textContent="Type something to search for.";return;}
-   const directId=getDirectVideoId(q);if(directId){playVideo(directId);return;}
-   frame.style.display="none";frame.src="about:blank";results.style.display="grid";back.style.display="none";
-   results.innerHTML="";status.style.display="block";status.textContent="Searching videos…";
-   let videos=null;
-   try{
-     const response=await fetch("/api/video-search?q="+encodeURIComponent(q),{
-       headers:{Accept:"application/json"},
-       cache:"no-store"
-     });
-     const payload=await response.json().catch(()=>({}));
-     if(!response.ok)throw Error(payload.error||"Video search is temporarily unavailable.");
-     videos=Array.isArray(payload.videos)?payload.videos:[];
-   }catch(err){
-     status.textContent=err.message||"Video search is temporarily unavailable.";
-     const fallback=document.createElement("a");fallback.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);fallback.target="_blank";fallback.rel="noopener noreferrer";fallback.textContent="Search directly on YouTube";status.appendChild(fallback);
-     return;
-   }
-   if(!videos.length){status.textContent="No videos found. Try another search.";return;}
-   status.style.display="none";
-   for(const v of videos){
-     const card=document.createElement("button");card.className="cp-video";card.type="button";
-     const img=document.createElement("img");img.loading="lazy";img.alt="";img.src=(v.videoThumbnails||[]).find(t=>t.quality==="medium")?.url||(v.videoThumbnails||[])[0]?.url||"";
-     const title=document.createElement("b");title.textContent=v.title||"Untitled video";
-     const author=document.createElement("small");author.textContent=v.author||"YouTube video";
-     card.append(img,title,author);
-     card.onclick=()=>playVideo(v.videoId);
-     results.appendChild(card);
-   }
- }
- function showResults(){frame.src="about:blank";frame.style.display="none";results.style.display="grid";back.style.display="none";status.style.display="none";}
- const playerWindow=ytShade.querySelector("#cp-window");
- const fullButton=ytShade.querySelector("#cp-fullscreen");
- fullButton.onclick=async()=>{
-   try{
-     if(document.fullscreenElement){await document.exitFullscreen();}
-     else if(playerWindow.requestFullscreen){await playerWindow.requestFullscreen();}
-     else if(playerWindow.webkitRequestFullscreen){playerWindow.webkitRequestFullscreen();}
-   }catch(err){status.style.display="block";status.textContent="Full screen is not available in this browser.";}
- };
- document.addEventListener("fullscreenchange",()=>{
-   fullButton.textContent=document.fullscreenElement?"⤢":"⛶";
-   fullButton.title=document.fullscreenElement?"Exit full screen":"Full screen";
- });
- youtubeButton.onclick=()=>{ytShade.classList.add("open");input.focus();};
- ytShade.querySelector("#cp-close").onclick=closeYT;
- ytShade.querySelector("#cp-search").onclick=searchVideos;
- back.onclick=showResults;
- input.onkeydown=e=>{if(e.key==="Enter")searchVideos();};
- ytShade.onclick=e=>{if(e.target===ytShade)closeYT();};
- document.addEventListener("keydown",e=>{if(e.key==="Escape"){graphShade.classList.remove("open");closeYT();}});
 
 }catch(e){
  document.body.innerHTML='<main style="display:grid;place-items:center;min-height:100vh;background:#202126;color:white;font:15px system-ui;padding:24px;text-align:center"><div><h2>Calcpad could not load</h2><p>'+String(e&&e.message||e).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</p><button onclick="location.reload()" style="margin-top:12px;padding:12px 18px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:white">Try again</button></div></main>';
