@@ -113,12 +113,74 @@ input[type=button]:hover{transform:translateY(-3px) scale(1.012);border-color:#a
 @media(max-width:800px){.hud-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-tile:nth-child(4){grid-column:1/-1}}
 @media(max-width:650px){.hud-strip{grid-template-columns:1fr 1fr}.hud-tile:nth-child(4){grid-column:1/-1}.hud-tile{min-height:79px}.hud-value strong{font-size:20px}.arcade-command{padding:12px;border-radius:16px}.command-hint{display:none}}
 
+
+/* Momo Studios — complete responsive interface refresh */
+body{background:radial-gradient(ellipse at 12% 0%,#6679b52a,transparent 34%),radial-gradient(ellipse at 88% 13%,#5de5c41b,transparent 32%),radial-gradient(ellipse at 55% 100%,#7771db12,transparent 40%),#0b0e18}
+.topbar{position:sticky;top:12px;z-index:12;padding:12px 14px;margin-bottom:22px;border:1px solid #ffffff24;border-radius:20px;background:#111725d9;box-shadow:0 18px 55px #0005,inset 0 1px #ffffff1a;backdrop-filter:blur(28px) saturate(170%)}
+.topbar:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 15%,#ffffff0b 48%,transparent 76%);background-size:220% 100%;animation:hudShine 8s ease-in-out infinite}
+.proxy-open{position:relative;z-index:3;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 15px;border:1px solid #a9ffe85c;border-radius:14px;background:linear-gradient(135deg,#a9ffe82b,#a9c5ff17);color:#eafff9;font-size:11px;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 7px 24px #70e6cf13,inset 0 1px #ffffff20;transition:transform .2s,box-shadow .2s}
+.proxy-open:hover{transform:translateY(-2px);box-shadow:0 10px 30px #70e6cf25}
+.proxy-dot{width:7px;height:7px;border-radius:50%;background:#8dffcf;box-shadow:0 0 12px #8dffcf}
+#searchInput{position:relative;z-index:2;flex:1 1 260px;min-width:140px;margin-left:auto}
+.hero{border-color:#ffffff25;background:linear-gradient(120deg,#ffffff19,#ffffff06 58%,#a9c5ff0c);box-shadow:0 26px 80px #0005,inset 0 1px #ffffff25}
+.hero h1{letter-spacing:-.065em}
+.hud-strip{gap:12px;margin-bottom:16px}
+.hud-tile{min-height:103px;border-color:#ffffff20;background:linear-gradient(145deg,#ffffff19,#ffffff06 62%,#9fffe50b);box-shadow:inset 0 1px #ffffff20,0 18px 42px #0004,0 0 30px #a9c5ff08}
+.hud-tile:hover{transform:translateY(-5px) scale(1.012);border-color:#a9ffe866;box-shadow:inset 0 1px #ffffff24,0 22px 48px #0005,0 0 28px #a9ffe51b}
+.arcade-command{border-color:#ffffff20;background:linear-gradient(120deg,#ffffff12,#ffffff05);box-shadow:0 18px 45px #0004,inset 0 1px #ffffff17}
+.jump-chip{min-width:35px;height:35px;border-radius:11px;background:#ffffff0b}
+.letter-section{position:relative;overflow:hidden;border-color:#ffffff16;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 15px 42px #0003,inset 0 1px #ffffff0c}
+.letter-section:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#a9ffe8aa,#a9c5ff55,transparent);opacity:.55}
+.letter-header{font-size:21px;letter-spacing:-.045em}
+.buttons-container{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:10px}
+input[type=button]{min-height:49px;border-radius:14px;border-color:#ffffff19;background:linear-gradient(140deg,#ffffff13,#ffffff06);box-shadow:inset 0 1px #ffffff13,0 7px 19px #0002;font-size:12px}
+input[type=button]:hover{border-color:#a9ffe899;background:linear-gradient(140deg,#a9ffe826,#a9c5ff13);box-shadow:0 13px 32px #0005,0 0 22px #a9ffe51b}
+#proxyShade{display:none;position:fixed;inset:0;z-index:45;padding:clamp(8px,2vw,24px);place-items:center;background:#050811d9;backdrop-filter:blur(22px)}
+#proxyShade.open{display:grid;animation:proxyFade .22s ease-out}
+@keyframes proxyFade{from{opacity:0}to{opacity:1}}
+.proxy-window{display:flex;flex-direction:column;width:min(1180px,100%);height:min(850px,94dvh);min-height:400px;overflow:hidden;border:1px solid #ffffff2b;border-radius:25px;background:linear-gradient(145deg,#182235f5,#0b101bf7);box-shadow:0 35px 110px #000b,inset 0 1px #ffffff22}
+.proxy-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #ffffff18;background:#ffffff08}
+.proxy-head-copy{min-width:0;flex:1}.proxy-head-title{font-size:12px;font-weight:950;letter-spacing:.18em;color:#effffb}.proxy-head-sub{margin-top:4px;font-size:10px;color:#9caac0}
+.proxy-head-actions{display:flex;gap:8px}
+.proxy-action{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:0 12px;border:1px solid #ffffff22;border-radius:11px;background:#ffffff0c;color:#eaf4f7;text-decoration:none;font-size:10px;font-weight:850;cursor:pointer}
+.proxy-action.primary{border-color:#a9ffe85c;background:linear-gradient(135deg,#a9ffe82a,#a9c5ff18)}
+.proxy-close{width:38px;height:38px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;color:#fff;font-size:21px;cursor:pointer}
+.proxy-note{padding:9px 14px;border-bottom:1px solid #ffffff12;color:#9eacc0;font-size:10px;line-height:1.5}
+.proxy-frame-wrap{position:relative;flex:1;min-height:0;background:#fff}#proxyFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+.proxy-fallback{position:absolute;inset:auto 14px 14px;display:flex;justify-content:center;pointer-events:none}
+.proxy-fallback a{pointer-events:auto;padding:10px 14px;border:1px solid #ffffff40;border-radius:12px;background:#111827ef;color:white;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 8px 25px #0006}
+@media(max-width:850px){.hud-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-tile:nth-child(4){grid-column:auto}}
+@media(max-width:650px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .sidebar{left:9px;right:9px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:60px;min-height:60px;padding:7px 9px;border-radius:19px;flex-direction:row;justify-content:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;z-index:25;background:#111827e8;box-shadow:0 12px 38px #0009,inset 0 1px #ffffff20}
+ .sidebar .brandmark{display:none}.sidebar-btn{width:43px;height:43px;min-width:43px;min-height:43px;border-radius:13px;font-size:11px;background:#ffffff10}
+ .main-content{margin-left:0;padding:13px 12px 45px}
+ .topbar{position:relative;top:auto;gap:9px;padding:10px;border-radius:17px;margin-bottom:15px}
+ .brand{font-size:11px;letter-spacing:.16em}#searchInput{order:3;flex-basis:100%;width:100%;margin:0;min-height:45px}
+ .proxy-open{margin-left:auto;min-height:39px;padding:0 11px;font-size:10px}
+ .hero{padding:23px 18px;border-radius:21px;margin-bottom:14px}.hero h1{font-size:clamp(32px,10vw,47px)}
+ .hud-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:11px}
+ .hud-tile{min-height:86px;padding:12px;border-radius:16px}.hud-label{font-size:8px;letter-spacing:.13em}.hud-icon{width:22px;height:22px;margin-right:5px}
+ .hud-value strong{font-size:19px}.hud-value small{font-size:8px}.hud-sub{font-size:8px;line-height:1.35}
+ .arcade-command{padding:11px;border-radius:16px;margin-bottom:17px}.command-head{margin-bottom:8px}.jump-rail{gap:5px}.jump-chip{min-width:35px;height:37px}
+ .search-meta{font-size:9px}.letter-section{padding:13px 11px 15px;margin-bottom:13px;border-radius:16px}.letter-header{font-size:18px;margin-bottom:10px}
+ .buttons-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ input[type=button]{min-height:48px;padding:9px 10px;border-radius:12px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+ #ytButton{right:12px;bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;font-size:11px}
+ #proxyShade{padding:0}.proxy-window{width:100%;height:100dvh;max-height:100dvh;min-height:0;border-radius:0;border:0}
+ .proxy-head{padding:calc(10px + env(safe-area-inset-top)) 11px 10px}.proxy-head-sub{max-width:190px;white-space:normal}
+ .proxy-head-actions .proxy-action{min-height:35px;padding:0 9px;font-size:9px}.proxy-close{width:35px;height:35px;flex:none}
+ .proxy-note{padding:8px 11px;font-size:9px}
+}
+@media(max-width:390px){.buttons-container{grid-template-columns:1fr}.hud-tile{min-height:80px}.hud-value strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.proxy-open,.hud-tile,input[type=button]{transition:none}}
+
 </style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar"><div class="brandmark" aria-label="Momo Studios">M</div></aside>
 <main class="main-content">
-  <header class="topbar"><div class="brand">MOMO <span>STUDIOS</span></div><input type="search" placeholder="Search all arcade games, including Second Calc…" id="searchInput" aria-label="Search games"></header>
+  <header class="topbar"><div class="brand">MOMO <span>STUDIOS</span></div><button class="proxy-open" id="proxyOpen" type="button"><span class="proxy-dot"></span> WEB PROXY ↗</button><input type="search" placeholder="Search games, titles, and categories…" id="searchInput" aria-label="Search games"></header>
   <section class="hero"><div class="eyebrow">The complete arcade library</div><h1>Momo Studios</h1><div class="subtitle">Explore the full game collection. Pick a title and jump straight in.</div></section>
   <div class="hud-strip" aria-label="Live arcade dashboard">
   <div class="hud-tile"><div class="hud-label"><span class="hud-icon">◉</span>System status</div><div class="hud-value"><span class="hud-live"></span><strong>ONLINE</strong></div><div class="hud-sub">ALL SYSTEMS OPERATIONAL</div></div>
@@ -3126,5 +3188,26 @@ function closeGamePlayer(){
 })();
 </script>
 
+
+<div id="proxyShade" aria-hidden="true">
+ <section class="proxy-window" role="dialog" aria-modal="true" aria-label="Web proxy">
+  <header class="proxy-head"><div class="proxy-head-copy"><div class="proxy-head-title">WEB PROXY</div><div class="proxy-head-sub">Browse through the external proxy service</div></div>
+   <div class="proxy-head-actions"><a class="proxy-action primary" href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a><button class="proxy-close" id="proxyClose" type="button" aria-label="Close proxy">×</button></div>
+  </header>
+  <div class="proxy-note">The proxy is provided by a third party. If it does not load inside this window, use “Open in new tab.” Use it only where permitted; the provider processes browsing requests.</div>
+  <div class="proxy-frame-wrap"><iframe id="proxyFrame" title="External web proxy" data-src="https://www.croxyproxy.com/" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe><div class="proxy-fallback"><a href="https://www.croxyproxy.com/" target="_blank" rel="noopener noreferrer">If the window is blank, open the proxy here ↗</a></div></div>
+ </section>
+</div>
+<script>
+(function(){
+ const shade=document.getElementById('proxyShade'),open=document.getElementById('proxyOpen'),close=document.getElementById('proxyClose'),frame=document.getElementById('proxyFrame');
+ if(!shade||!open||!close||!frame)return;
+ function show(){shade.classList.add('open');shade.setAttribute('aria-hidden','false');if(!frame.src)frame.src=frame.dataset.src;document.body.style.overflow='hidden';close.focus();}
+ function hide(){shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ shade.addEventListener('click',e=>{if(e.target===shade)hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shade.classList.contains('open'))hide();});
+})();
+</script>
 </body>
 </html>
