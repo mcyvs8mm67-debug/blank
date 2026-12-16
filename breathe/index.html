@@ -46,36 +46,26 @@
 <script>
 const moods={good:['Keep nurturing that feeling','Notice what is going well and write down one thing you appreciate.','affirmation','A kind reminder'],happy:['Let this moment bloom','Save a happy memory or share a little joy with someone.','journal','Capture this moment'],okay:['A gentle check-in is enough','Try a short mindful pause and notice what your body needs.','breathing','Take a mindful pause'],sad:['You deserve softness today','Choose a comforting sound, or reach out to someone you trust.','music','Find a comforting sound'],anxious:['Let’s make this moment feel steadier','Try a slow, comfortable exhale, then notice five things around you.','breathing','Start breathing'],overwhelmed:['One small thing at a time','Put your thoughts on paper, then choose just one manageable next step.','journal','Open your journal']};
 document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',async()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active');let m=moods[b.dataset.mood];document.getElementById('recTitle').textContent=m[0];document.getElementById('recText').textContent=m[1];let rb=document.getElementById('recBtn');rb.textContent=m[3]+' ';rb.onclick=()=>openTool(m[2]);}));
-let timer=null,phase=0;\nconst soundTracks=[
- ["Ocean waves","jfKfPfyJRdk"],
- ["Gentle rain","jfKfPfyJRdk"],
- ["Forest ambience","jfKfPfyJRdk"],
- ["Soft wind","jfKfPfyJRdk"],
- ["Flowing river","jfKfPfyJRdk"],
- ["Rain and piano","jfKfPfyJRdk"],
- ["Relaxing piano","jfKfPfyJRdk"],
- ["Night ambience","jfKfPfyJRdk"],
- ["White noise","jfKfPfyJRdk"],
- ["Meditation music","jfKfPfyJRdk"]
-];
-function playSound(i){
+let timer=null,phase=0;
+function playSound(){
  const frame=document.getElementById("soundFrame");
  if(!frame)return;
- frame.src="https://www.youtube-nocookie.com/embed/"+soundTracks[i][1]+"?autoplay=1&rel=0";
- document.querySelectorAll(".sounditem").forEach((b,j)=>b.classList.toggle("active",j===i));
+ frame.src="https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?autoplay=1&rel=0";
  const title=document.getElementById("soundNowPlaying");
- if(title)title.textContent="Now playing · "+soundTracks[i][0];
+ if(title)title.textContent="Playing · Lofi Girl radio";
+ const button=document.getElementById("musicStart");
+ if(button)button.textContent="Restart music";
 }
-
-let musicCtx=null,musicGain=null,musicLoop=null,musicOn=false,musicChoice=0;
-const musicLabels=["Soft piano","Ocean hush","Gentle rain","Dreamy ambient","Forest breeze","Night calm"];
-const musicChords=[[261.63,329.63,392],[174.61,220,261.63],[196,246.94,293.66],[220,261.63,329.63],[164.81,196,246.94],[146.83,174.61,220]];
-function musicPlay(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast("This browser does not support audio.");return}if(!musicCtx)musicCtx=new AC();musicCtx.resume();if(musicOn)return;musicGain=musicCtx.createGain();musicGain.gain.value=.0001;musicGain.connect(musicCtx.destination);musicGain.gain.setTargetAtTime(.12,musicCtx.currentTime,.8);musicOn=true;let n=0;function tick(){if(!musicOn)return;const chord=musicChords[musicChoice];const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type="sine";o.frequency.value=chord[n%chord.length];g.gain.setValueAtTime(.0001,musicCtx.currentTime);g.gain.exponentialRampToValueAtTime(.11,musicCtx.currentTime+.4);g.gain.exponentialRampToValueAtTime(.0001,musicCtx.currentTime+2.3);o.connect(g);g.connect(musicGain);o.start();o.stop(musicCmusic:`<div class="eyebrow">THE SOUND LIBRARY</div><h2 id="modalTitle">A little music break</h2><p>Choose a soft original soundscape, then press play. The audio is created on your device.</p><div class="soundlist"><button class="sounditem" onclick="musicSelect(0)">Soft piano</button><button class="sounditem" onclick="musicSelect(1)">Ocean hush</button><button class="sounditem" onclick="musicSelect(2)">Gentle rain</button><button class="sounditem" onclick="musicSelect(3)">Dreamy ambient</button><button class="sounditem" onclick="musicSelect(4)">Forest breeze</button><button class="sounditem" onclick="musicSelect(5)">Night calm</button></div><p id="soundNowPlaying" class="sub">Ready · Soft piano</p><button class="primary" data-music-toggle onclick="musicToggle()">Play music</button><p class="sub" style="margin-top:13px">No external player or account is required.</p>,
-;setTimeout(()=>el.classList.remove('show'),2300)}
+function stopSound(){
+ const frame=document.getElementById("soundFrame");
+ if(frame)frame.src="about:blank";
+ const title=document.getElementById("soundNowPlaying");
+ if(title)title.textContent="Music paused";
+}
 function openTool(n){stopBreathing();let views={
 breathing:`<div class="eyebrow">A LITTLE SPACE TO RESET</div><h2 id="modalTitle">Breathe with the rhythm</h2><p>Follow a gentle pace. Never force your breath; if this feels uncomfortable, stop and try grounding instead.</p><div class="breathcircle" id="breathCircle"><b id="breathLabel">Ready?</b></div><p id="breathHint">Breathe in for 4, then out for 6.</p><button class="primary" onclick="startBreathing()">Begin one-minute reset</button> <button class="secondary" onclick="stopBreathing()">Pause</button>`,
 grounding:`<div class="eyebrow">5 · 4 · 3 · 2 · 1</div><h2 id="modalTitle">Come back to now</h2><p>Take your time. Notice each sense gently, without judging what you find.</p><div class="steps"><b>5</b> things you can see<br><b>4</b> things you can feel<br><b>3</b> things you can hear<br><b>2</b> things you can smell<br><b>1</b> thing you can taste</div><button class="primary" onclick="closeTool()">I’m finished</button>`,
-music:`<div class="eyebrow">THE SOUND LIBRARY</div><h2 id="modalTitle">Choose a calmer sound</h2><p>Choose a calming listening session. Press a track, then use the player controls to start playback.</p><div class="soundlist" id="soundList">${["Ocean waves","Gentle rain","Forest ambience","Soft wind","Flowing river","Rain and piano","Relaxing piano","Night ambience","White noise","Meditation music"].map((x,i)=>`<button class="sounditem" onclick="playSound(${i})">${String(i+1).padStart(2,"0")} · ${x}</button>`).join("")}</div><p id="soundNowPlaying" class="sub">Choose a listening session above.</p><iframe id="soundFrame" class="embedframe" src="https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?rel=0" title="Calming music player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p class="sub">Audio is streamed from YouTube. Availability and ads are controlled by YouTube.</p>`,
+music:`<div class="eyebrow">THE SOUND LIBRARY</div><h2 id="modalTitle">Relax and listen</h2><p>Press play to start a live relaxing music stream.</p><div class="playerart"><div class="playerorb"></div></div><p id="soundNowPlaying" class="sub">Ready · Lofi Girl radio</p><button class="primary" id="musicStart" onclick="playSound()">Play music</button> <button class="secondary" onclick="stopSound()">Pause</button><iframe id="soundFrame" class="embedframe" src="about:blank" title="Relaxing music stream" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p class="sub">Music streams from YouTube. Playback and availability are controlled by YouTube.</p>,
 journal:`<div class="eyebrow">LET IT LAND SOMEWHERE</div><h2 id="modalTitle">A little journal moment</h2><p>There is no right way to write this. Start with a word, a feeling, or a messy sentence.</p><textarea id="journalText" class="journal" placeholder="Right now I feel…\nWhat I need most is…\nOne small thing I can do…"></textarea><p style="font-size:10px">Saved only in this browser on this device when you press save.</p><button class="primary" onclick="saveJournal()">Save my note</button>`,
 movement:`<div class="eyebrow">GENTLE MOVEMENT</div><h2 id="modalTitle">Unfold a little tension</h2><p>No workout, no pressure. Only move in ways that feel comfortable for your body.</p><div class="steps">1. Roll your shoulders slowly five times.<br>2. Stretch your arms gently overhead.<br>3. Unclench your hands and relax your jaw.<br>4. If it feels okay, take a short walk or get fresh air.</div><button class="primary" onclick="closeTool()">That feels good</button>`,
 affirmation:`<div class="eyebrow">A KINDER INNER VOICE</div><h2 id="modalTitle">A reminder for you</h2><div class="steps" style="text-align:center;font-family:'Playfair Display',serif;font-size:18px;line-height:1.9">“I can take this one step at a time.<br>I am allowed to pause.<br>I deserve patience and kindness.<br>This moment does not define me.”</div><button class="primary" onclick="closeTool()">I’ll keep that close</button>`,
