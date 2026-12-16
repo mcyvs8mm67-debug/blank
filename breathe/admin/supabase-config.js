@@ -1,0 +1,3 @@
+// Use the same Supabase project as the main BREATHE app.
+window.BREATHE_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+window.BREATHE_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
