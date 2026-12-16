@@ -32,8 +32,8 @@ create or replace function public.is_breathe_admin()
 returns boolean language sql stable security definer set search_path=public
 as $$ select exists(select 1 from public.profiles where id=auth.uid() and role='admin'); $$;
 create policy "profile owner reads own" on public.profiles for select to authenticated using (id=auth.uid() or public.is_breathe_admin());
-create policy "profile owner inserts own" on public.profiles for insert to authenticated with check (id=auth.uid());
-create policy "profile owner updates own" on public.profiles for update to authenticated using (id=auth.uid()) with check (id=auth.uid());
+create policy "profile owner inserts own" on public.profiles for insert to authenticated with check (id=auth.uid() and role='user');
+create policy "profile owner updates own" on public.profiles for update to authenticated using (id=auth.uid() and role='user') with check (id=auth.uid() and role='user');
 create policy "moods private to owner" on public.mood_checkins for all to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
 create policy "journals private to owner" on public.journal_entries for all to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
 create policy "events private to owner" on public.activity_events for select to authenticated using (user_id=auth.uid());
