@@ -59,7 +59,7 @@ body:after{width:420px;height:420px;right:-260px;bottom:4%;background:radial-gra
 .skill-photo{height:125px;border-radius:17px;box-shadow:inset 0 0 0 1px #fff6}
 .skill h3{font-size:16px}.skill p{font-size:11px}
 .skill button{display:inline-flex;align-items:center;gap:6px;padding:8px 0}
-.skill button:after{content:"↗";font-size:12px;transition:transform .2s}
+.skill button:after{content:none!important;display:none!important}
 .skill:hover button:after{transform:translate(3px,-3px)}
 .sidecard{border-radius:29px}
 .daily{background:linear-gradient(115deg,#f9dfed,#eee5ff 58%,#e0f4ec)}
@@ -427,7 +427,7 @@ body,.welcome,.skill,.sidecard,.review-card{animation:none!important}
     <div class="hud-metric"><span class="metric-icon" aria-hidden="true"></span><div><b>Just for you</b><small>No account needed</small></div></div>
     <div class="hud-metric"><span class="metric-icon mint" aria-hidden="true"></span><div><b>Private by design</b><small>Saved on this device</small></div></div>
   </div>
-  <button class="hud-action" onclick="openTool('breathing')">Start a reset <i>↗</i></button>
+  <button class="hud-action" onclick="openTool('breathing')">Start a reset</button>
 </section>
 <section id="moodSection"><div class="sectionhead"><div><h2>How are you feeling today?</h2><p>There's no wrong answer. Check in with yourself.</p></div><span class="tiny">MOOD CHECK-IN</span></div>
 <div class="moods"><button class="mood" data-mood="good"><span class="face" aria-hidden="true">🙂</span><span>Good</span></button><button class="mood" data-mood="happy"><span class="face" aria-hidden="true">😄</span><span>Happy</span></button><button class="mood" data-mood="okay"><span class="face" aria-hidden="true">😐</span><span>Okay</span></button><button class="mood" data-mood="sad"><span class="face" aria-hidden="true">😢</span><span>Sad</span></button><button class="mood" data-mood="anxious"><span class="face" aria-hidden="true">😰</span><span>Anxious</span></button><button class="mood" data-mood="overwhelmed"><span class="face" aria-hidden="true">😵‍💫</span><span>Overwhelmed</span></button></div>
