@@ -312,7 +312,20 @@ footer a{color:#657b69}
 .review-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px}.review-form input,.review-form textarea{width:100%;border:1px solid #e6ddec;border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);outline-color:#b99be7}.review-form textarea{grid-column:1/-1;min-height:92px;resize:vertical}
 .review-stars{display:flex;align-items:center;gap:5px;grid-column:1/-1}.review-stars button{border:0;background:transparent;color:#c9bdcf;font-size:27px;padding:0 2px;line-height:1}.review-stars button.selected{color:#e6ad4c}.review-submit{justify-self:start}.review-status{grid-column:1/-1;min-height:17px;font-size:11px;color:#796b8c}
 .review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:19px}.review-card{padding:15px 16px;border:1px solid #eee6f3;background:#fff;border-radius:17px;animation:rise .35s both}.review-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.review-card strong{font-size:12px}.review-card time{font-size:9px;color:#9b91a5}.review-card .stars{color:#dfa947;letter-spacing:2px;font-size:12px;margin:7px 0}.review-card p{font-size:11px;line-height:1.65;color:#71687e;margin:0;overflow-wrap:anywhere}.review-empty{grid-column:1/-1;text-align:center;padding:22px;color:#91879d;font-size:11px}
-@media(max-width:580px){.reviews-section{padding:19px;border-radius:23px}.review-list{grid-template-columns:1fr}.review-form{grid-template-columns:1fr}.review-form textarea,.review-stars,.review-status{grid-column:auto}}</style>
+@media(max-width:580px){.reviews-section{padding:19px;border-radius:23px}.review-list{grid-template-columns:1fr}.review-form{grid-template-columns:1fr}.review-form textarea,.review-stars,.review-status{grid-column:auto}}/* More gentle motion */
+@keyframes calmDrift{0%,100%{background-position:0% 0%,100% 40%,0 0}50%{background-position:5% 8%,94% 45%,0 0}}
+@keyframes faceBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes breatheGlow{0%,100%{box-shadow:0 0 0 10px #eee5fb,0 12px 34px #a88cda33}50%{box-shadow:0 0 0 17px #eee5fb88,0 15px 48px #a88cda66}}
+body{background-size:120% 120%,120% 120%,auto;animation:calmDrift 22s ease-in-out infinite}
+.welcome{animation:rise .8s both}.welcome:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#ffffff30 48%,transparent 70%);transform:translateX(-100%);animation:softShimmer 9s ease-in-out infinite}
+@keyframes softShimmer{0%,100%{opacity:.2;transform:translateX(-12%)}50%{opacity:.7;transform:translateX(12%)}}
+.mood .face{animation:faceBob 4.2s ease-in-out infinite}.mood:nth-child(2n) .face{animation-delay:-1.4s}.mood.active .face{animation-duration:1.6s}
+.breathcircle{animation:breatheGlow 6s ease-in-out infinite}.sidecard{transition:transform .35s,box-shadow .35s}.sidecard:hover{transform:translateY(-3px);box-shadow:0 20px 45px #7862a522}
+.review-card{transition:transform .25s,box-shadow .25s}.review-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #7862a51b}
+.primary:active,.secondary:active,.featured:active,.rec:active,.sounditem:active{transform:scale(.96)}
+.sounditem:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c5b4d9;margin:0 8px 1px 0}.sounditem.active:before{background:#8c6bc4;box-shadow:0 0 0 4px #8c6bc422}
+.playerorb{display:none!important}
+@media(prefers-reduced-motion:reduce){body,.welcome,.mood .face,.breathcircle{animation:none!important}.sidecard,.review-card{transition:none!important}}</style>
 </head>
 <body>
 <div class="shell">
