@@ -384,6 +384,31 @@ body{background:#f7f6f1!important;animation:none!important;font-family:Arial,Hel
 .review-card:hover{transform:none!important;box-shadow:none!important}
 body,.welcome,.skill,.sidecard,.review-card{animation:none!important}
 @media(max-width:580px){.welcome{padding:25px 20px!important;min-height:250px}.welcome-copy{max-width:78%}.welcome h1{font-size:37px!important}.welcome p{font-size:12px}.art{opacity:.45}.skill-photo{height:95px}}
+
+/* A little more life, without making the page feel busy */
+@keyframes breatheIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gentlePop{0%{transform:scale(.97)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 0 #91a88700}50%{box-shadow:0 0 0 5px #91a88718}}
+.welcome{animation:breatheIn .75s cubic-bezier(.2,.7,.2,1) both}
+.sectionhead{animation:breatheIn .65s .08s both}
+.reveal-ready{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.in-view{opacity:1;transform:translateY(0)}
+.skill:nth-child(2){transition-delay:.06s}.skill:nth-child(3){transition-delay:.12s}.skill:nth-child(4){transition-delay:.18s}
+.mood{transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease!important}
+.mood:hover{transform:translateY(-4px)!important;background:#f8faf5!important}
+.mood.active{animation:gentlePop .34s ease both}
+.mood.active .face{filter:drop-shadow(0 2px 3px #667b5b22)}
+.primary,.secondary,.hud-action,.skill button,.sounditem,.nav a{transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease!important}
+.primary:hover,.hud-action:hover,.skill button:hover{transform:translateY(-2px)!important;box-shadow:0 7px 18px #62785e25!important}
+.secondary:hover{transform:translateY(-2px)!important}
+.sidecard:hover,.review-card:hover{transform:translateY(-3px)!important}
+.brandmark{transition:transform .45s ease}.brand:hover .brandmark{transform:rotate(-9deg) scale(1.05)}
+.sounditem.active{animation:softGlow 2.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+ .welcome,.sectionhead,.reveal-ready,.mood.active,.sounditem.active{animation:none!important;transition:none!important}
+ .reveal-ready{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
