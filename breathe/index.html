@@ -143,6 +143,45 @@ body:before,body:after{opacity:.28;filter:blur(14px)}
 @media(max-width:900px){.command-hud{grid-template-columns:minmax(0,1fr) auto}.command-hud:after{right:14%}}
 @media(max-width:580px){.welcome{background:linear-gradient(125deg,#ded4f5,#eee3f0 52%,#d9eee7);min-height:320px}.welcome-copy{max-width:77%}.welcome h1{font-size:clamp(37px,10vw,46px)}.command-hud{padding:15px;gap:11px}.hud-intro strong{font-size:17px}.hud-metrics{gap:7px}.hud-metric{padding:8px 7px}.mood{min-height:91px}.mood .face{font-size:34px}.skill-photo{height:108px}}
 @media(prefers-reduced-motion:reduce){.command-hud:before,.command-hud:after,.playerart:before,.playerart:after,.mood .face,.skill:before{animation:none!important;transition:none!important}}
+
+/* Clean, grounded visual direction — no floating orb decorations */
+body:before,body:after{display:none!important}
+.art .sun,.art .petal,.art .spark{display:none!important}
+.art{width:42%;opacity:.55}
+.art svg{position:absolute;inset:auto 0 0;width:100%;height:65%;opacity:.75}
+.command-hud:before,.command-hud:after{display:none!important}
+.command-hud{background:linear-gradient(115deg,#fff 0%,#f6f2fb 58%,#eef7f2 100%);border:1px solid #ece6f3;box-shadow:0 12px 36px rgba(66,54,88,.07);border-radius:22px}
+.hud-intro strong{font-size:20px;letter-spacing:-.02em}
+.hud-kicker{font-size:9px;letter-spacing:.17em}
+.hud-metric{background:#fff;border:1px solid #eee9f4;box-shadow:none}
+.hud-action{background:linear-gradient(110deg,#8876b1,#7da394);box-shadow:0 7px 18px #819b9226;border-radius:13px}
+.welcome{background:linear-gradient(115deg,#e8e0f5 0%,#eee8f4 48%,#e2f0e9 100%);border:1px solid #fff;box-shadow:0 18px 48px rgba(82,67,106,.10)}
+.welcome:before{background:linear-gradient(110deg,#ffffff36,transparent 55%,#cce5d833);z-index:0}
+.welcome h1{color:#403753}
+.welcome h1 em{color:#7d8f87}
+.welcome p{color:#716b7d}
+.welcome .eyebrow{color:#82749f}
+.welcome .primary{background:linear-gradient(110deg,#8876b1,#7da394);box-shadow:0 8px 20px #7c927f2b}
+.playerart{position:relative;overflow:hidden;min-height:130px;border-radius:20px;background:linear-gradient(120deg,#e8e0f4,#f1e8ef 52%,#e1f0e8);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff}
+.playerart:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 25px,#ffffff25 26px 27px);opacity:.55;animation:musicLines 18s linear infinite}
+@keyframes musicLines{to{background-position:160px 0}}
+.playerart .wave{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.playerart .wave path{fill:none;stroke:#9c8bb7;stroke-width:2;opacity:.65;stroke-dasharray:7 8;animation:waveDash 16s linear infinite}
+.playerart .wave path:nth-child(2){stroke:#91b8a7;animation-duration:21s;animation-direction:reverse}
+.playerart .wave path:nth-child(3){stroke:#c3a4ba;animation-duration:25s}
+@keyframes waveDash{to{stroke-dashoffset:-180}}
+.playerart .playerorb{position:absolute!important;left:50%!important;top:50%!important;width:4px!important;height:4px!important;opacity:0!important;box-shadow:none!important;background:transparent!important;animation:none!important;border-radius:0!important}
+.playerart:after{content:"";position:absolute;left:50%;top:50%;width:42%;height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#9b8ab7aa,#8eb6a4aa,transparent);filter:blur(1px)}
+.mood{border-radius:19px;box-shadow:0 6px 18px rgba(75,62,97,.06)}
+.mood.active{box-shadow:0 0 0 3px #c4b5e522,0 10px 24px rgba(120,101,151,.12)}
+.skill,.sidecard,.mood-history{box-shadow:0 10px 28px rgba(72,60,91,.065);border:1px solid #f0ecf4}
+.skill{border-radius:22px}
+.sidecard{border-radius:24px}
+.recommend{border-radius:20px;box-shadow:0 8px 22px rgba(95,80,116,.07)}
+.nav{box-shadow:0 10px 28px rgba(66,54,88,.09);border:1px solid #eeeaf2}
+button{ -webkit-tap-highlight-color:transparent}
+@media(max-width:580px){.art{width:32%;opacity:.38}.command-hud{box-shadow:0 8px 24px rgba(66,54,88,.06)}.playerart{min-height:110px}}
+@media(prefers-reduced-motion:reduce){.playerart:before,.playerart .wave path{animation:none!important}}
 </style>
 </head>
 <body>
