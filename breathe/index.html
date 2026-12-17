@@ -182,6 +182,50 @@ body:before,body:after{display:none!important}
 button{ -webkit-tap-highlight-color:transparent}
 @media(max-width:580px){.art{width:32%;opacity:.38}.command-hud{box-shadow:0 8px 24px rgba(66,54,88,.06)}.playerart{min-height:110px}}
 @media(prefers-reduced-motion:reduce){.playerart:before,.playerart .wave path{animation:none!important}}
+
+/* BREATHE — polished, orb-free sound studio + richer calm HUD */
+:root{--ink:#29243b;--muted:#777286;--purple:#8065bd;--shadow:0 22px 60px #4b3d6815}
+body{background:radial-gradient(ellipse at 8% 0%,#e8ddf8 0,transparent 34%),radial-gradient(ellipse at 94% 28%,#dcefe7 0,transparent 30%),linear-gradient(145deg,#faf8fc,#f4f5f8 55%,#f7f1f5)}
+.shell{max-width:1240px;padding-top:25px}
+.topbar{margin-bottom:24px}
+.brand{letter-spacing:.14em}
+.brandmark{border-radius:13px;box-shadow:0 8px 20px #8065bd25}
+.welcome{min-height:320px;border:1px solid #ffffffc9;background:linear-gradient(115deg,#e9def8 0%,#f7e9f0 48%,#dcefe8 100%);box-shadow:0 24px 65px #65527e16}
+.welcome:before{background:linear-gradient(110deg,#ffffff4a,transparent 60%),radial-gradient(ellipse at 80% 100%,#ffffff9c,transparent 45%)}
+.welcome h1{letter-spacing:-.055em}
+.welcome p{color:#696477}
+.art .sun{background:radial-gradient(circle,#fff9 0,#f9efff88 35%,transparent 72%);filter:blur(7px)}
+.art .petal{opacity:.55;filter:blur(1px);box-shadow:0 15px 50px #9479b51c}
+.spark{opacity:.45;box-shadow:0 0 9px 3px #fff}
+.sectionhead{margin-top:30px}
+.sectionhead h2{font-size:24px}
+.mood{border:1px solid #ece7f1;background:linear-gradient(145deg,#fff,#faf8fc);box-shadow:0 8px 25px #49365d0b}
+.mood.active{background:linear-gradient(145deg,#eee7fb,#e5f2ec);border-color:#aa91d0;box-shadow:0 0 0 4px #bca4e51d,0 14px 28px #59416d14}
+.recommend{border:1px solid #fff;background:linear-gradient(110deg,#f0e9fa,#e8f3ee);box-shadow:0 12px 28px #49365d0b}
+.skill,.sidecard,.mood-history{border:1px solid #ffffffd9;box-shadow:0 14px 38px #4b3b6310}
+.skill{border-radius:25px;padding:14px}
+.skill-photo{height:125px;border-radius:17px;filter:saturate(.84) contrast(.98)}
+.skill h3,.minihead,.greeting{color:#302941}
+.sidecard{backdrop-filter:blur(20px);background:#ffffffcf}
+.daily{background:linear-gradient(115deg,#f8e7ef,#eee8fa)}
+.rec{box-shadow:0 8px 22px #4b3b6309}
+.featured{background:linear-gradient(120deg,#e8def6,#e8edf5 55%,#dcefe8);border:1px solid #fff;box-shadow:0 12px 30px #4b3b6310}
+.featured:after{display:none}
+.playerart{height:190px;border:1px solid #ffffffb5;border-radius:23px;background:linear-gradient(135deg,#dce9f3 0%,#e9e1f4 45%,#e3f0e8 100%);box-shadow:inset 0 1px #ffffffb8,0 15px 34px #54436612}
+.playerart:before,.playerart:after{content:"";position:absolute;left:-8%;width:116%;height:48%;border-radius:50%;border-top:2px solid #ffffff9c;transform:rotate(-7deg);animation:calmWave 8s ease-in-out infinite alternate}
+.playerart:before{top:35%}.playerart:after{top:52%;opacity:.5;animation-delay:-3s}
+@keyframes calmWave{to{transform:translateX(3%) rotate(5deg)}}
+.playerorb{display:none!important}
+.wave path{stroke:#fff;stroke-width:2.4;opacity:.85;filter:drop-shadow(0 2px 7px #ffffffa8)}
+.controls .bigplay{border-radius:16px;width:54px;height:48px;background:linear-gradient(135deg,#9276c5,#7763aa);box-shadow:0 9px 22px #7864a52d}
+.controls button:not(.bigplay){width:40px;height:40px;border-radius:13px;background:#f3eff8;color:#79649e}
+.slider{accent-color:#8065bd}
+.nav{border:1px solid #fff;box-shadow:0 12px 35px #493b6314}
+.dialog{box-shadow:0 30px 100px #21143745}
+.breathcircle{box-shadow:0 0 0 12px #eee5fb,0 15px 45px #a88cda45}
+button:focus-visible{outline:3px solid #9a79cc;outline-offset:3px}
+@media(max-width:580px){.welcome{min-height:290px}.welcome h1{font-size:37px}.playerart{height:155px}.skill-photo{height:105px}}
+@media(prefers-reduced-motion:reduce){.playerart:before,.playerart:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -265,9 +309,9 @@ const soundIds=["rain","ocean","forest","wind","piano","night"];
 const soundNames={rain:"Gentle Rain",ocean:"Ocean Waves",forest:"Forest Morning",wind:"Soft Breeze",piano:"Quiet Tones",night:"Night Calm"};
 let audioContext=null,audioNodes=[],masterGain=null,selectedSound="rain",musicPlaying=false;
 function chooseSound(name,button){if(!soundNames[name])return;selectedSound=name;document.querySelectorAll(".sounditem").forEach(x=>x.classList.toggle("active",x.dataset.sound===name||x===button));const t=document.getElementById("soundNowPlaying");if(t)t.textContent=(musicPlaying?"Playing · ":"Ready · ")+soundNames[name];if(musicPlaying){stopSound();startSound();}}
-function setMusicVolume(value){if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(Math.max(0,Math.min(1,Number(value)/100))*.16,audioContext.currentTime,.08);}
-async function startSound(){const AC=window.AudioContext||window.webkitAudioContext;const t=document.getElementById("soundNowPlaying"),b=document.getElementById("musicStart");if(!AC){if(t)t.textContent="Audio is not supported in this browser.";return;}try{if(!audioContext||audioContext.state==="closed")audioContext=new AC();await audioContext.resume();const c=audioContext;masterGain=c.createGain();masterGain.gain.value=.09;masterGain.connect(c.destination);audioNodes=[masterGain];const buffer=c.createBuffer(1,c.sampleRate*4,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const noise=c.createBufferSource();noise.buffer=buffer;noise.loop=true;const filter=c.createBiquadFilter();filter.type="lowpass";filter.frequency.value=({rain:900,ocean:430,forest:1250,wind:280,piano:200,night:260})[selectedSound];const gain=c.createGain();gain.gain.value=({rain:.18,ocean:.23,forest:.06,wind:.13,piano:.008,night:.05})[selectedSound];noise.connect(filter);filter.connect(gain);gain.connect(masterGain);noise.start();audioNodes.push(noise,filter,gain);if(selectedSound==="ocean"||selectedSound==="wind"){const lfo=c.createOscillator(),depth=c.createGain();lfo.frequency.value=selectedSound==="ocean"?.07:.035;depth.gain.value=.08;depth.connect(gain.gain);lfo.connect(depth);lfo.start();audioNodes.push(lfo,depth);}if(selectedSound==="piano"||selectedSound==="night"){[174.61,220,261.63].forEach(hz=>{const osc=c.createOscillator(),v=c.createGain();osc.type="sine";osc.frequency.value=hz;v.gain.value=.009;osc.connect(v);v.connect(masterGain);osc.start();audioNodes.push(osc,v);});}musicPlaying=true;if(t)t.textContent="Playing · "+soundNames[selectedSound];if(b)b.textContent="Ⅱ Pause";const orb=document.getElementById("musicOrb");if(orb)orb.classList.add("playing");}catch(e){musicPlaying=false;if(t)t.textContent="Audio could not start. Tap play to retry.";if(b)b.textContent="▶ Play sound";}}
-function stopSound(){audioNodes.forEach(x=>{try{if(typeof x.stop==="function")x.stop();}catch(e){}try{x.disconnect();}catch(e){}});audioNodes=[];masterGain=null;musicPlaying=false;const t=document.getElementById("soundNowPlaying"),b=document.getElementById("musicStart");if(t)t.textContent="Paused · "+soundNames[selectedSound];if(b)b.textContent="▶ Play sound";const orb=document.getElementById("musicOrb");if(orb)orb.classList.remove("playing");}
+function setMusicVolume(value){if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(Math.max(0,Math.min(1,Number(value)/100))*.42,audioContext.currentTime,.08);}
+async function startSound(){const AC=window.AudioContext||window.webkitAudioContext;const t=document.getElementById("soundNowPlaying"),b=document.getElementById("musicStart");if(!AC){if(t)t.textContent="Audio is not supported in this browser.";return;}try{if(!audioContext||audioContext.state==="closed")audioContext=new AC();await audioContext.resume();const c=audioContext;masterGain=c.createGain();masterGain.gain.value=.23;masterGain.connect(c.destination);audioNodes=[masterGain];const buffer=c.createBuffer(1,c.sampleRate*4,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const noise=c.createBufferSource();noise.buffer=buffer;noise.loop=true;const filter=c.createBiquadFilter();filter.type="lowpass";filter.frequency.value=({rain:900,ocean:430,forest:1250,wind:280,piano:200,night:260})[selectedSound];const gain=c.createGain();gain.gain.value=({rain:.18,ocean:.23,forest:.06,wind:.13,piano:.008,night:.05})[selectedSound];noise.connect(filter);filter.connect(gain);gain.connect(masterGain);noise.start();audioNodes.push(noise,filter,gain);if(selectedSound==="ocean"||selectedSound==="wind"){const lfo=c.createOscillator(),depth=c.createGain();lfo.frequency.value=selectedSound==="ocean"?.07:.035;depth.gain.value=.08;depth.connect(gain.gain);lfo.connect(depth);lfo.start();audioNodes.push(lfo,depth);}if(selectedSound==="piano"||selectedSound==="night"){[174.61,220,261.63].forEach(hz=>{const osc=c.createOscillator(),v=c.createGain();osc.type="sine";osc.frequency.value=hz;v.gain.value=.009;osc.connect(v);v.connect(masterGain);osc.start();audioNodes.push(osc,v);});}musicPlaying=true;if(t)t.textContent="Playing · "+soundNames[selectedSound];if(b)b.textContent="Ⅱ Pause";}catch(e){musicPlaying=false;if(t)t.textContent="Audio could not start. Tap play to retry.";if(b)b.textContent="▶ Play sound";}}
+function stopSound(){audioNodes.forEach(x=>{try{if(typeof x.stop==="function")x.stop();}catch(e){}try{x.disconnect();}catch(e){}});audioNodes=[];masterGain=null;musicPlaying=false;const t=document.getElementById("soundNowPlaying"),b=document.getElementById("musicStart");if(t)t.textContent="Paused · "+soundNames[selectedSound];if(b)b.textContent="▶ Play sound";}
 function toggleSound(){if(musicPlaying)stopSound();else startSound();}
 function stepSound(direction){const i=soundIds.indexOf(selectedSound),next=soundIds[(i+direction+soundIds.length)%soundIds.length];chooseSound(next,document.querySelector('.sounditem[data-sound="'+next+'"]'));}
 
