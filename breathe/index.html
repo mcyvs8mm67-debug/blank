@@ -294,6 +294,17 @@ footer{color:#85877d}
 footer a{color:#657b69}
 @media(max-width:580px){.welcome{border-radius:18px}.sidecard{border-radius:16px}.skill{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.playerart:before,.playerart:after{animation:none!important}}
+
+/* Custom illustrated mood faces: warm, dimensional, and consistent across devices */
+.mood .face{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 8px;font-size:0;filter:drop-shadow(0 5px 7px rgba(48,55,42,.13));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.mood .face svg,.history-chip .mood-face svg,.recommend-face svg{display:block;width:100%;height:100%;overflow:visible}
+.mood:hover .face{transform:translateY(-2px) scale(1.07) rotate(-3deg)}
+.mood.active .face{transform:scale(1.12)}
+.mood .face svg .face-shine{opacity:.7}
+.history-chip .mood-face{display:inline-flex;width:25px;height:25px;flex:none;vertical-align:middle}
+.recommend-face{display:inline-flex;width:29px;height:29px;vertical-align:middle;margin-right:5px}
+@media(max-width:580px){.mood .face{width:49px;height:49px;margin-bottom:6px}}
+
 </style>
 </head>
 <body>
@@ -341,6 +352,16 @@ footer a{color:#657b69}
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeTool()"><div class="dialog"><button class="close" onclick="closeTool()" aria-label="Close">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
+
+const moodArt={
+good:'<svg viewBox="0 0 64 64" role="img" aria-label="Calm smiling face"><defs><radialGradient id="moodGood" cx="32%" cy="25%" r="72%"><stop stop-color="#fff4c2"/><stop offset=".48" stop-color="#f6d77e"/><stop offset="1" stop-color="#d99a43"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodGood)" stroke="#c78e43" stroke-width="1.2"/><ellipse class="face-shine" cx="22" cy="15" rx="11" ry="5" fill="#fff" opacity=".55"/><path d="M19 27q4-5 8 0M37 27q4-5 8 0" fill="none" stroke="#62452f" stroke-width="2.8" stroke-linecap="round"/><path d="M19 36q13 17 26 0" fill="none" stroke="#68432c" stroke-width="3" stroke-linecap="round"/><path d="M23 39q9 8 18 0" fill="none" stroke="#fff4e7" stroke-width="2.2" stroke-linecap="round"/></svg>',
+happy:'<svg viewBox="0 0 64 64" role="img" aria-label="Happy smiling face"><defs><radialGradient id="moodHappy" cx="30%" cy="22%" r="75%"><stop stop-color="#fff2b0"/><stop offset=".5" stop-color="#f6c85e"/><stop offset="1" stop-color="#df8d32"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodHappy)" stroke="#ce8b36" stroke-width="1.2"/><ellipse cx="22" cy="15" rx="10" ry="4" fill="#fff" opacity=".6"/><path d="M18 27q5-8 10 0M36 27q5-8 10 0" fill="none" stroke="#70462c" stroke-width="3" stroke-linecap="round"/><path d="M17 35q15 22 30 0q-1 18-15 18T17 35" fill="#7b3e2d"/><path d="M22 42q10 7 20 0" fill="none" stroke="#fff0df" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="36" r="4" fill="#ed9275" opacity=".5"/><circle cx="48" cy="36" r="4" fill="#ed9275" opacity=".5"/></svg>',
+okay:'<svg viewBox="0 0 64 64" role="img" aria-label="Neutral face"><defs><radialGradient id="moodOkay" cx="30%" cy="22%" r="75%"><stop stop-color="#fff3bd"/><stop offset=".5" stop-color="#efce79"/><stop offset="1" stop-color="#d49a4e"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodOkay)" stroke="#c18b48" stroke-width="1.2"/><ellipse cx="22" cy="15" rx="10" ry="4" fill="#fff" opacity=".58"/><ellipse cx="23" cy="29" rx="2.4" ry="3.2" fill="#634a35"/><ellipse cx="41" cy="29" rx="2.4" ry="3.2" fill="#634a35"/><path d="M23 43h18" stroke="#76553a" stroke-width="3" stroke-linecap="round"/></svg>',
+sad:'<svg viewBox="0 0 64 64" role="img" aria-label="Sad face"><defs><radialGradient id="moodSad" cx="30%" cy="22%" r="75%"><stop stop-color="#fff0b4"/><stop offset=".5" stop-color="#edc66d"/><stop offset="1" stop-color="#ce9148"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodSad)" stroke="#bd8746" stroke-width="1.2"/><ellipse cx="22" cy="15" rx="10" ry="4" fill="#fff" opacity=".55"/><path d="M18 27q5-4 10 1M36 28q5-5 10-1" fill="none" stroke="#654a36" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="23" cy="34" rx="2.2" ry="3" fill="#5c493c"/><ellipse cx="41" cy="34" rx="2.2" ry="3" fill="#5c493c"/><path d="M22 48q10-13 20 0" fill="none" stroke="#76513c" stroke-width="3" stroke-linecap="round"/><path d="M46 37q5 8 0 12q-5-4 0-12" fill="#83c9e9" stroke="#fff" stroke-width=".8"/></svg>',
+anxious:'<svg viewBox="0 0 64 64" role="img" aria-label="Worried face"><defs><radialGradient id="moodAnxious" cx="30%" cy="22%" r="75%"><stop stop-color="#fff0b4"/><stop offset=".5" stop-color="#edc56c"/><stop offset="1" stop-color="#ce9148"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodAnxious)" stroke="#bd8746" stroke-width="1.2"/><ellipse cx="22" cy="15" rx="10" ry="4" fill="#fff" opacity=".55"/><path d="M18 24l10 3M36 27l10-3" stroke="#674832" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="23" cy="33" rx="2.5" ry="3.5" fill="#594435"/><ellipse cx="41" cy="33" rx="2.5" ry="3.5" fill="#594435"/><ellipse cx="32" cy="45" rx="5" ry="6" fill="#754e3d"/><path d="M13 39q-4 5 0 8M51 39q4 5 0 8" fill="none" stroke="#e58e77" stroke-width="2.5" stroke-linecap="round"/></svg>',
+overwhelmed:'<svg viewBox="0 0 64 64" role="img" aria-label="Overwhelmed face"><defs><radialGradient id="moodOver" cx="30%" cy="22%" r="75%"><stop stop-color="#fff0b4"/><stop offset=".5" stop-color="#edc56c"/><stop offset="1" stop-color="#ce9148"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#moodOver)" stroke="#bd8746" stroke-width="1.2"/><ellipse cx="22" cy="15" rx="10" ry="4" fill="#fff" opacity=".55"/><path d="M17 25l11 4M36 29l11-4" stroke="#674832" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="23" cy="34" rx="3" ry="4" fill="#594435"/><ellipse cx="41" cy="34" rx="3" ry="4" fill="#594435"/><path d="M23 48q9-9 18 0" fill="none" stroke="#754e3d" stroke-width="3" stroke-linecap="round"/><path d="M13 15l3 4m-6 1 5 1m38-6-3 4m6 1-5 1" stroke="#fff8dc" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+
 const moods={
 good:{title:"Keep nurturing that feeling",text:"Notice what is going well. Name one thing you appreciate, however small.",tool:"affirmation",button:"A kind reminder",emoji:"🙂",tip:"You can enjoy a good moment without needing to earn it."},
 happy:{title:"Let this moment bloom",text:"Capture one thing that made you smile. You could write it down or share it with someone.",tool:"journal",button:"Save this moment",emoji:"😄",tip:"Give this happy feeling a little space to settle in."},
@@ -354,13 +375,13 @@ const host=document.getElementById("moodHistoryList");if(!host)return;
 let entries=[];try{entries=JSON.parse(localStorage.getItem("breathe-mood-history")||"[]");}catch(e){}
 host.replaceChildren();
 if(!entries.length){const empty=document.createElement("span");empty.className="history-empty";empty.textContent="Your check-ins will appear here. Choose a mood to begin.";host.append(empty);return;}
-entries.slice(0,7).forEach(entry=>{const m=moods[entry.mood];if(!m)return;const chip=document.createElement("div");chip.className="history-chip";const emoji=document.createElement("span");emoji.textContent=m.emoji;const label=document.createElement("span");label.textContent=m.title;const date=document.createElement("small");date.textContent=new Date(entry.time).toLocaleDateString(undefined,{month:"short",day:"numeric"});chip.append(emoji,label,date);host.append(chip);});
+entries.slice(0,7).forEach(entry=>{const m=moods[entry.mood];if(!m)return;const chip=document.createElement("div");chip.className="history-chip";const emoji=document.createElement("span");emoji.className="mood-face";emoji.innerHTML=moodArt[entry.mood]||"";const label=document.createElement("span");label.textContent=m.title;const date=document.createElement("small");date.textContent=new Date(entry.time).toLocaleDateString(undefined,{month:"short",day:"numeric"});chip.append(emoji,label,date);host.append(chip);});
 }
 function selectMood(key){
 const m=moods[key];if(!m)return;
 document.querySelectorAll(".mood").forEach(button=>{const active=button.dataset.mood===key;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
 const title=document.getElementById("recTitle"),copy=document.getElementById("recText"),action=document.getElementById("recBtn"),note=document.getElementById("moodPrivacy");
-if(title)title.textContent=m.emoji+"  "+m.title;
+if(title)title.innerHTML=`<span class="recommend-face">${moodArt[key]}</span>${m.title}`;
 if(copy)copy.textContent=m.text;
 if(action){action.textContent=m.button+" →";action.onclick=()=>openTool(m.tool);}
 if(note)note.textContent=m.tip+" Your check-in stays private on this device.";
@@ -369,7 +390,7 @@ renderMoodHistory();
 }
 document.querySelector(".moods")?.addEventListener("click",event=>{const button=event.target.closest(".mood");if(button)selectMood(button.dataset.mood);});
 document.getElementById("clearMoodHistory")?.addEventListener("click",()=>{try{localStorage.removeItem("breathe-mood-history");localStorage.removeItem("breathe-last-mood");}catch(e){}document.querySelectorAll(".mood").forEach(button=>{button.classList.remove("active");button.setAttribute("aria-pressed","false");});const title=document.getElementById("recTitle"),copy=document.getElementById("recText"),action=document.getElementById("recBtn"),note=document.getElementById("moodPrivacy");if(title)title.textContent="A little recommendation for you";if(copy)copy.textContent="Choose a mood and we'll find a small, kind step to help you through this moment.";if(action){action.textContent="Find my calm →";action.onclick=()=>openTool("breathing");}if(note)note.textContent="Pick any feeling. There is no wrong answer.";renderMoodHistory();});
-document.querySelectorAll(".mood").forEach(button=>button.setAttribute("aria-pressed","false"));
+document.querySelectorAll(".mood").forEach(button=>{button.setAttribute("aria-pressed","false");const art=moodArt[button.dataset.mood];if(art){const face=button.querySelector(".face");if(face)face.innerHTML=art;}});
 renderMoodHistory();
 try{const previous=localStorage.getItem("breathe-last-mood");if(previous&&moods[previous]){document.querySelectorAll(".mood").forEach(button=>{const active=button.dataset.mood===previous;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});}}catch(e){}
 let timer=null,phase=0;
