@@ -226,6 +226,74 @@ body{background:radial-gradient(ellipse at 8% 0%,#e8ddf8 0,transparent 34%),radi
 button:focus-visible{outline:3px solid #9a79cc;outline-offset:3px}
 @media(max-width:580px){.welcome{min-height:290px}.welcome h1{font-size:37px}.playerart{height:155px}.skill-photo{height:105px}}
 @media(prefers-reduced-motion:reduce){.playerart:before,.playerart:after{animation:none!important}}
+
+/* A more natural, human-made visual direction */
+:root{--ink:#30362f;--muted:#777b70;--purple:#657b69;--purple2:#9aaa91;--lilac:#e9eee5;--pink:#f1e8e2;--mint:#e2ebe2;--blue:#e6eceb;--white:#fff;--shadow:0 5px 18px #33382d0a}
+body{background:#f5f4ef;color:#30362f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:1160px}
+.brand{letter-spacing:.12em;color:#394238}
+.brandmark{border-radius:11px;background:#6f806e;box-shadow:none;background-image:none!important;font-size:18px;color:white}
+.pill{background:#fff;border:1px solid #e9e8e0;color:#667064;backdrop-filter:none}
+.welcome{background:#e9eee5;border:1px solid #e1e7dc;border-radius:22px;box-shadow:none;min-height:290px}
+.welcome:before{background:linear-gradient(90deg,#ffffff30,transparent)}
+.welcome h1,.sectionhead h2,.greeting,.minihead,.skill h3,.recommend b,.rec strong,.featured h3,.dialog h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:#303b31}
+.welcome h1 em{color:#71836c}
+.eyebrow{color:#72836c;letter-spacing:.13em}
+.welcome p{color:#626d61}
+.art .sun{opacity:.4;filter:blur(10px);box-shadow:none}
+.art .petal{opacity:.3;filter:blur(1px);box-shadow:none}
+.spark{display:none}
+.primary{background:#657b69;border-radius:12px;box-shadow:none;font-weight:650}
+.primary:hover{box-shadow:0 5px 12px #465c461c;transform:translateY(-1px)}
+.secondary{border:1px solid #dfe4da;border-radius:12px;color:#5d725e;background:#fff}
+.sectionhead{margin-top:28px}
+.sectionhead p,.sub{color:#7b8075}
+.mood{border:1px solid #e9e8e1;border-radius:15px;background:#fff;box-shadow:none;min-height:88px}
+.mood:hover,.mood.active{transform:translateY(-2px);background:#edf1e9;border-color:#aab9a3;box-shadow:0 4px 12px #455b4512}
+.mood.active:after{background:#71866d}
+.mood .face{filter:none}
+.recommend{background:#ecefe8;border:1px solid #e3e8df;border-radius:16px;box-shadow:none}
+.cards{gap:13px}
+.skill{border:1px solid #e9e8e1;border-radius:17px;background:#fff;box-shadow:none;animation:none;padding:13px}
+.skill:after{display:none}
+.skill-photo{border-radius:12px;filter:saturate(.7)}
+.skill:hover{transform:translateY(-2px);box-shadow:0 7px 18px #33382d10}
+.skill h3{font-size:16px}
+.skill p{color:#777b70}
+.skill button{color:#657b69}
+.sidecard{background:#fff;border:1px solid #e9e8e1;border-radius:18px;box-shadow:none;backdrop-filter:none}
+.daily{background:#f1eae4;border-radius:13px}
+.badgeicon{border-radius:11px;background:#fff}
+.progress{background:#e5e8e0}
+.progress i{background:#82967d;animation:none}
+.rec{border-radius:14px;border-color:#e9e8e1}
+.rec.pink,.rec.blue{background:#f0eee8}
+.rec-photo{opacity:.16;mix-blend-mode:normal}
+.featured{background:#e9eee5;border:1px solid #dfe7dc;border-radius:15px;box-shadow:none}
+.featured:after{display:none}
+.featured .play{border-radius:11px;background:#fff;color:#657b69}
+.nav{background:#fff;border:1px solid #e9e8e1;border-radius:15px;box-shadow:none}
+.nav button.active{color:#657b69}
+.playerart{background:#e9eee8;border:1px solid #dfe5dc;border-radius:16px;box-shadow:none}
+.playerart:before,.playerart:after{border-color:#ffffff80;animation-duration:13s}
+.wave path{stroke:#fff;filter:none;opacity:.55}
+.controls .bigplay{background:#657b69;border-radius:13px;box-shadow:none}
+.controls button:not(.bigplay){color:#657b69}
+.slider{accent-color:#657b69}
+.sounditem{border:1px solid #e8e8df;border-radius:11px;background:#fff;color:#465044}
+.sounditem.active{background:#edf1e9;border-color:#aab9a3;box-shadow:none}
+.modal{background:#29332966;backdrop-filter:blur(5px)}
+.dialog{background:#fbfaf6;border-radius:20px;box-shadow:0 18px 55px #20291f35;animation:fade .2s}
+.steps{background:#f0f1eb;border-radius:13px;color:#51594f}
+.breathcircle{background:#e2ebe0;box-shadow:0 0 0 9px #f0f2ec,0 8px 25px #60775e24}
+.journal{border-color:#e2e4dc;border-radius:12px;outline-color:#91a18a}
+.toast{background:#39483a;border-radius:12px}
+.mood-history{background:#fff;border:1px solid #e9e8e1;border-radius:16px;box-shadow:none;animation:none}
+.reveal-ready{opacity:1;transform:none;transition:none}
+footer{color:#85877d}
+footer a{color:#657b69}
+@media(max-width:580px){.welcome{border-radius:18px}.sidecard{border-radius:16px}.skill{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.playerart:before,.playerart:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -263,9 +331,9 @@ button:focus-visible{outline:3px solid #9a79cc;outline-offset:3px}
 <aside class="sidecol">
 <section class="sidecard"><h2 class="greeting">A little space for you</h2><p class="sub">Your wellbeing matters. Go at your own pace.</p><div class="daily"><div class="badgeicon"></div><div><strong>Your daily gentle reminder</strong><p>Taking care of yourself is something to be proud of.</p><div class="progress"><i></i></div></div></div>
 <h3 class="minihead">Explore a little more</h3><div class="recgrid"><div class="rec pink" onclick="openTool('creative')"><strong>Creative<br>corner</strong><small>Make space to play</small><img class="rec-photo" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=80" alt="" loading="lazy"></div><div class="rec blue" onclick="openTool('rest')"><strong>Bedtime<br>wind-down</strong><small>Ease into rest</small><img class="rec-photo" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&q=80" alt="" loading="lazy"></div></div>
-<div class="featured" onclick="openTool('music')"><button class="play" aria-label="Open relaxing music" onclick="event.stopPropagation();openTool('music')">♫</button><h3>Deeply relaxing<br>body & mind</h3><p>A little audio escape for your day</p><div class="percent"></div></div>
+<div class="featured" onclick="openTool('music')"><button class="play" aria-label="Open relaxing music" onclick="event.stopPropagation();openTool('music')">♫</button><h3>A quieter moment</h3><p>Choose a sound to sit with</p><div class="percent"></div></div>
 </section>
-<section class="sidecard"><h3 class="minihead" style="margin-top:0">A moment of calm</h3><div class="playerart"><svg class="wave" viewBox="0 0 400 180" preserveAspectRatio="none"><path d="M0 90 C45 10 65 170 110 90 S175 15 210 90 270 160 310 85 365 20 400 90"/><path d="M0 90 C45 155 65 20 110 90 S175 160 210 90 270 15 310 95 365 160 400 90"/><path d="M0 90 Q50 55 100 90 T200 90 T300 90 T400 90"/></svg><div class="playerorb"></div></div><strong style="font-family:'Playfair Display',serif;font-size:17px">Boundless bliss</strong><p class="sub" style="margin-top:5px">Gentle ambient sounds</p><input class="slider" type="range" min="0" max="100" value="55" aria-label="Music volume" oninput="setMusicVolume(this.value)"><div class="times"><span>AMBIENT</span><span>Choose a soundscape</span></div><div class="controls"><button onclick="stepSound(-1)" aria-label="Previous sound">◁</button><button class="bigplay" onclick="openTool('music')" aria-label="Open music">▶</button><button onclick="stepSound(1)" aria-label="Next sound">▷</button></div></section>
+<section class="sidecard"><h3 class="minihead" style="margin-top:0">A moment of calm</h3><div class="playerart"><svg class="wave" viewBox="0 0 400 180" preserveAspectRatio="none"><path d="M0 90 C45 10 65 170 110 90 S175 15 210 90 270 160 310 85 365 20 400 90"/><path d="M0 90 C45 155 65 20 110 90 S175 160 210 90 270 15 310 95 365 160 400 90"/><path d="M0 90 Q50 55 100 90 T200 90 T300 90 T400 90"/></svg><div class="playerorb"></div></div><strong style="font-family:'Playfair Display',serif;font-size:17px">Sound for a quiet moment</strong><p class="sub" style="margin-top:5px">Gentle ambient sounds</p><input class="slider" type="range" min="0" max="100" value="55" aria-label="Music volume" oninput="setMusicVolume(this.value)"><div class="times"><span>AMBIENT</span><span>Choose a soundscape</span></div><div class="controls"><button onclick="stepSound(-1)" aria-label="Previous sound">◁</button><button class="bigplay" onclick="openTool('music')" aria-label="Open music">▶</button><button onclick="stepSound(1)" aria-label="Next sound">▷</button></div></section>
 <nav class="nav" aria-label="App navigation"><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button><button onclick="document.getElementById('moodSection').scrollIntoView({behavior:'smooth'})"><span></span>My mood</button><button onclick="document.querySelector('.cards').scrollIntoView({behavior:'smooth'})"><span></span>Explore</button><button onclick="openTool('journal')"><span>▤</span>Journal</button></nav>
 </aside>
 </div>
@@ -337,7 +405,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicPlayi
 function updateHudGreeting(){
  const node=document.getElementById('hudGreeting');if(!node)return;
  const h=new Date().getHours();
- node.textContent=h<12?'A softer morning starts here.':h<18?'Make a little room for yourself.':'Let today settle gently.';
+ node.textContent=h<12?'Good morning. Take your time.':h<18?'Take a moment for yourself.':'It’s okay to slow down.';
 }
 updateHudGreeting();
 if('IntersectionObserver' in window){
